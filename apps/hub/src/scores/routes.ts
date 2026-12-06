@@ -9,15 +9,14 @@ import type { HubDatabase } from '../db/client';
 import { scores } from '../db/schema';
 import { PAGE, readBranchPoints, readHistory, readVersionScore } from '../git/history';
 import { lastPushByRef } from '../git/pushes';
-import { listMemberBands, readMemberBand } from '../bands/bands';
+import { listBandMembers, listMemberBands, readMemberBand, serializeMembers } from '../bands/bands';
 import { createRepository } from '../git/repositories';
 import { basicAuthPassword } from '../git/routes';
 import { newId } from '../ids';
 import { createCloneClaim } from './claims';
 import { cloneUrl } from './clone-url';
-import { createScoreInvite } from './invites';
 import { land, landingsFor, setAskFirst } from './land';
-import { listMemberScores, listScoreMembers, readMemberScore } from './members';
+import { listMemberScores, readMemberScore } from './members';
 import { branchScopes, scopesFor } from './scope';
 import {
   DEFAULT_TOKEN_NAME,
@@ -45,7 +44,7 @@ export interface ScoreRoutesOptions {
 const CREATE_LIMIT = { max: 30, timeWindow: '1 hour' };
 
 /**
- * Looser than creating a score: a claim or an invite makes one row and no
+ * Looser than creating a score: a claim makes one row and no
  * directory, and pressing the button twice because the first link went
  * nowhere is the expected behaviour rather than abuse.
  */
@@ -223,35 +222,8 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
   );
 
   /**
-   * Mints the link that puts a second person on this score. Any member may
-   * hold one out: `owner` buys removing people and deleting the score, and
-   * nothing else. Like a clone claim, the response is the code and not a url —
-   * the accept screen is a client route, and the client owns its own paths.
-   */
-  fastify.post('/:id/invites', { config: { rateLimit: CLAIM_LIMIT } }, async (request, reply) => {
-    const account = requireAccount(db, request, reply, cookieSecure);
-    if (!account) return reply;
-
-    const { id } = request.params as { id: string };
-
-    const score = readMemberScore(db, id, account.id);
-
-    // Same answer for "no such score" and "not yours", as everywhere else.
-    if (!score) {
-      return reply.code(404).send(errorBody('no_such_score', 'No score with that id.'));
-    }
-
-    const invite = createScoreInvite(db, score.id, account.id);
-
-    return reply.code(201).send({
-      code: invite.code,
-      expiresAt: invite.expiresAt.toISOString(),
-      scoreName: score.name,
-    });
-  });
-
-  /**
-   * Everyone on a score, plus the invites nobody has opened yet. The list
+   * The score, its band, and everyone in it plus the invites nobody has opened
+   * yet. The list
    * route cannot answer this — it returns every score and would have to join
    * every membership to do it — and the page that needs the band is the page
    * about one song.
@@ -279,11 +251,8 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
       url: cloneUrl(publicUrl, score.bandId, score.id),
       createdAt: score.createdAt.toISOString(),
       role: score.role,
-      members: listScoreMembers(db, score).map((member) =>
-        member.status === 'invited'
-          ? { ...member, expiresAt: member.expiresAt.toISOString() }
-          : member
-      ),
+      band: readMemberBand(db, score.bandId, account.id),
+      members: serializeMembers(listBandMembers(db, score.bandId)),
     });
   });
 

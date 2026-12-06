@@ -85,6 +85,13 @@
       "when": 1792776238539,
       "tag": "0011_bands",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796556310760,
+      "tag": "0012_band_invites",
+      "breakpoints": true
     }
   ]
 }
