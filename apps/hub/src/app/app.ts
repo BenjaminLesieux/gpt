@@ -7,7 +7,7 @@ import type { HubDatabase } from '../db/client';
 import { gitRoutes } from '../git/routes';
 import { claimRoutes } from '../scores/claims';
 import { importRoutes } from '../scores/import';
-import { inviteRoutes } from '../scores/invites';
+import { inviteRoutes } from '../bands/invites';
 import { scoreRoutes } from '../scores/routes';
 import errorHandler from './plugins/error-handler';
 import health from './routes/health';

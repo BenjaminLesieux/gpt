@@ -64,7 +64,7 @@ function JoinPage() {
 
   return (
     <AuthLayout
-      title={t('join.title', { score: invite.data.scoreName })}
+      title={t('join.title', { band: invite.data.bandName })}
       blurb={t('join.blurb', { invitedBy: invite.data.invitedBy })}
       footer={
         signedIn ? (
@@ -100,8 +100,8 @@ function JoinPage() {
           className="h-9 rounded-sm"
           disabled={accept.isPending}
           onClick={async () => {
-            const score = await accept.mutateAsync(code);
-            await navigate({ to: '/scores/$scoreId', params: { scoreId: score.id } });
+            await accept.mutateAsync(code);
+            await navigate({ to: '/' });
           }}
         >
           {accept.isPending ? t('join.joining') : t('join.join')}

@@ -152,10 +152,10 @@ export function useMintToken(onMinted: (score: CreatedScore) => void) {
 export function useCreateInvite() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) => api.createInvite(id),
-    // The score has one more square on it — a link out, which is the page's
-    // only evidence that the invite was made at all once the dialog is shut.
-    onSuccess: (_invite, id) => queryClient.invalidateQueries({ queryKey: ['score', id] }),
+    mutationFn: (bandId: string) => api.createInvite(bandId),
+    // Every score of the band has one more square on it — a link out, which is
+    // the page's only evidence that the invite was made once the dialog is shut.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['score'] }),
   });
 }
 
@@ -179,9 +179,9 @@ export function useAcceptInvite() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (code: string) => api.acceptInvite(code),
-    // The score list has one more score in it, and the invite is spent — a
+    // The score list has the band's scores in it, and the invite is spent — a
     // second visit to the link must be told so rather than shown the button.
-    onSuccess: async (_score, code) => {
+    onSuccess: async (_band, code) => {
       queryClient.removeQueries({ queryKey: ['invite', code] });
       await queryClient.invalidateQueries({ queryKey: scoresQuery.queryKey });
     },

@@ -13,23 +13,23 @@ import {
 import { Input } from '@gpt/ui/input';
 import { dateLocale, until } from '@gpt/ui/lib/time';
 import { CopyButton } from '@/components/copy-button';
-import { HubError, type ScoreInvite } from '@/lib/api';
+import { HubError, type BandInvite } from '@/lib/api';
 import { inviteLink } from '@/lib/invite-link';
 
 interface InviteDialogProps {
-  /** Null while closed. Carries the score so the copy can name it. */
-  score: { id: string; name: string } | null;
+  /** Null while closed. Carries the band so the copy can name it. */
+  band: { id: string; name: string } | null;
   /** Also drops `invite`, so reopening cannot flash the previous link. */
   onOpenChange: (open: boolean) => void;
   /** Mints the invite. What it hands back arrives as `invite`. */
-  onInvite: (id: string) => Promise<ScoreInvite>;
-  invite: ScoreInvite | null;
+  onInvite: (id: string) => Promise<BandInvite>;
+  invite: BandInvite | null;
   minting: boolean;
   error: unknown;
 }
 
 /**
- * Adding somebody to a score, as a link and nothing else.
+ * Adding somebody to a band, as a link and nothing else.
  *
  * There is no email field because there is no mailer: a field that took an
  * address and then asked the user to send the link themselves would be a
@@ -40,7 +40,7 @@ interface InviteDialogProps {
  * is not on screen is a button whose only outcome is another button.
  */
 export function InviteDialog({
-  score,
+  band,
   onOpenChange,
   onInvite,
   invite,
@@ -53,29 +53,29 @@ export function InviteDialog({
   const mintedForRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!score) {
+    if (!band) {
       mintedForRef.current = null;
       return;
     }
-    if (mintedForRef.current === score.id) return;
-    mintedForRef.current = score.id;
+    if (mintedForRef.current === band.id) return;
+    mintedForRef.current = band.id;
 
     // The failure is already on the mutation; this only stops an unhandled
     // rejection.
-    void onInvite(score.id).catch(() => undefined);
-  }, [score, onInvite]);
+    void onInvite(band.id).catch(() => undefined);
+  }, [band, onInvite]);
 
   const link = invite ? inviteLink(window.location.origin, invite.code) : '';
 
   return (
-    <Dialog open={score !== null} onOpenChange={(next) => !next && onOpenChange(next)}>
+    <Dialog open={band !== null} onOpenChange={(next) => !next && onOpenChange(next)}>
       <DialogContent
         showCloseButton={false}
         className="max-w-[520px] gap-5 rounded-lg border border-border bg-popover p-6 shadow-[0_8px_32px_rgba(0,0,0,.6)] ring-0"
       >
         <DialogHeader>
           <DialogTitle className="text-lg font-medium">
-            {t('invite.title', { name: score?.name })}
+            {t('invite.title', { name: band?.name })}
           </DialogTitle>
           <DialogDescription className="text-sm leading-normal text-muted-foreground">
             {t('invite.description')}
@@ -110,7 +110,7 @@ export function InviteDialog({
               {invite && (
                 <CopyButton
                   value={link}
-                  label={t('invite.copyLabel', { name: score?.name ?? t('invite.thisScore') })}
+                  label={t('invite.copyLabel', { name: band?.name ?? t('invite.thisBand') })}
                   className="h-8"
                 />
               )}

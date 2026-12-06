@@ -6,7 +6,7 @@ import { migrateToLatest, openDatabase } from './db/client';
 import { loadEnv } from './env';
 import type { Env } from './env';
 import { purgeExpiredClaims } from './scores/claims';
-import { purgeExpiredInvites } from './scores/invites';
+import { purgeExpiredInvites } from './bands/invites';
 
 /**
  * A bad .env is an operator error, not a crash. Printing the stack buries the

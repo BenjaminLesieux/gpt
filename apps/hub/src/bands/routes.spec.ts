@@ -103,8 +103,8 @@ describe('GET /bands/:id/members', () => {
       name: 'guitarist',
       role: 'member',
       members: [
-        { id: guitarist.id, email: 'guitarist@example.com', role: 'owner' },
-        { id: drummer.id, email: 'drummer@example.com', role: 'member' },
+        { status: 'joined', id: guitarist.id, email: 'guitarist@example.com', role: 'owner' },
+        { status: 'joined', id: drummer.id, email: 'drummer@example.com', role: 'member' },
       ],
     });
   });

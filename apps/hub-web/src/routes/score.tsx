@@ -51,7 +51,7 @@ function ScorePage() {
   // version; more is a range and its two ends are the first and the last.
   const [selected, setSelected] = useState<string[]>([]);
 
-  // The score being invited to, not a boolean: the dialog names it, and it is
+  // The band being invited to, not a boolean: the dialog names it, and it is
   // what the invite is minted against.
   const [inviting, setInviting] = useState<{ id: string; name: string } | null>(null);
   const invite = useCreateInvite();
@@ -133,11 +133,11 @@ function ScorePage() {
               variant="outline"
               size="sm"
               disabled={!score.data}
-              onClick={() => score.data && setInviting({ id: scoreId, name: score.data.name })}
+              onClick={() => score.data && setInviting(score.data.band)}
               className="h-6.5 rounded-sm border-border bg-card px-2.5 text-sm"
             >
               {t('score.invite')}
-              <span className="sr-only">{t('score.inviteFor', { name: score.data?.name })}</span>
+              <span className="sr-only">{t('score.inviteFor', { name: score.data?.band.name })}</span>
             </Button>
           </div>
         </header>
@@ -199,7 +199,7 @@ function ScorePage() {
       </main>
 
       <InviteDialog
-        score={inviting}
+        band={inviting}
         onOpenChange={() => {
           setInviting(null);
           // The link is spent as far as this dialog is concerned: reopening

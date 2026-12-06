@@ -3,9 +3,9 @@
  * a band is what makes every one of its scores yours (ADR 0012).
  */
 
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, eq, gt, isNull } from 'drizzle-orm';
 import type { HubDatabase } from '../db/client';
-import { accounts, bandMembers, bands } from '../db/schema';
+import { accounts, bandInvites, bandMembers, bands } from '../db/schema';
 import { newId } from '../ids';
 
 export type BandRole = 'owner' | 'member';
@@ -70,15 +70,84 @@ export function listMemberBands(db: HubDatabase, accountId: string): MemberBand[
     .all();
 }
 
-/** The people in a band, oldest first, so the owner who made it leads. */
-export function listBandMembers(db: HubDatabase, bandId: string) {
-  return db
+/**
+ * A member, as a band's page names them — or a link held out to somebody who
+ * has not arrived yet.
+ *
+ * The second case is why this is a union rather than a row of `band_members`.
+ * An invited person has no membership at all until they accept, so a list of
+ * memberships draws them as *absent*, and the inviter reads the gap as a link
+ * that never sent.
+ *
+ * `id` is what the square is keyed by and nothing more: the account for
+ * someone who is here, the invite for someone who is not. An invited person
+ * has neither an account nor an address — there is no mailer, so nobody is
+ * named until they accept — which is exactly what the union stops a caller
+ * from forgetting.
+ */
+export type BandMemberEntry =
+  | {
+      status: 'joined';
+      id: string;
+      /**
+       * Accounts have no display name yet, so this is the only thing a person
+       * is called. The screen derives initials from the local part and keeps
+       * the address itself for the tooltip — which is also how a version's
+       * author is matched to a member, since git records an email and nothing
+       * else.
+       */
+      email: string;
+      role: BandRole;
+    }
+  | { status: 'invited'; id: string; invitedBy: string; expiresAt: Date };
+
+/**
+ * Everyone in a band, oldest first — the owner who made it leads, and the
+ * invites nobody has opened yet come after the people who are here.
+ *
+ * Two queries rather than a union: the two halves carry different columns,
+ * and an invite has no account to join to.
+ */
+export function listBandMembers(
+  db: HubDatabase,
+  bandId: string,
+  now: Date = new Date()
+): BandMemberEntry[] {
+  const joined = db
     .select({ id: bandMembers.accountId, email: accounts.email, role: bandMembers.role })
     .from(bandMembers)
     .innerJoin(accounts, eq(bandMembers.accountId, accounts.id))
     .where(eq(bandMembers.bandId, bandId))
     .orderBy(asc(bandMembers.createdAt))
     .all();
+
+  // Unaccepted and unexpired only. An invite that has been spent is the
+  // membership row above it, and a dead one is a person who never came.
+  const invited = db
+    .select({ id: bandInvites.id, invitedBy: accounts.email, expiresAt: bandInvites.expiresAt })
+    .from(bandInvites)
+    .innerJoin(accounts, eq(bandInvites.invitedBy, accounts.id))
+    .where(
+      and(
+        eq(bandInvites.bandId, bandId),
+        isNull(bandInvites.acceptedAt),
+        gt(bandInvites.expiresAt, now)
+      )
+    )
+    .orderBy(asc(bandInvites.createdAt))
+    .all();
+
+  return [
+    ...joined.map((row) => ({ status: 'joined' as const, ...row })),
+    ...invited.map((row) => ({ status: 'invited' as const, ...row })),
+  ];
+}
+
+/** What crosses the wire: the union with its date as ISO. */
+export function serializeMembers(members: BandMemberEntry[]) {
+  return members.map((member) =>
+    member.status === 'invited' ? { ...member, expiresAt: member.expiresAt.toISOString() } : member
+  );
 }
 
 /** What signup calls a solo musician's band: the email's local part. */
