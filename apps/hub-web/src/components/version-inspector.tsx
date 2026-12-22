@@ -96,6 +96,9 @@ export function VersionInspector({
               loop: t('player.loop'),
               speed: t('player.speed'),
               allTracks: t('player.allTracks'),
+              tracks: t('player.tracks'),
+              mute: (track) => t('player.mute', { track }),
+              solo: (track) => t('player.solo', { track }),
               failed: t('player.unreadable'),
               loadingSounds: t('player.loadingSounds'),
             }}

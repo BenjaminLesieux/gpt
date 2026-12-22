@@ -99,6 +99,11 @@
       }
     },
     "stage": {
+      "legend": {
+        "added": "added",
+        "removed": "removed",
+        "changed": "changed"
+      },
       "allTracks": "All tracks",
       "tracks": "Tracks",
       "trackUnchanged": "no change",
@@ -122,6 +127,8 @@
       "restore": "Restore"
     },
     "playback": {
+      "mute": "Mute {{track}}",
+      "solo": "Solo {{track}}",
       "play": "Play",
       "pause": "Pause",
       "stop": "Stop",
@@ -203,6 +210,12 @@
     "link": {
       "opened": "Now on branch “{{branch}}”.",
       "notHere": "That score isn't on this computer. Open it on {{hub}} and press Clone."
+    },
+    "theme": {
+      "label": "Theme",
+      "system": "Match system",
+      "dark": "Dark stage",
+      "light": "Daylight"
     }
   }
 }

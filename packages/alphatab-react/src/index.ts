@@ -48,7 +48,7 @@ export type { UseSeekResult } from "./hooks/useSeek";
 export { useAutoScroll } from "./hooks/useAutoScroll";
 
 // ── Presets ───────────────────────────────────────────────────────────────────
-export { darkTheme, lightTheme } from "./presets/themes";
+export type { ScorePalette, ResourceColor } from "./lib/palette";
 
 // ── Context (advanced) ────────────────────────────────────────────────────────
 export { AlphaTabContext, useAlphaTabContext, AlphaTabProvider } from "./context/AlphaTabContext";

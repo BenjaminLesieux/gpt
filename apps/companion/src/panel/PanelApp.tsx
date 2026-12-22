@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '@/lib/theme';
 import { useTranslation } from 'react-i18next';
-import { Maximize2, X } from 'lucide-react';
+import { CircleAlert, Maximize2, X } from 'lucide-react';
+import { cn } from '@gpt/ui/lib/utils';
 import { Button } from '@gpt/ui/button';
 import { hidePanel, openExtendedWindow } from '@/lib/ipc';
 import { isMac } from '@/lib/platform';
@@ -26,6 +28,9 @@ type Mode = 'commit' | 'switcher' | 'branch';
  */
 export function PanelApp() {
   const { t } = useTranslation();
+  // The panel has no theme control of its own: it follows the OS, or the
+  // choice made in the extended window.
+  useTheme();
   const auth = useAuth();
   const signedIn = auth.state?.kind === 'signedIn';
   const shownAt = usePanelShown();
@@ -71,7 +76,7 @@ export function PanelApp() {
       <PanelHeader>
         <span className="flex items-center gap-2" data-tauri-drag-region>
           <PanelMark />
-          <span className="text-xs font-bold tracking-widest uppercase" data-tauri-drag-region>
+          <span className="text-xs font-bold tracking-widest text-muted-foreground uppercase" data-tauri-drag-region>
             {t('panel.title')}
           </span>
         </span>
@@ -153,13 +158,13 @@ function WatchIndicator({ count }: { count: number }) {
 
   return (
     <span
-      className="relative flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground"
+      className="relative flex items-center gap-1.5 font-mono text-xs text-muted-foreground"
       title={t('panel.watching', { count })}
       data-tauri-drag-region
     >
       <span
         aria-hidden
-        className={count > 0 ? 'size-[5px] bg-success' : 'size-[5px] bg-muted-foreground/40'}
+        className={cn('size-1.5 rounded-pill', count > 0 ? 'bg-success' : 'bg-border-strong')}
       />
       {count}
     </span>
@@ -172,9 +177,12 @@ function ErrorStrip({ message, onDismiss }: { message: string; onDismiss(): void
   return (
     <div
       role="alert"
-      className="flex shrink-0 items-center gap-2 border-b border-destructive/30 bg-destructive/10 py-1 pr-1 pl-3"
+      className="flex shrink-0 items-center gap-2 border-b border-destructive/40 bg-diff-removed-bg py-1 pr-1 pl-3"
     >
-      <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-destructive" title={message}>
+      {/* Red on its tint misses 4.5:1 over the raised panel: the words stay in
+          fg-1, and the tint, border and icon say it is an error. */}
+      <CircleAlert aria-hidden className="size-3.5 shrink-0 text-destructive" />
+      <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground" title={message}>
         {message}
       </span>
       <Button
@@ -182,7 +190,7 @@ function ErrorStrip({ message, onDismiss }: { message: string; onDismiss(): void
         size="icon-xs"
         onClick={onDismiss}
         aria-label={t('panel.dismissError')}
-        className="text-destructive hover:bg-destructive/20 hover:text-destructive"
+        className="text-destructive hover:text-destructive"
       >
         <X />
       </Button>

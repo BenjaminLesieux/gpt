@@ -100,7 +100,7 @@ function ScorePage() {
         <nav className="flex h-10 flex-none items-center gap-3 px-4 text-sm wide:px-6">
           <Link
             to="/"
-            className="rounded-sm text-muted-foreground transition-colors duration-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             {t('common.yourScores')}
           </Link>

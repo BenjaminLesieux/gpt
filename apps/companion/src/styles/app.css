@@ -5,20 +5,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Selection uses the brand accent at low chroma */
-::selection {
-  background: var(--color-accent-dim);
-  color: var(--color-fg-1);
-}
-
-/* Focus-visible ring — keyboard only, and only for elements that don't draw
-   their own. This rule is unlayered, so it outranks every Tailwind utility
-   whatever the specificity; shadcn controls all ship focus styles and would
-   otherwise end up wearing two rings. `[data-slot]` is what marks them. */
-:focus-visible:not([data-slot]) {
-  outline: none;
-  box-shadow: var(--shadow-focus);
-}
+/* Selection, the focus ring and the reduced-motion rule are the design
+   system's, from @gpt/ui/base.css (pulled in by theme.css). */
 
 /* ── Window-specific base ──────────────────────────────────────────────────
    The panel is a frameless, transparent window: the OS surface must stay
@@ -86,11 +74,11 @@ html[data-window='panel'] textarea {
    timeline has not started yet holds the `from` frame — an invisible panel.
    The slower body duration carries the stagger instead. */
 html[data-window='panel'] [data-panel-enter] {
-  animation: panel-enter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: panel-enter var(--duration-sixteenth) var(--ease-out);
 }
 
 html[data-window='panel'] [data-panel-stagger] {
-  animation: panel-stagger 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: panel-stagger var(--duration-eighth) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,7 +135,7 @@ html[data-window='panel'] [data-slot='command-item'][data-selected='true'] {
 .panel-staff {
   background-image: repeating-linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--color-foreground) 7%, transparent) 0 1px,
+    color-mix(in oklch, var(--color-fg-1) 7%, transparent) 0 1px,
     transparent 1px 5px
   );
   mask-image: linear-gradient(to right, transparent, black 80%);

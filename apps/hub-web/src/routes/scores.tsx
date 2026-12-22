@@ -80,14 +80,14 @@ function ScoreRow({
             <Link
               to="/scores/$scoreId"
               params={{ scoreId: score.id }}
-              className="truncate rounded-sm text-base text-foreground transition-colors duration-100 hover:text-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="truncate rounded-sm text-base text-foreground transition-colors hover:text-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {score.name}
             </Link>
             {unfinished && (
               <Badge
                 variant="outline"
-                className="shrink-0 rounded-sm border-border-strong bg-popover text-xs font-normal text-warning-bright"
+                className="shrink-0 rounded-sm border-border-strong bg-popover text-xs font-normal text-warning"
               >
                 {t('scores.setupUnfinished')}
               </Badge>
@@ -197,7 +197,7 @@ function ScoresPage() {
       {upstreamDown && (
         <div className="flex flex-none flex-wrap items-center justify-between gap-4 border-b border-border bg-card px-6 py-3.5">
           <p className="flex items-center gap-3 text-base leading-snug text-foreground">
-            <span aria-hidden className="size-1.5 shrink-0 bg-warning-bright" />
+            <span aria-hidden className="size-1.5 shrink-0 bg-warning" />
             {t('scores.upstreamDown')}
           </p>
           <Button
@@ -261,9 +261,9 @@ function ScoresPage() {
                   key={row}
                   className="flex h-10 items-center gap-4 border-b border-border-subtle px-4 last:border-b-0"
                 >
-                  <Skeleton className="h-2.5 w-[140px] rounded-none bg-popover" />
-                  <Skeleton className="h-2.5 flex-1 rounded-none bg-card" />
-                  <Skeleton className="h-2.5 w-20 rounded-none bg-card" />
+                  <Skeleton className="h-2.5 w-[140px] rounded-xs bg-popover" />
+                  <Skeleton className="h-2.5 flex-1 rounded-xs bg-card" />
+                  <Skeleton className="h-2.5 w-20 rounded-xs bg-card" />
                 </div>
               ))}
             </div>

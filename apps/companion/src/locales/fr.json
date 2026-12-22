@@ -99,6 +99,11 @@
       }
     },
     "stage": {
+      "legend": {
+        "added": "ajout",
+        "removed": "suppression",
+        "changed": "modification"
+      },
       "allTracks": "Toutes les pistes",
       "tracks": "Pistes",
       "trackUnchanged": "aucun changement",
@@ -122,6 +127,8 @@
       "restore": "Restaurer"
     },
     "playback": {
+      "mute": "Couper {{track}}",
+      "solo": "Isoler {{track}}",
       "play": "Lecture",
       "pause": "Pause",
       "stop": "Stop",
@@ -203,6 +210,12 @@
     "link": {
       "opened": "Sur la branche « {{branch}} ».",
       "notHere": "Cette partition n'est pas sur cet ordinateur. Ouvre-la sur {{hub}} et clique sur Cloner."
+    },
+    "theme": {
+      "label": "Thème",
+      "system": "Comme le système",
+      "dark": "Scène sombre",
+      "light": "Plein jour"
     }
   }
 }

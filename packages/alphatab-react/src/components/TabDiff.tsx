@@ -17,6 +17,7 @@ import {
   type ScoreDiff,
 } from "@gpt/gpt-core";
 import { Root } from "./Root";
+import type { ScorePalette } from "../lib/palette";
 import { Viewport } from "./Viewport";
 import { useAlphaTabContext } from "../context/AlphaTabContext";
 import type {
@@ -68,6 +69,8 @@ export interface TabDiffProps {
    */
   trackIndex?: number | null;
   settings?: AlphaTabSettings;
+  /** Notation and track colours for both panes; live, so a theme change re-renders. */
+  palette?: ScorePalette;
   /**
    * How many bars each row aims for. Both panes break their rows at the same
    * aligned measures, so a row can end up wider than this where one score has
@@ -90,30 +93,35 @@ export interface TabDiffProps {
 
 // ─── Default colors ───────────────────────────────────────────────────────────
 //
-// Red is what the edit took away, green what it brought — a note whose fret went
-// from 1 to 2 is red on the left and green on the right. Orange never fills a
+// The design system's diff tokens, read live so both themes work: removed
+// (red) is what the edit took away, added (teal, never green, so it does not
+// lean on red–green vision) what it brought. Changed (amber) never fills a
 // measure; it only ticks the edge of one that was touched, so the eye lands on
-// the measure and then on the note inside it.
+// the measure and then on the note inside it. The pane headers carry the
+// symbols + − ~ so colour is never the only signal.
 
 const FILL: Record<BarChangeType, string> = {
-  added:   "oklch(58% 0.13 145 / 18%)",
-  removed: "oklch(55% 0.16 22  / 18%)",
-  changed: "oklch(65% 0.14 60  / 18%)",
+  added:   "var(--color-added-bg)",
+  removed: "var(--color-removed-bg)",
+  changed: "var(--color-changed-bg)",
 };
 
 const STROKE: Record<BarChangeType, string> = {
-  added:   "oklch(58% 0.13 145 / 70%)",
-  removed: "oklch(55% 0.16 22  / 70%)",
-  changed: "oklch(65% 0.14 60  / 70%)",
+  added:   "var(--color-added)",
+  removed: "var(--color-removed)",
+  changed: "var(--color-changed)",
 };
 
 // A note head is a few pixels across, so its highlight has to be denser than a
-// whole-measure wash to read at all.
+// whole-measure wash to read at all. The -bg tints are too faint for that and
+// there is no denser token, so it is mixed from the state colour.
 const MARK_FILL: Record<BarChangeType, string> = {
-  added:   "oklch(58% 0.13 145 / 32%)",
-  removed: "oklch(55% 0.16 22  / 32%)",
-  changed: "oklch(65% 0.14 60  / 32%)",
+  added:   "color-mix(in srgb, var(--color-added) 32%, transparent)",
+  removed: "color-mix(in srgb, var(--color-removed) 32%, transparent)",
+  changed: "color-mix(in srgb, var(--color-changed) 32%, transparent)",
 };
+
+const SYMBOL: Record<BarChangeType, string> = { added: "+", removed: "\u2212", changed: "~" };
 
 /** Pane width a bar wants before its notes start to crowd, in px. */
 const BAR_WIDTH = 175;
@@ -222,7 +230,7 @@ function BarOverlays({
             [
               `background:${MARK_FILL[markType]}`,
               `border:1px solid ${strokeRef.current[markType]}`,
-              "border-radius:3px",
+              "border-radius:var(--radius-xs)",
             ].join(";"),
           );
         }
@@ -365,11 +373,11 @@ function DiffGutter({
       ref={gutterRef}
       onClick={handlePointer}
       style={{
-        width: "12px",
+        width: "var(--space-3)",
         flexShrink: 0,
         position: "relative",
-        background: "rgba(0,0,0,0.5)",
-        borderLeft: "1px solid rgba(255,255,255,0.05)",
+        background: "var(--color-surface)",
+        borderLeft: "1px solid var(--color-border)",
         cursor: "pointer",
         userSelect: "none",
       }}
@@ -383,12 +391,12 @@ function DiffGutter({
           height: `${vpRatio * 100}%`,
           left: 0,
           right: 0,
-          background: "rgba(255,255,255,0.06)",
-          borderTop: "1px solid rgba(255,255,255,0.18)",
-          borderBottom: "1px solid rgba(255,255,255,0.18)",
+          background: "var(--color-surface-hover)",
+          borderTop: "1px solid var(--color-border-strong)",
+          borderBottom: "1px solid var(--color-border-strong)",
           pointerEvents: "none",
           boxSizing: "border-box",
-          transition: "top 80ms linear",
+          transition: "top var(--transition-fast)",
         }}
       />
 
@@ -435,24 +443,24 @@ function DiffPaneHeader({
       style={{
         display: "flex",
         alignItems: "center",
-        gap: "10px",
-        padding: "6px 14px",
-        borderBottom: "1px solid rgba(255,255,255,0.07)",
-        fontSize: "11px",
-        letterSpacing: "0.08em",
+        gap: "var(--space-3)",
+        padding: "var(--space-2) var(--space-4)",
+        borderBottom: "1px solid var(--color-border)",
+        fontSize: "var(--text-xs)",
+        letterSpacing: "var(--tracking-widest)",
         textTransform: "uppercase",
-        color: "rgba(255,255,255,0.45)",
+        color: "var(--color-fg-2)",
         flexShrink: 0,
-        background: "rgba(0,0,0,0.25)",
+        background: "var(--color-surface)",
       }}
     >
-      <span style={{ color: "rgba(255,255,255,0.75)", fontWeight: 600 }}>{label}</span>
-      <span style={{ display: "flex", gap: "6px", marginLeft: "auto" }}>
+      <span style={{ color: "var(--color-fg-1)", fontWeight: "var(--weight-bold)" }}>{label}</span>
+      <span style={{ display: "flex", gap: "var(--space-2)", marginLeft: "auto" }}>
         {changed > 0 && <Chip count={changed} type="changed" fill={fill} />}
         {added   > 0 && <Chip count={added}   type="added"   fill={fill} />}
         {removed > 0 && <Chip count={removed} type="removed" fill={fill} />}
         {total === 0 && (
-          <span style={{ color: "rgba(255,255,255,0.22)", fontSize: "10px" }}>
+          <span style={{ color: "var(--color-fg-3)", letterSpacing: "var(--tracking-normal)", textTransform: "none" }}>
             unchanged
           </span>
         )}
@@ -462,24 +470,29 @@ function DiffPaneHeader({
 }
 
 function Chip({ count, type, fill }: { count: number; type: BarChangeType; fill: Record<BarChangeType, string> }) {
-  const labels: Record<BarChangeType, string> = { added: "A", removed: "R", changed: "C" };
+  // A diff badge: tint, state colour and the symbol, so no one has to tell
+  // teal from red.
   return (
     <span
       title={`${count} bars ${type}`}
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: "3px",
-        padding: "1px 5px",
-        borderRadius: "2px",
+        gap: "var(--space-1)",
+        height: "var(--space-5)",
+        padding: "0 var(--space-2)",
+        borderRadius: "var(--radius-pill)",
+        border: `1px solid color-mix(in oklch, ${STROKE[type]} 40%, transparent)`,
         background: fill[type],
-        color: "rgba(255,255,255,0.75)",
-        fontFamily: "monospace",
-        fontSize: "10px",
+        color: STROKE[type],
+        fontFamily: "var(--font-mono)",
+        fontSize: "var(--text-xs)",
+        fontWeight: "var(--weight-bold)",
+        letterSpacing: "var(--tracking-normal)",
       }}
     >
+      <span aria-hidden>{SYMBOL[type]}</span>
       {count}
-      <span style={{ opacity: 0.6 }}>{labels[type]}</span>
     </span>
   );
 }
@@ -549,6 +562,7 @@ export function TabDiff({
   diff,
   trackIndex = null,
   settings,
+  palette,
   barsPerRow,
   colors,
   borderColors,
@@ -834,6 +848,7 @@ export function TabDiff({
             tracks={baseTracks}
             systemsLayout={baseSystems}
             settings={paneSettings}
+            palette={palette}
             onApiReady={(api) => { baseApi.current = api; }}
             onPostRenderFinished={realign}
           >
@@ -851,7 +866,7 @@ export function TabDiff({
       </div>
 
       {/* ── Divider ──────────────────── */}
-      <div style={{ width: "1px", flexShrink: 0, background: "rgba(255,255,255,0.08)" }} />
+      <div style={{ width: "1px", flexShrink: 0, background: "var(--color-border)" }} />
 
       {/* ── Head pane ────────────────── */}
       <div style={paneStyle}>
@@ -862,6 +877,7 @@ export function TabDiff({
             tracks={headTracks}
             systemsLayout={headSystems}
             settings={paneSettings}
+            palette={palette}
             onApiReady={(api) => { headApi.current = api; }}
             onPostRenderFinished={realign}
           >

@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Kbd } from '@gpt/ui/kbd';
+import { Logotype } from '@gpt/ui/score/logotype';
 import { cn } from '@gpt/ui/lib/utils';
 
 /**
@@ -15,11 +16,7 @@ export function PanelShell({ className, children, ...props }: ComponentProps<'di
       data-panel-enter=""
       className={cn(
         'relative flex h-screen flex-col overflow-hidden rounded-lg',
-        'border border-border bg-popover text-foreground shadow-[var(--shadow-overlay)]',
-        // Hairline catch-light along the top edge — reads as a physical plate
-        // rather than a flat rectangle.
-        'before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px',
-        'before:bg-gradient-to-r before:from-transparent before:via-white/12 before:to-transparent',
+        'border border-border bg-popover text-foreground shadow-overlay',
         className,
       )}
       {...props}
@@ -38,7 +35,7 @@ export function PanelHeader({ children }: { children: ReactNode }) {
       {/* Five hairlines fading in from the left: a staff, as texture. */}
       <span
         aria-hidden
-        className="panel-staff pointer-events-none absolute inset-y-[7px] right-14 w-20"
+        className="panel-staff pointer-events-none absolute inset-y-2 right-14 w-20"
         data-tauri-drag-region
       />
       {children}
@@ -46,13 +43,14 @@ export function PanelHeader({ children }: { children: ReactNode }) {
   );
 }
 
-/** The Bauhaus mark: three bars stepping down, the accent in the middle. */
+/** The gpt wordmark at its UI size, 18px in a surface pill. */
 export function PanelMark() {
   return (
-    <span aria-hidden className="flex w-3 shrink-0 flex-col gap-[2px]" data-tauri-drag-region>
-      <span className="h-[2px] w-full bg-foreground" />
-      <span className="h-[2px] w-[60%] bg-brand" />
-      <span className="h-[2px] w-[30%] bg-foreground" />
+    <span
+      className="flex h-6 shrink-0 items-center rounded-pill border border-border bg-card px-2"
+      data-tauri-drag-region
+    >
+      <Logotype className="text-lg" data-tauri-drag-region />
     </span>
   );
 }
@@ -77,7 +75,7 @@ export function PanelFooter({ children }: { children: ReactNode }) {
 export function PanelHint({ keys, children }: { keys: string; children: ReactNode }) {
   return (
     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-      <Kbd className="h-4 min-w-4 bg-transparent px-0 font-mono text-foreground/70">{keys}</Kbd>
+      <Kbd className="h-4 min-w-4 bg-transparent px-0 font-mono text-foreground">{keys}</Kbd>
       {children}
     </span>
   );

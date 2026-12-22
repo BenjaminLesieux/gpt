@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { ChevronDown, Pause, Play, Repeat, Square } from 'lucide-react';
+import { Pause, Play, Repeat, Square } from 'lucide-react';
 import {
   AlphaTab,
-  darkTheme,
   usePlayback,
   usePlayerControls,
   usePlayerPosition,
@@ -11,25 +10,20 @@ import {
 } from '@gpt/alphatab-react';
 import { Button } from '../ui/button';
 import { ButtonGroup } from '../ui/button-group';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '../ui/dropdown-menu';
 import { Skeleton } from '../ui/skeleton';
 import { Slider } from '../ui/slider';
 import { Spinner } from '../ui/spinner';
 import { cn } from '../../lib/utils';
+import { useScorePalette } from './palette';
+import { TrackList, type TrackListLabels } from './track-list';
 
-export interface ScorePlayerLabels {
+export interface ScorePlayerLabels extends TrackListLabels {
   play: string;
   pause: string;
   stop: string;
   position: string;
   loop: string;
   speed: string;
-  allTracks: string;
   /** Shown in place of the score when alphaTab cannot read it. */
   failed: string;
   /** Shown while the soundfont, which arrives after the notation, loads. */
@@ -48,8 +42,8 @@ export interface ScorePlayerProps {
   className?: string;
 }
 
+// Colours are not settings: they come from the theme, through `palette`.
 const SETTINGS = {
-  ...darkTheme,
   core: { engine: 'svg' as const, logLevel: 'error' as const },
   player: {
     enablePlayer: true,
@@ -76,6 +70,7 @@ export function ScorePlayer({
     setOwnTrack(value);
     onTrackChange?.(value);
   };
+  const palette = useScorePalette();
 
   return (
     <div className={cn('flex min-h-0 flex-1 flex-col', className)}>
@@ -84,6 +79,7 @@ export function ScorePlayer({
         src={src}
         tracks={track === null ? undefined : [track]}
         settings={SETTINGS}
+        palette={palette}
       >
         <PlayerContent track={track} onTrackChange={setTrack} labels={labels} />
       </AlphaTab.Root>
@@ -102,95 +98,31 @@ function PlayerContent({ track, onTrackChange, labels }: TrackProps) {
 
   return (
     <>
-      {!error && (
-        <>
-          <ScoreToolbar track={track} onTrackChange={onTrackChange} labels={labels} />
-          <PlaybackBar labels={labels} />
-        </>
-      )}
+      {!error && <PlaybackBar labels={labels} />}
 
-      <AlphaTab.Stage
-        className="min-h-0 flex-1 overflow-auto bg-background"
-        cursorClassNames={{
-          bar: 'bg-accent/20',
-          beat: 'bg-brand/80',
-          selection: 'bg-brand-dim',
-          highlightColor: 'oklch(65% 0.14 60)',
-        }}
-        loading={<ScoreSkeleton />}
-        failed={() => (
-          <div className="flex h-full items-center justify-center bg-background p-8">
-            <p className="max-w-md text-center text-xs text-muted-foreground">{labels.failed}</p>
-          </div>
+      <div className="flex min-h-0 flex-1">
+        <AlphaTab.Stage
+          className="min-h-0 flex-1 overflow-auto bg-background"
+          cursorClassNames={{
+            // The cursors are drawn over the notation, so the bar is a tint, never a ground.
+            bar: 'bg-brand-dim',
+            beat: 'bg-brand',
+            selection: 'bg-brand-dim',
+            // The note being played, in sunburst: highlights and the current beat.
+            highlightColor: 'var(--color-accent-2)',
+          }}
+          loading={<ScoreSkeleton />}
+          failed={() => (
+            <div className="flex h-full items-center justify-center bg-background p-8">
+              <p className="max-w-md text-center text-sm text-muted-foreground">{labels.failed}</p>
+            </div>
+          )}
+        />
+        {!error && (
+          <TrackList value={track} onChange={onTrackChange} labels={labels} className="m-2 ml-0" />
         )}
-      />
+      </div>
     </>
-  );
-}
-
-/** The track names only exist once the score parses. */
-function ScoreToolbar({ track, onTrackChange, labels }: TrackProps) {
-  const { score } = useScore();
-  const { isReadyForPlayback } = usePlayback();
-  if (!score) return null;
-
-  return (
-    <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border px-2">
-      <TrackSelector
-        tracks={score.tracks.map((entry) => entry.name)}
-        value={track}
-        onChange={onTrackChange}
-        allTracks={labels.allTracks}
-      />
-      {!isReadyForPlayback && (
-        <span role="status" className="ml-auto text-xs text-muted-foreground">
-          {labels.loadingSounds}
-        </span>
-      )}
-    </div>
-  );
-}
-
-function TrackSelector({
-  tracks,
-  value,
-  onChange,
-  allTracks,
-}: {
-  tracks: string[];
-  /** `null` renders every track. */
-  value: number | null;
-  onChange(value: number | null): void;
-  allTracks: string;
-}) {
-  const label = value === null ? allTracks : (tracks[value] ?? '—');
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<Button variant="ghost" size="xs" className="text-muted-foreground" />}
-      >
-        {label}
-        <ChevronDown data-icon="inline-end" className="opacity-60" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
-        <DropdownMenuItem
-          onClick={() => onChange(null)}
-          className={cn('text-xs', value === null && 'text-brand-bright')}
-        >
-          {allTracks}
-        </DropdownMenuItem>
-        {tracks.map((name, index) => (
-          <DropdownMenuItem
-            key={`${name}-${index}`}
-            onClick={() => onChange(index)}
-            className={cn('text-xs', value === index && 'text-brand-bright')}
-          >
-            {name}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }
 
@@ -208,11 +140,11 @@ function PlaybackBar({ labels }: { labels: ScorePlayerLabels }) {
   const isPlaying = state === 'playing';
 
   return (
-    <div className="flex h-10 shrink-0 items-center gap-3 border-b border-border px-4">
-      <ButtonGroup>
+    <div className="flex h-15 shrink-0 items-center gap-3 border-b border-border px-4">
+      <span className="flex items-center gap-2">
+        {/* The play button: the 44px disc, primary — it is the main action here. */}
         <Button
-          variant="ghost"
-          size="icon-sm"
+          size="icon-lg"
           onClick={isPlaying ? pause : play}
           disabled={!isReadyForPlayback}
           aria-label={isPlaying ? labels.pause : labels.play}
@@ -220,25 +152,25 @@ function PlaybackBar({ labels }: { labels: ScorePlayerLabels }) {
           {!isReadyForPlayback ? (
             <Spinner />
           ) : isPlaying ? (
-            <Pause className="size-3.5" />
+            <Pause className="fill-current" />
           ) : (
-            <Play className="size-3.5" />
+            <Play className="ml-0.5 fill-current" />
           )}
         </Button>
         <Button
-          variant="ghost"
-          size="icon-sm"
+          variant="secondary"
+          size="icon"
           onClick={stop}
           disabled={!isReadyForPlayback || state === 'idle'}
           aria-label={labels.stop}
         >
-          <Square className="size-3.5" />
+          <Square />
         </Button>
-      </ButtonGroup>
+      </span>
 
-      <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+      <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
         {formatTime(currentTime)}
-        <span className="opacity-40"> / </span>
+        <span className="text-fg-3"> / </span>
         {formatTime(endTime)}
       </span>
 
@@ -256,14 +188,14 @@ function PlaybackBar({ labels }: { labels: ScorePlayerLabels }) {
 
       <Button
         variant="ghost"
-        size="icon-sm"
+        size="icon"
         onClick={() => setIsLooping(!isLooping)}
         disabled={!isReadyForPlayback}
         aria-pressed={isLooping}
         aria-label={labels.loop}
-        className={cn(isLooping && 'text-brand-bright')}
+        className={cn(isLooping && 'bg-brand-2 text-brand-2-foreground hover:bg-brand-2 hover:text-brand-2-foreground')}
       >
-        <Repeat className="size-3.5" />
+        <Repeat />
       </Button>
 
       <ButtonGroup aria-label={labels.speed}>
@@ -281,6 +213,12 @@ function PlaybackBar({ labels }: { labels: ScorePlayerLabels }) {
           </Button>
         ))}
       </ButtonGroup>
+
+      {!isReadyForPlayback && (
+        <span role="status" className="shrink-0 text-sm text-muted-foreground">
+          {labels.loadingSounds}
+        </span>
+      )}
     </div>
   );
 }

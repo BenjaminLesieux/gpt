@@ -1,5 +1,10 @@
-/* Brand faces. The Bauhaus family is licensed for the desktop app and
-   vendored here; the hub does not serve it. */
+/* Brand faces, bundled so the app renders offline. The Bauhaus family is
+   licensed for the desktop app and vendored here; the hub does not serve it.
+   Space Mono (OFL) comes from @fontsource and is emitted by Vite as local
+   woff2 files: hashes, paths, the wordmark and tablature metadata. */
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/400-italic.css';
+@import '@fontsource/space-mono/700.css';
 
 @font-face {
   font-family: "Bauhaus";

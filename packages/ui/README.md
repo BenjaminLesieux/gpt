@@ -22,8 +22,35 @@ In CSS, after the app's own `@import 'tailwindcss'`:
 @import '@gpt/ui/theme.css';
 ```
 
-`theme.css` pulls in `tokens.css` and maps the raw values onto shadcn's
-semantic slots. It deliberately does not import Tailwind itself.
+`theme.css` pulls in `tokens.css` and `base.css` and points shadcn's
+semantic slots at the token variables. It deliberately does not import
+Tailwind itself.
+
+## Tokens and themes
+
+`src/styles/tokens.json` is the design system's token file and the source of
+truth. `src/styles/tokens.css` is generated from it — never edit it by hand:
+
+```sh
+pnpm nx run @gpt/ui:tokens        # regenerate tokens.css
+pnpm nx run @gpt/ui:tokens:check  # fail if it has drifted (also a unit test)
+```
+
+Colours and shadows come in two themes: Dark stage (the default, on `:root`
+and `[data-theme="dark"]`) and Daylight (`[data-theme="light"]`). Set
+`data-theme` on `<html>`; every utility follows it at runtime. Token names
+are exactly those of tokens.json (`--color-bg`, `--space-4`, `--radius-pill`).
+
+`base.css` is hand-written: the focus ring, motion timing (`--beat`,
+`--duration-sixteenth`, `--ease-swing`), the `gpt-pulse` and `gpt-meter`
+keyframes, the reduced-motion rule and the `.track-<instrument>` classes.
+
+Utilities: shadcn's slots first (`bg-background`, `text-muted-foreground`,
+`border-input` …). Roles shadcn has no slot for use the token's own name or
+an alias written next to it in theme.css: `text-fg-3`, `bg-brand`
+(`--color-accent`), `bg-brand-2` (`--color-accent-2`), `text-diff-added`,
+`bg-track` (the colour of the nearest `.track-*` class), `rounded-pill`,
+`shadow-lift`.
 
 ## Adding a primitive
 
@@ -53,6 +80,7 @@ component in this directory importing from one place.
 
 ## Fonts
 
-`tokens.css` names the faces but ships none. The licensed Bauhaus family is
+`tokens.css` names the faces (`--font-sans`, `--font-mono`) but ships none. The licensed Bauhaus family is
 vendored in the companion (`apps/companion/src/styles/fonts.css`) because it
-is licensed for the desktop app; the hub substitutes Space Grotesk.
+is licensed for the desktop app, next to Space Mono from `@fontsource`;
+the hub substitutes Space Grotesk.

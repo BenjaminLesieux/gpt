@@ -9,6 +9,7 @@ import {
 } from "react";
 import * as alphaTab from "@coderline/alphatab";
 import { AlphaTabContext } from "../context/AlphaTabContext";
+import { applyResources, applyTrackColors, type ScorePalette } from "../lib/palette";
 import type {
   AlphaTabSettings,
   Score,
@@ -88,6 +89,11 @@ export interface RootProps extends RootEventProps {
    * Live updates to zoom use the dedicated `zoom` prop instead.
    */
   settings?: AlphaTabSettings;
+  /**
+   * Notation and track colours. Live, unlike `settings`: a new palette
+   * re-renders the score in it. Memoize it.
+   */
+  palette?: ScorePalette;
   /**
    * Page (vertical scroll) or horizontal scroll layout.
    * Changing this after mount requires remounting <Root> via a `key` prop.
@@ -192,6 +198,7 @@ export function Root({
   tracks,
   systemsLayout,
   settings,
+  palette,
   layout = "page",
   zoom = 1.0,
   onApiReady,
@@ -279,6 +286,10 @@ export function Root({
   systemsLayoutRef.current = systemsLayout;
   const tracksRef = useRef(tracks);
   tracksRef.current = tracks;
+  const paletteRef = useRef(palette);
+  paletteRef.current = palette;
+  /** The palette the score on screen was drawn in. */
+  const appliedPalette = useRef<ScorePalette | undefined>(undefined);
 
   /** What the api was last told to draw, so the same request is not made twice. */
   const rendered = useRef<{ tracks?: number[]; systemsLayout?: number[] }>({});
@@ -299,6 +310,11 @@ export function Root({
 
     const { layout: l, zoom: z, settings: s, useModelLayout } = initSettingsRef.current;
     const atApi = new alphaTab.AlphaTabApi(el, buildAtSettings(l, z, s, useModelLayout));
+    // Nothing is loaded yet, so the colours go in without a render.
+    if (paletteRef.current?.resources) {
+      applyResources(atApi, paletteRef.current);
+      atApi.updateSettings();
+    }
     // Bound here rather than with the other callbacks below: a byte source is
     // parsed synchronously inside `api.load()`, so an unreadable file emits
     // `error` before any effect has had a chance to subscribe.
@@ -321,6 +337,9 @@ export function Root({
       if (systemsLayoutRef.current) {
         applySystemsLayout(s, systemsLayoutRef.current);
       }
+      // Same reason: track colours set any later cost a second render.
+      applyTrackColors(s, paletteRef.current);
+      appliedPalette.current = paletteRef.current;
       rendered.current = {
         tracks: tracksRef.current,
         systemsLayout: systemsLayoutRef.current,
@@ -379,6 +398,19 @@ export function Root({
     rendered.current = { tracks, systemsLayout };
     api.renderTracks(toRender);
   }, [api, loadState, tracks, systemsLayout]);
+
+  // ── Palette (live) ─────────────────────────────────────────────────────────
+  // A theme change: new notation and track colours, one re-render. The load
+  // already drew the score in whatever palette was current then.
+  useEffect(() => {
+    if (!api || loadState.status !== "loaded") return;
+    if (appliedPalette.current === palette) return;
+    appliedPalette.current = palette;
+    applyResources(api, palette);
+    applyTrackColors(loadState.score, palette);
+    api.updateSettings();
+    api.render();
+  }, [api, loadState, palette]);
 
   // ── Zoom (live) ────────────────────────────────────────────────────────────
   // Only apply after a score is loaded — calling render() on the uninitialized

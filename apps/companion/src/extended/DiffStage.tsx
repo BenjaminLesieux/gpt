@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TabDiff, darkTheme } from '@gpt/alphatab-react';
-import { changeCounts } from '@gpt/gpt-core';
+import { TabDiff } from '@gpt/alphatab-react';
+import { useScorePalette } from '@gpt/ui/score/palette';
+import { changeCounts, instrumentOf, measureLane } from '@gpt/gpt-core';
+import { DiffBadge } from '@gpt/ui/score/diff-badge';
 import type { Version } from '@/lib/ipc';
 import { StageMessage, StageSpinner } from './ScoreStage';
-import { DiffTrackTabs } from './DiffTrackTabs';
+import { DiffTrackLanes } from './DiffTrackLanes';
 import { useVersionDiff } from './useVersionBytes';
 
+// Colours come from the theme, through `palette`, not from settings.
 const SETTINGS = {
-  ...darkTheme,
   core: { engine: 'svg' as const, logLevel: 'error' as const },
   // Two rendered scores side by side, and nothing to play: the synth would
   // only cost startup time here.
@@ -28,17 +30,30 @@ export function DiffStage({ fileId, base, head }: DiffStageProps) {
   // null is "All tracks": the stage opens on the whole score and narrows to one
   // instrument only when asked.
   const [track, setTrack] = useState<number | null>(null);
+  const palette = useScorePalette();
 
-  // Every track carries its own tally so the tabs can say where the edit landed
-  // before you switch to it.
+  // Every track carries its lane and its tally so the lanes can say where the
+  // edit landed before you switch to it. A track's instrument is read from the
+  // side that has it, head first.
   const tracks = useMemo(
     () =>
-      diff?.tracks.map((entry) => ({
-        name: entry.trackName,
-        changes: changeCounts(diff, entry.trackIndex).total,
-      })) ?? [],
+      diff?.tracks.map((entry) => {
+        const source =
+          entry.headTrack !== null
+            ? diff.head.tracks[entry.headTrack]
+            : entry.baseTrack !== null
+              ? diff.base.tracks[entry.baseTrack]
+              : undefined;
+        return {
+          name: entry.trackName,
+          instrument: source ? instrumentOf(source) : ('other' as const),
+          cells: measureLane(diff, entry.trackIndex),
+          changes: changeCounts(diff, entry.trackIndex).total,
+        };
+      }) ?? [],
     [diff],
   );
+  const scoreLane = useMemo(() => (diff ? measureLane(diff, null) : []), [diff]);
   // gpt-core's own summary is a fixed English sentence across all tracks; the
   // toolbar breaks down only what the selected tab shows.
   const counts = useMemo(
@@ -60,37 +75,33 @@ export function DiffStage({ fileId, base, head }: DiffStageProps) {
 
   return (
     <>
-      <div className="flex h-9 shrink-0 items-center gap-3 border-b border-border px-2">
-        <DiffTrackTabs
-          tracks={tracks}
-          totalChanges={scoreCounts.total}
-          value={track}
-          onChange={setTrack}
-        />
+      <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-4">
         {isIdentical ? (
-          <span className="font-mono text-[10px] text-muted-foreground">
+          <DiffBadge kind="equal">
             {t(track === null ? 'extended.stage.identicalScore' : 'extended.stage.identical')}
-          </span>
+          </DiffBadge>
         ) : (
-          <span className="flex items-center gap-2.5 font-mono text-[10px]">
+          <>
             {counts.changed > 0 && (
-              <span className="text-diff-changed">
-                {t('extended.stage.changedBars', { count: counts.changed })}
-              </span>
+              <DiffBadge kind="changed">{t('extended.stage.changedBars', { count: counts.changed })}</DiffBadge>
             )}
             {counts.added > 0 && (
-              <span className="text-diff-added">
-                {t('extended.stage.addedBars', { count: counts.added })}
-              </span>
+              <DiffBadge kind="added">{t('extended.stage.addedBars', { count: counts.added })}</DiffBadge>
             )}
             {counts.removed > 0 && (
-              <span className="text-diff-removed">
-                {t('extended.stage.removedBars', { count: counts.removed })}
-              </span>
+              <DiffBadge kind="removed">{t('extended.stage.removedBars', { count: counts.removed })}</DiffBadge>
             )}
-          </span>
+          </>
         )}
       </div>
+
+      <DiffTrackLanes
+        tracks={tracks}
+        score={{ cells: scoreLane, changes: scoreCounts.total }}
+        value={track}
+        onChange={setTrack}
+        className="max-h-64 shrink-0 border-b border-border bg-card px-4 py-3"
+      />
 
       <TabDiff
         base={baseBytes}
@@ -98,6 +109,7 @@ export function DiffStage({ fileId, base, head }: DiffStageProps) {
         diff={diff}
         trackIndex={track}
         settings={SETTINGS}
+        palette={palette}
         baseLabel={versionLabel(base, t('extended.timeline.autoSnapshot'))}
         headLabel={versionLabel(head, t('extended.timeline.autoSnapshot'))}
         style={{ flex: 1, minHeight: 0 }}

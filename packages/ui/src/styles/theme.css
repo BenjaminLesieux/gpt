@@ -1,116 +1,152 @@
 /* ============================================================
    Gitarpro design system — Tailwind v4 theme.
    Shared by the companion and the hub so the two halves of the
-   product cannot drift apart. Raw values live in tokens.css;
-   this file is only the mapping onto shadcn's semantic slots.
+   product cannot drift apart. Values live in tokens.css (generated
+   from tokens.json) and switch with [data-theme]; this file only
+   points Tailwind's and shadcn's names at them, so every utility
+   follows the theme at runtime.
 
    Consumers do the `@import 'tailwindcss'` themselves — doing it
    here too would pull the whole framework in twice.
+
+   `inline` matters: a utility compiles to the var() written here,
+   not to a copy of the theme variable. Where a name below is the
+   same as the token (--font-sans, --radius-md, --text-xs …) the
+   unlayered declaration in tokens.css wins over the copy Tailwind
+   emits in its theme layer, so there is no cycle.
    ============================================================ */
 @import './tokens.css';
+@import './base.css';
 
 /* Tailwind scans the importing app by default, which would miss the
    utility classes baked into this package's own components. */
 @source '../components';
 
+/* Base UI marks orientation as data-orientation="…"; the shadcn classes say
+   data-horizontal: and data-vertical:, which Tailwind would read as bare
+   [data-horizontal] attributes that never exist. */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
 @theme inline {
-  /* Fonts — Space Mono is not vendored yet; the fallback stack carries it. */
-  --font-sans: 'Bauhaus', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Space Mono', 'Fira Code', 'Courier New', monospace;
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 
-  /* Core surfaces — raw values to avoid collision with design-system token names */
-  --color-background:          #0c0c0c;
-  --color-foreground:          #f0f0f0;
-  --color-card:                #141414;
-  --color-card-foreground:     #f0f0f0;
-  --color-popover:             #1c1c1c;
-  --color-popover-foreground:  #f0f0f0;
+  /* ── shadcn slots ─────────────────────────────────────── */
+  --color-background:           var(--color-bg);
+  --color-foreground:           var(--color-fg-1);
+  --color-card:                 var(--color-surface);
+  --color-card-foreground:      var(--color-fg-1);
+  --color-popover:              var(--color-surface-raised);
+  --color-popover-foreground:   var(--color-fg-1);
 
-  /* shadcn "primary" = brand accent (cold brick-red, used sparingly) */
-  --color-primary:             oklch(55% 0.16 22);
-  --color-primary-foreground:  #0c0c0c;
+  /* shadcn "primary" = the brand accent, amp red. */
+  --color-primary:              var(--color-accent);
+  --color-primary-foreground:   var(--color-on-accent);
 
-  /* Subdued surfaces */
-  --color-secondary:           #1c1c1c;
-  --color-secondary-foreground:#f0f0f0;
-  --color-muted:               #141414;
-  --color-muted-foreground:    #8a8a8a;
+  --color-secondary:            var(--color-surface-raised);
+  --color-secondary-foreground: var(--color-fg-1);
+  --color-muted:                var(--color-surface);
+  /* Secondary text and labels. Tertiary text has its own utility, fg-3. */
+  --color-muted-foreground:     var(--color-fg-2);
 
-  /* shadcn "accent" = hover/selected surface (NOT the brand color) */
-  --color-accent:              #242424;
-  --color-accent-foreground:   #f0f0f0;
+  /* shadcn "accent" = the hover surface, NOT the brand colour. Raw CSS that
+     writes var(--color-accent) gets the brand red from tokens.css. */
+  --color-accent:               var(--color-surface-hover);
+  --color-accent-foreground:    var(--color-fg-1);
 
-  /* Destructive = brand red */
-  --color-destructive:         oklch(55% 0.16 22);
-  --color-destructive-foreground: #0c0c0c;
+  --color-destructive:          var(--color-danger);
+  --color-destructive-foreground: var(--color-on-accent);
 
-  /* Strokes */
-  --color-border:              #2a2a2a;
-  --color-input:               #2a2a2a;
-  /* Neutral on purpose: red is spoken for by destructive/brand/diff-removed,
-     and a red focus ring makes every focused field look like it failed
-     validation. Hue is what separates "you are here" from "this is wrong". */
-  --color-ring:                oklch(80% 0 0 / 70%);
+  --color-border:               var(--color-border);
+  /* Inputs and toggles carry meaning at their edge: border-strong, 3:1. */
+  --color-input:                var(--color-border-strong);
+  --color-ring:                 var(--color-focus);
 
-  /* History graph — raw values in tokens.css, promoted to utilities here. */
-  --color-graph-line:          #5e5e5e;
-  --color-graph-line-branch:   #3d3d3d;
-  --color-graph-node:          #cfcfcf;
+  /* ── Design-system roles shadcn has no slot for ───────── */
+  /* Named after the token they read, so the mapping is one-to-one. */
+  --color-fg-3:                 var(--color-fg-3);
+  --color-border-subtle:        var(--color-border-subtle);
+  --color-border-strong:        var(--color-border-strong);
+  --color-overlay:              var(--color-overlay);
 
-  /* Diff palette */
-  --color-diff-added:          oklch(58% 0.13 145);
-  --color-diff-added-bg:       oklch(58% 0.13 145 / 12%);
-  --color-diff-removed:        oklch(55% 0.16 22);
-  --color-diff-removed-bg:     oklch(55% 0.16 22 / 12%);
-  --color-diff-changed:        oklch(65% 0.14 60);
-  --color-diff-changed-bg:     oklch(65% 0.14 60 / 12%);
+  --color-brand:                var(--color-accent);
+  --color-brand-bright:         var(--color-accent-bright);
+  --color-brand-dim:            var(--color-accent-dim);
+  --color-brand-border:         var(--color-accent-border);
+  --color-brand-foreground:     var(--color-on-accent);
+  --color-brand-2:              var(--color-accent-2);
+  --color-brand-2-foreground:   var(--color-on-accent-2);
 
-  /* Brand aliases — explicit accent usage in components */
-  --color-brand:               oklch(55% 0.16 22);
-  --color-brand-bright:        oklch(62% 0.18 22);
-  --color-brand-dim:           oklch(55% 0.16 22 / 15%);
-  --color-brand-border:        oklch(55% 0.16 22 / 40%);
+  --color-diff-added:           var(--color-added);
+  --color-diff-added-bg:        var(--color-added-bg);
+  --color-diff-removed:         var(--color-removed);
+  --color-diff-removed-bg:      var(--color-removed-bg);
+  --color-diff-changed:         var(--color-changed);
+  --color-diff-changed-bg:      var(--color-changed-bg);
 
-  /* Stroke values tokens.css carries as raw vars, promoted to utilities. */
-  --color-border-subtle:       #1f1f1f;
-  --color-border-strong:       #3a3a3a;
+  --color-success:              var(--color-success);
+  --color-warning:              var(--color-warning);
+  --color-danger:               var(--color-danger);
+  --color-info:                 var(--color-info);
 
-  /* Semantic status */
-  --color-success:             oklch(58% 0.13 145);
-  --color-warning:             oklch(65% 0.14 60);
-  --color-info:                oklch(60% 0.12 230);
-  /* Lifted variants, for status text on the raised surfaces. The base
-     pair is tuned for fills; these clear AA as type on #1c1c1c. */
-  --color-success-bright:      oklch(68% 0.13 145);
-  --color-success-border:      oklch(58% 0.13 145 / 50%);
-  --color-warning-bright:      oklch(72% 0.12 60);
+  /* The colour of the track class on an ancestor: bg-track, text-track. */
+  --color-track:                var(--track);
 
-  /* Radii — Bauhaus sharp */
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 4px;
-  --radius-xl: 4px;
-  --radius:    2px;
+  /* The history graph has no tokens of its own; it borrows the stroke and
+     text greys, which keeps it quieter than anything with a meaning. */
+  --color-graph-line:           var(--color-border-strong);
+  --color-graph-line-branch:    var(--color-border);
+  --color-graph-node:           var(--color-fg-2);
 
-  /* Typography scale */
-  --text-xs:   11px;
-  --text-sm:   12px;
-  --text-base: 14px;
-  --text-md:   16px;
-  --text-lg:   18px;
-  --text-xl:   22px;
-  --text-2xl:  28px;
-  --text-3xl:  36px;
-  --text-4xl:  48px;
+  /* ── Shape ────────────────────────────────────────────── */
+  --radius-xs:   var(--radius-xs);
+  --radius-sm:   var(--radius-sm);
+  --radius-md:   var(--radius-md);
+  --radius-lg:   var(--radius-lg);
+  --radius-xl:   var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+  /* shadcn's base radius: fields are radius-sm. */
+  --radius:      var(--radius-sm);
 
-  /* Line heights */
-  --leading-tight:  1.2;
-  --leading-snug:   1.35;
-  --leading-normal: 1.5;
-  --leading-loose:  1.7;
+  --shadow-lift:    var(--shadow-lift);
+  --shadow-menu:    var(--shadow-menu);
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-focus:   var(--shadow-focus);
 
-  /* Letter spacing */
-  --tracking-tight:   -0.02em;
-  --tracking-wide:     0.04em;
-  --tracking-widest:   0.12em;
+  /* ── Type ─────────────────────────────────────────────── */
+  --text-xs:   var(--text-xs);
+  --text-sm:   var(--text-sm);
+  --text-base: var(--text-base);
+  --text-md:   var(--text-md);
+  --text-lg:   var(--text-lg);
+  --text-xl:   var(--text-xl);
+  --text-2xl:  var(--text-2xl);
+  --text-3xl:  var(--text-3xl);
+  --text-4xl:  var(--text-4xl);
+
+  --leading-tight:  var(--leading-tight);
+  --leading-snug:   var(--leading-snug);
+  --leading-normal: var(--leading-normal);
+  --leading-loose:  var(--leading-loose);
+
+  --tracking-tight:   var(--tracking-tight);
+  --tracking-normal:  var(--tracking-normal);
+  --tracking-wide:    var(--tracking-wide);
+  --tracking-widest:  var(--tracking-widest);
+
+  --font-weight-light:    var(--weight-light);
+  --font-weight-normal:   var(--weight-regular);
+  --font-weight-medium:   var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold:     var(--weight-bold);
+
+  /* ── Motion ───────────────────────────────────────────── */
+  /* Every transition-* utility runs on a sixteenth unless it says otherwise. */
+  --default-transition-duration: var(--duration-sixteenth);
+  --default-transition-timing-function: var(--ease-out);
+  --ease-out:   var(--ease-out);
+  --ease-swing: var(--ease-swing);
+  --animate-pulse-on-beat: gpt-pulse var(--beat) var(--ease-out) infinite;
+  --animate-meter:         gpt-meter var(--beat) var(--ease-out) infinite;
 }

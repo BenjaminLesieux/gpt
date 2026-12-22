@@ -12,7 +12,7 @@ export function TrackFirstFile({ onAddFile }: { onAddFile(): void }) {
     <PanelBody data-panel-stagger="">
       <Empty className="flex-1 justify-center gap-3 p-6">
         <EmptyHeader className="gap-1.5">
-          <EmptyMedia variant="icon" className="mb-1 size-9 rounded-none bg-brand-dim text-brand-bright">
+          <EmptyMedia variant="icon" className="mb-1 size-9 rounded-md bg-brand-dim text-brand-bright">
             <FileMusic className="size-5" />
           </EmptyMedia>
           <EmptyTitle className="text-md font-bold tracking-tight">

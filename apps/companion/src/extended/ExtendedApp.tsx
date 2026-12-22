@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeftRight, ChevronDown, CloudDownload, FilePlus2, RotateCcw, X } from 'lucide-react';
 import { Button } from '@gpt/ui/button';
+import { Logotype } from '@gpt/ui/score/logotype';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,6 +25,7 @@ import { isMac } from '@/lib/platform';
 import { SignIn } from '@/sign-in/SignIn';
 import { useAuth } from '@/sign-in/useAuth';
 import { AccountMenu } from './AccountMenu';
+import { ThemeMenu } from './ThemeMenu';
 import { AdoptDialog } from './AdoptDialog';
 import { ClaimDialog } from './ClaimDialog';
 import { DiffStage } from './DiffStage';
@@ -353,13 +355,19 @@ function Shell({
             isMac && 'pl-20',
           )}
         >
-          <span className="text-xs font-bold tracking-widest uppercase" data-tauri-drag-region>
-            {t('extended.title')}
+          {/* The wordmark at its UI size, in a surface pill; the name stays for screen readers. */}
+          <span
+            className="flex h-6 shrink-0 items-center rounded-pill border border-border bg-card px-2"
+            data-tauri-drag-region
+          >
+            <Logotype aria-hidden className="text-lg" data-tauri-drag-region />
+            <span className="sr-only">{t('extended.title')}</span>
           </span>
           <div className="flex min-w-0 flex-1 items-center gap-4" data-tauri-drag-region>
             {header}
           </div>
           <UpdateButton onError={onError} />
+          <ThemeMenu />
           {account}
         </header>
         {children}
@@ -393,12 +401,12 @@ function StageHeader({
         {base && (
           <>
             <VersionPill version={base} tone="base" />
-            <ArrowLeftRight aria-hidden className="size-3 shrink-0 text-muted-foreground/40" />
+            <ArrowLeftRight aria-hidden className="size-3 shrink-0 text-fg-3" />
           </>
         )}
         <VersionPill version={head} tone="head" />
         <time
-          className="shrink-0 font-mono text-[10px] text-muted-foreground"
+          className="shrink-0 font-mono text-xs text-fg-3"
           dateTime={head.at.toISOString()}
         >
           {formatRelative(head.at, dateLocale(i18n.language))}
@@ -435,11 +443,11 @@ function VersionPill({ version, tone }: { version: Version; tone: 'base' | 'head
     <span className="flex min-w-0 items-center gap-1.5">
       <span
         aria-hidden
-        className={cn('h-3 w-0.5 shrink-0', tone === 'base' ? 'bg-diff-removed' : 'bg-brand')}
+        className={cn('h-4 w-1 shrink-0 rounded-pill', tone === 'base' ? 'bg-diff-removed' : 'bg-brand')}
       />
       <span
         className={cn(
-          'truncate text-xs',
+          'truncate text-sm',
           version.kind === 'named' ? 'text-foreground' : 'text-muted-foreground italic',
         )}
         title={label}
@@ -471,7 +479,7 @@ function FileSelector({ files, selected, onSelect, onAddFile, onAdopt }: FileSel
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="xs" />}>
         {selected.name}
-        <ChevronDown data-icon="inline-end" className="opacity-60" />
+        <ChevronDown data-icon="inline-end" className="text-fg-3" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="max-w-100">
         {files.map((file) => (
@@ -543,11 +551,11 @@ function Strip({
       className={cn(
         'flex shrink-0 items-center gap-2 border-b py-1 pr-1 pl-4',
         tone === 'error'
-          ? 'border-destructive/30 bg-destructive/10 text-destructive'
-          : 'border-border bg-accent/40 text-foreground/80',
+          ? 'border-destructive/40 bg-diff-removed-bg text-destructive'
+          : 'border-border bg-card text-muted-foreground',
       )}
     >
-      <span className="min-w-0 flex-1 truncate font-mono text-[10px]" title={message}>
+      <span className="min-w-0 flex-1 truncate font-mono text-xs" title={message}>
         {message}
       </span>
       <Button
@@ -555,7 +563,7 @@ function Strip({
         size="icon-xs"
         onClick={onDismiss}
         aria-label={t('panel.dismissError')}
-        className={cn(tone === 'error' && 'text-destructive hover:bg-destructive/20')}
+        className={cn(tone === 'error' && 'text-destructive hover:text-destructive')}
       >
         <X />
       </Button>

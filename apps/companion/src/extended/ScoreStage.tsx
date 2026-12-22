@@ -35,6 +35,9 @@ export function ScoreStage({ fileId, version }: ScoreStageProps) {
         loop: t('extended.playback.loop'),
         speed: t('extended.playback.speed'),
         allTracks: t('extended.stage.allTracks'),
+        tracks: t('extended.stage.tracks'),
+        mute: (track) => t('extended.playback.mute', { track }),
+        solo: (track) => t('extended.playback.solo', { track }),
         failed: t('extended.stage.noScore'),
         loadingSounds: t('extended.playback.loadingSounds'),
       }}

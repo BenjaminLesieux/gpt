@@ -18,6 +18,10 @@ export type {
 } from "./types/diff";
 export type { Commit, CommitAuthor, Branch, RepoStatus } from "./types/commit";
 
+// Instrument families, for track colours
+export { INSTRUMENTS, instrumentOf, instrumentFromProgram } from "./instrument";
+export type { Instrument } from "./instrument";
+
 // Merge types
 export type {
   MergeCell,
@@ -45,7 +49,8 @@ export type { ConflictSidecar, FileConflictState, SidecarConflict } from "./type
 export { CONFLICT_SIDECAR, unresolvedCount, isFullyResolved } from "./types/conflicts";
 
 // Core functions
-export { diffScores, barsForTrack, changedBars, changeCounts } from "./diff";
+export { diffScores, barsForTrack, changedBars, changeCounts, measureLane } from "./diff";
+export type { LaneCell } from "./diff";
 export { changedContent, barContent } from "./barContent";
 export { alignedSystems, DEFAULT_BARS_PER_ROW } from "./systems";
 export type { AlignedSystems } from "./systems";

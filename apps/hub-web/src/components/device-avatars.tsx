@@ -52,7 +52,7 @@ export function DeviceAvatars({ tokens }: { tokens: ScoreToken[] }) {
                 // A div is not in the tab order, and the name of the machine
                 // lives only in the tooltip this opens.
                 tabIndex={0}
-                className={`${SQUARE} ${device.stale ? 'opacity-50' : ''}`}
+                className={`${SQUARE} ${device.stale ? 'opacity-40' : ''}`}
               />
             }
           >

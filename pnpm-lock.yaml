@@ -216,6 +216,9 @@ importers:
       '@coderline/alphatab-vite':
         specifier: 1.9.0-alpha.1785
         version: 1.9.0-alpha.1785(patch_hash=11a6d58e4ef4c4e21d379934253545ae5e5722b7c1396302717e34ccee761a91)(@types/node@24.12.2)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.46.1)(tsx@4.23.13)(yaml@2.8.3)
+      '@fontsource/space-mono':
+        specifier: 5.2.9
+        version: 5.2.9
       '@tauri-apps/cli':
         specifier: ^2.11.4
         version: 2.11.4
@@ -322,6 +325,9 @@ importers:
       '@gpt/alphatab-react':
         specifier: workspace:^
         version: link:../alphatab-react
+      '@gpt/gpt-core':
+        specifier: workspace:^
+        version: link:../gpt-core
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1811,6 +1817,9 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
+
+  '@fontsource/space-mono@5.2.9':
+    resolution: {integrity: sha512-b61faFOHEISQ/pD25G+cfGY9o/WW6lRv6hBQQfpWvEJ4y1V+S4gmth95EVyBE2VL3qDYHeVQ8nBzrplzdXTDDg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -8986,6 +8995,8 @@ snapshots:
       react-dom: 19.2.5(react@19.2.5)
 
   '@floating-ui/utils@0.2.11': {}
+
+  '@fontsource/space-mono@5.2.9': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

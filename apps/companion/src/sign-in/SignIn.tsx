@@ -52,7 +52,7 @@ export function SignIn({ auth, compact = false }: { auth: Auth; compact?: boolea
       <EmptyHeader className={cn(compact && 'gap-1.5')}>
         <EmptyMedia
           variant="icon"
-          className={cn(compact && 'mb-1 size-9 rounded-none bg-brand-dim text-brand-bright')}
+          className={cn(compact && 'mb-1 size-9 rounded-md bg-brand-dim text-brand-bright')}
         >
           <LogIn className={cn(compact && 'size-5')} />
         </EmptyMedia>

@@ -219,7 +219,10 @@
     "position": "Position de lecture",
     "loop": "Boucle",
     "speed": "Vitesse de lecture",
-    "allTracks": "Toutes les pistes"
+    "allTracks": "Toutes les pistes",
+    "tracks": "Pistes",
+    "mute": "Couper {{track}}",
+    "solo": "Isoler {{track}}"
   },
   "branches": {
     "noVersions": "Pas encore de version à elle",

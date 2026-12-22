@@ -44,7 +44,7 @@ export function AccountMenu({ email, onSignOut, onError }: AccountMenuProps) {
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="ghost" size="xs" />}>
           {email}
-          <ChevronDown data-icon="inline-end" className="opacity-60" />
+          <ChevronDown data-icon="inline-end" className="text-fg-3" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => setConfirming(true)} className="text-xs">

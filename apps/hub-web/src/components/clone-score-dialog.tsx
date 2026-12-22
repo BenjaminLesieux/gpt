@@ -69,7 +69,7 @@ export function CloneScoreDialog({
     <Dialog open={score !== null} onOpenChange={(next) => !next && !busy && onOpenChange(next)}>
       <DialogContent
         showCloseButton={false}
-        className="max-w-[460px] gap-5 rounded-lg border border-border bg-popover p-6 shadow-[0_8px_32px_rgba(0,0,0,.6)] ring-0"
+        className="max-w-[460px] gap-5 p-6"
       >
         <DialogHeader>
           <DialogTitle className="text-lg font-medium">

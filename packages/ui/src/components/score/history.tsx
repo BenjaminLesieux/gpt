@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Badge } from '../ui/badge';
+import { BranchTag } from './branch-tag';
 import { Button } from '../ui/button';
 import { Skeleton } from '../ui/skeleton';
 import { clock, formatRelative } from '../../lib/time';
@@ -155,8 +156,9 @@ function HistoryRow<V extends HistoryVersion>({
 }) {
   const { version, gutter } = row;
   const at = new Date(version.at);
-  // Selection is a white left edge and a raised background, never the accent:
-  // the accent belongs to the current version and is rationed to one meaning.
+  // Selection is the CommitList's active row: an accent-dim wash and a 4px
+  // accent pill on the left. The compare base takes the same pill in the
+  // removed colour, beside its pressed compare button.
   const gut = selected ? { ...gutter, node: 'sel' as const } : gutter;
 
   return (
@@ -165,26 +167,19 @@ function HistoryRow<V extends HistoryVersion>({
         type="button"
         aria-pressed={selected}
         onClick={(event) => onSelect(version.id, event.shiftKey)}
-        className={`flex h-10 w-full items-center gap-3 border-b border-l-2 border-b-border-subtle text-left transition-colors duration-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${
+        className={`relative flex h-10 w-full items-center gap-3 border-b border-border-subtle text-left transition-colors outline-none focus-visible:shadow-focus before:absolute before:inset-y-2 before:left-1 before:w-1 before:rounded-pill ${
           trailing ? 'pr-10' : 'pr-4 @min-[800px]:pr-6'
         } ${
           selected
-            ? 'border-l-foreground bg-popover'
+            ? 'bg-brand-dim before:bg-brand'
             : base
-              ? 'border-l-diff-removed hover:bg-card'
-              : 'border-l-transparent hover:bg-card'
+              ? 'before:bg-diff-removed hover:bg-accent'
+              : 'hover:bg-accent'
         }`}
       >
         <Rail gutter={gut} />
 
-        {branch && (
-          <Badge
-            variant="outline"
-            className="shrink-0 rounded-sm border-border-strong font-mono text-xs font-normal text-foreground"
-          >
-            {branch}
-          </Badge>
-        )}
+        {branch && <BranchTag name={branch} className="shrink-0" />}
 
         <span
           className={`min-w-0 flex-1 truncate text-base ${
@@ -199,23 +194,20 @@ function HistoryRow<V extends HistoryVersion>({
         {version.id === head && (
           <Badge
             variant="outline"
-            className="shrink-0 rounded-sm border-brand-border text-xs font-normal text-brand-bright"
+            className="shrink-0 border-brand-border bg-brand-dim font-sans text-brand-bright"
           >
             {labels.current}
           </Badge>
         )}
         {version.parents.length > 1 && (
-          <Badge
-            variant="outline"
-            className="shrink-0 rounded-sm border-border text-xs font-normal text-muted-foreground"
-          >
+          <Badge variant="secondary" className="shrink-0 font-sans">
             {labels.landed}
           </Badge>
         )}
 
         {version.scope !== undefined && labels.scope && (
           <>
-            <span className="hidden w-[150px] shrink-0 truncate text-right font-mono text-xs text-muted-foreground @min-[800px]:block">
+            <span className="hidden w-38 shrink-0 truncate text-right font-mono text-xs text-muted-foreground @min-[800px]:block">
               {scopeText(version.scope, labels.scope)}
             </span>
             <span className="shrink-0 font-mono text-xs text-muted-foreground @min-[800px]:hidden">
@@ -226,16 +218,16 @@ function HistoryRow<V extends HistoryVersion>({
 
         {version.authorEmail && <Author email={version.authorEmail} />}
 
-        <span className="hidden w-[72px] shrink-0 text-right text-xs text-muted-foreground @min-[800px]:block">
+        <span className="hidden w-18 shrink-0 text-right font-mono text-xs text-fg-3 @min-[800px]:block">
           {clock(at, locale)}
         </span>
-        <span className="shrink-0 text-right text-xs whitespace-nowrap text-muted-foreground @min-[800px]:hidden">
+        <span className="shrink-0 text-right font-mono text-xs whitespace-nowrap text-fg-3 @min-[800px]:hidden">
           {formatRelative(at, locale)}
         </span>
 
         {/* Present but subordinate: metadata, never the title of a row. First
             thing to go when the width runs out. */}
-        <span className="hidden w-[60px] shrink-0 text-right font-mono text-xs text-muted-foreground @min-[800px]:block">
+        <span className="hidden w-15 shrink-0 text-right font-mono text-xs text-info @min-[800px]:block">
           {shortId(version.id)}
         </span>
       </button>
@@ -278,7 +270,7 @@ function Author({ email }: { email: string }) {
   return (
     <span
       title={email}
-      className="flex size-5 shrink-0 items-center justify-center rounded-sm border border-border bg-accent font-mono text-[10px] text-muted-foreground"
+      className="flex size-5 shrink-0 items-center justify-center rounded-sm border border-border bg-popover font-mono text-xs text-muted-foreground"
     >
       {initials(email)}
       <span className="sr-only">{email}</span>
