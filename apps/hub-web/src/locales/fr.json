@@ -142,6 +142,20 @@
     "once": "Une personne, une fois.",
     "thisBand": "ce groupe"
   },
+  "band": {
+    "current": "Groupe : ",
+    "yours": "Tes groupes",
+    "invite": "Inviter",
+    "inviteFor": " quelqu'un dans {{name}}",
+    "rename": {
+      "open": "Renommer « {{name}} »…",
+      "title": "Renommer le groupe",
+      "description": "Tous les membres du groupe voient le nouveau nom.",
+      "required": "Donne un nom au groupe.",
+      "saving": "Changement du nom…",
+      "submit": "Renommer"
+    }
+  },
   "members": {
     "owner": "{{email}} — propriétaire",
     "pending": "Invité par {{invitedBy}} — personne n'a encore ouvert le lien. Il expire {{when}}."
@@ -153,8 +167,6 @@
     "noBranchesInFlight": "aucune branche en cours",
     "branchesInFlight_one": "une branche en cours",
     "branchesInFlight_other": "{{count}} branches en cours",
-    "invite": "Inviter",
-    "inviteFor": " quelqu'un sur {{name}}",
     "history": "Historique",
     "selectedRange": "{{count}} sélectionnées · clique sur une ligne pour réinitialiser",
     "selectedOne": "1 sélectionnée · Maj-clic pour une plage",

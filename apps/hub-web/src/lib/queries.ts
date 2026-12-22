@@ -37,6 +37,29 @@ export const scoresQuery = queryOptions({
   retry: (attempt, error) => !(error instanceof HubError && error.isSignedOut) && attempt < 2,
 });
 
+export const bandsQuery = queryOptions({
+  queryKey: ['bands'],
+  queryFn: api.listBands,
+  retry: (attempt, error) => !(error instanceof HubError && error.isSignedOut) && attempt < 2,
+});
+
+/** Under `bands`, so whatever makes the list stale takes this with it. */
+export function bandMembersQuery(id: string) {
+  return queryOptions({
+    queryKey: ['bands', id, 'members'],
+    queryFn: () => api.readBandMembers(id),
+    retry: (attempt, error) => !(error instanceof HubError && error.isSignedOut) && attempt < 2,
+  });
+}
+
+export function useRenameBand() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, name }: { id: string; name: string }) => api.renameBand(id, name),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: bandsQuery.queryKey }),
+  });
+}
+
 export function useLogin() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -64,10 +87,10 @@ export function useLogout() {
   });
 }
 
-export function useCreateScore(onCreated: (score: CreatedScore) => void) {
+export function useCreateScore(bandId: string, onCreated: (score: CreatedScore) => void) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (name: string) => api.createScore(name),
+    mutationFn: (name: string) => api.createScore(bandId, name),
     onSuccess: async (score) => {
       await queryClient.invalidateQueries({ queryKey: scoresQuery.queryKey });
       onCreated(score);
@@ -81,11 +104,11 @@ export function useCreateScore(onCreated: (score: CreatedScore) => void) {
  * what `Create score` produces on its own — so the recovery is to send the
  * file again at the score already made, never to make another.
  */
-export function useImportScore(onImported: (score: CreatedScore) => void) {
+export function useImportScore(bandId: string, onImported: (score: CreatedScore) => void) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ name, file }: { name: string; file: File }) => {
-      const created = await api.createScore(name);
+      const created = await api.createScore(bandId, name);
       try {
         await api.importScore(created.id, file);
       } catch (cause) {
@@ -153,9 +176,10 @@ export function useCreateInvite() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (bandId: string) => api.createInvite(bandId),
-    // Every score of the band has one more square on it — a link out, which is
-    // the page's only evidence that the invite was made once the dialog is shut.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['score'] }),
+    // The band has one more square on it — a link out, which is the header's
+    // only evidence that the invite was made once the dialog is shut.
+    onSuccess: (_invite, bandId) =>
+      queryClient.invalidateQueries({ queryKey: bandMembersQuery(bandId).queryKey }),
   });
 }
 
@@ -183,7 +207,13 @@ export function useAcceptInvite() {
     // second visit to the link must be told so rather than shown the button.
     onSuccess: async (_band, code) => {
       queryClient.removeQueries({ queryKey: ['invite', code] });
-      await queryClient.invalidateQueries({ queryKey: scoresQuery.queryKey });
+      // `all`, because nothing on the join screen is watching these: the band
+      // page would otherwise open on a cached list this band is not in.
+      await Promise.all(
+        [bandsQuery.queryKey, scoresQuery.queryKey].map((queryKey) =>
+          queryClient.invalidateQueries({ queryKey, refetchType: 'all' })
+        )
+      );
     },
   });
 }

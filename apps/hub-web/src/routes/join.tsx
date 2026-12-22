@@ -100,8 +100,8 @@ function JoinPage() {
           className="h-9 rounded-sm"
           disabled={accept.isPending}
           onClick={async () => {
-            await accept.mutateAsync(code);
-            await navigate({ to: '/' });
+            const joined = await accept.mutateAsync(code);
+            await navigate({ to: '/b/$bandId', params: { bandId: joined.id } });
           }}
         >
           {accept.isPending ? t('join.joining') : t('join.join')}
