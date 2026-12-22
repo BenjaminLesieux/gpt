@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CircleAlert } from 'lucide-react';
 import { Button } from '@gpt/ui/button';
 import {
   Dialog,
@@ -102,8 +103,9 @@ export function ClaimDialog({ claim, onClose, onAdopted }: ClaimDialogProps) {
         {failure && (
           <p
             role="alert"
-            className="rounded-sm border border-destructive/40 bg-diff-removed-bg px-2 py-1.5 text-sm text-destructive"
+            className="flex items-start gap-2 rounded-sm border border-destructive/40 bg-diff-removed-bg px-2 py-1.5 text-sm text-foreground"
           >
+            <CircleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0 text-destructive" />
             {failure}
           </p>
         )}

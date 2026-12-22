@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeftRight, ChevronDown, CloudDownload, FilePlus2, RotateCcw, X } from 'lucide-react';
 import { Button } from '@gpt/ui/button';
+import { Logotype } from '@gpt/ui/score/logotype';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -354,8 +355,13 @@ function Shell({
             isMac && 'pl-20',
           )}
         >
-          <span className="text-xs font-bold tracking-widest uppercase" data-tauri-drag-region>
-            {t('extended.title')}
+          {/* The wordmark at its UI size, in a surface pill; the name stays for screen readers. */}
+          <span
+            className="flex h-6 shrink-0 items-center rounded-pill border border-border bg-card px-2"
+            data-tauri-drag-region
+          >
+            <Logotype aria-hidden className="text-lg" data-tauri-drag-region />
+            <span className="sr-only">{t('extended.title')}</span>
           </span>
           <div className="flex min-w-0 flex-1 items-center gap-4" data-tauri-drag-region>
             {header}

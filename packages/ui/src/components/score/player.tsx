@@ -104,7 +104,8 @@ function PlayerContent({ track, onTrackChange, labels }: TrackProps) {
         <AlphaTab.Stage
           className="min-h-0 flex-1 overflow-auto bg-background"
           cursorClassNames={{
-            bar: 'bg-accent',
+            // The cursors are drawn over the notation, so the bar is a tint, never a ground.
+            bar: 'bg-brand-dim',
             beat: 'bg-brand',
             selection: 'bg-brand-dim',
             // The note being played, in sunburst: highlights and the current beat.

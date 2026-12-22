@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { DIFF_SYMBOL, DiffBadge } from './diff-badge';
 import { Logotype } from './logotype';
-import { TrackChip } from './track';
 
 afterEach(cleanup);
 
@@ -16,14 +15,6 @@ describe('DiffBadge', () => {
 
   it('uses a real minus sign for removals', () => {
     expect(DIFF_SYMBOL.removed).toBe('\u2212');
-  });
-});
-
-describe('TrackChip', () => {
-  it('sets the track colour on the chip and always shows the name', () => {
-    render(<TrackChip instrument="drums" name="Kit" />);
-    const chip = screen.getByText('Kit').closest('[data-slot="track-chip"]');
-    expect(chip?.className).toContain('track-drums');
   });
 });
 

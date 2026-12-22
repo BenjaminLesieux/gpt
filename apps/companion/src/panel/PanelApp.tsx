@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/lib/theme';
 import { useTranslation } from 'react-i18next';
-import { Maximize2, X } from 'lucide-react';
+import { CircleAlert, Maximize2, X } from 'lucide-react';
 import { cn } from '@gpt/ui/lib/utils';
 import { Button } from '@gpt/ui/button';
 import { hidePanel, openExtendedWindow } from '@/lib/ipc';
@@ -179,7 +179,10 @@ function ErrorStrip({ message, onDismiss }: { message: string; onDismiss(): void
       role="alert"
       className="flex shrink-0 items-center gap-2 border-b border-destructive/40 bg-diff-removed-bg py-1 pr-1 pl-3"
     >
-      <span className="min-w-0 flex-1 truncate font-mono text-xs text-destructive" title={message}>
+      {/* Red on its tint misses 4.5:1 over the raised panel: the words stay in
+          fg-1, and the tint, border and icon say it is an error. */}
+      <CircleAlert aria-hidden className="size-3.5 shrink-0 text-destructive" />
+      <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground" title={message}>
         {message}
       </span>
       <Button

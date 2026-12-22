@@ -47,7 +47,7 @@ export function TrackList({
     <section
       aria-label={labels.tracks}
       className={cn(
-        'flex w-64 shrink-0 flex-col gap-0.5 overflow-y-auto rounded-lg border border-border bg-card p-2',
+        'flex w-72 shrink-0 flex-col gap-0.5 overflow-y-auto rounded-lg border border-border bg-card p-2',
         className,
       )}
       style={beat as CSSProperties}

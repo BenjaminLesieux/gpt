@@ -22,6 +22,12 @@
    utility classes baked into this package's own components. */
 @source '../components';
 
+/* Base UI marks orientation as data-orientation="…"; the shadcn classes say
+   data-horizontal: and data-vertical:, which Tailwind would read as bare
+   [data-horizontal] attributes that never exist. */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
 @theme inline {
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
