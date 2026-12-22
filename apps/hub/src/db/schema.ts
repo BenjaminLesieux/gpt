@@ -181,7 +181,7 @@ export const cloneClaims = sqliteTable(
 );
 
 /**
- * An offer to join a score, as a link. The hub has no mailer — signup has no
+ * An offer to join a band, as a link. The hub has no mailer — signup has no
  * verification and nothing sends email — so an invite cannot arrive addressed
  * to anybody; it is a code the inviter copies and sends however they already
  * talk to their band.
@@ -192,15 +192,15 @@ export const cloneClaims = sqliteTable(
  * for days rather than five minutes, because a clone claim is fired at an app
  * on the same machine and this one is sent to a drummer who may be asleep.
  */
-export const scoreInvites = sqliteTable(
-  'score_invites',
+export const bandInvites = sqliteTable(
+  'band_invites',
   {
     id: text('id').primaryKey(),
     /** sha256 of the code in the link, never the code. */
     codeHash: text('code_hash').notNull().unique(),
-    scoreId: text('score_id')
+    bandId: text('band_id')
       .notNull()
-      .references(() => scores.id, { onDelete: 'cascade' }),
+      .references(() => bands.id, { onDelete: 'cascade' }),
     /** Which member held it out. Not who it is for: nobody is named until it
      * is accepted, because there is no mailer to tell a named person. */
     invitedBy: text('invited_by')
@@ -212,10 +212,10 @@ export const scoreInvites = sqliteTable(
     acceptedAt: integer('accepted_at', { mode: 'timestamp_ms' }),
   },
   (table) => [
-    index('score_invites_score_id_idx').on(table.scoreId),
-    index('score_invites_invited_by_idx').on(table.invitedBy),
+    index('band_invites_band_id_idx').on(table.bandId),
+    index('band_invites_invited_by_idx').on(table.invitedBy),
     // The sweep is a range scan over this column.
-    index('score_invites_expires_at_idx').on(table.expiresAt),
+    index('band_invites_expires_at_idx').on(table.expiresAt),
   ]
 );
 
@@ -382,7 +382,7 @@ export type Band = typeof bands.$inferSelect;
 export type BandMember = typeof bandMembers.$inferSelect;
 export type ScoreToken = typeof scoreTokens.$inferSelect;
 export type CloneClaim = typeof cloneClaims.$inferSelect;
-export type ScoreInvite = typeof scoreInvites.$inferSelect;
+export type BandInvite = typeof bandInvites.$inferSelect;
 export type VersionScope = typeof versionScopes.$inferSelect;
 export type ScorePush = typeof scorePushes.$inferSelect;
 export type BranchLanding = typeof branchLandings.$inferSelect;

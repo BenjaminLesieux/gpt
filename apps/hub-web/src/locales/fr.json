@@ -43,17 +43,17 @@
     "broken": {
       "title": "Ce lien ne fonctionne pas",
       "unknown": "Ce lien ne mène nulle part. Demande-en un nouveau.",
-      "footer": "Demande à la personne qui a partagé la partition de t'en envoyer un nouveau.",
+      "footer": "Demande à la personne qui t'a invité de t'en envoyer un nouveau.",
       "goToScores": "Aller à tes partitions"
     },
-    "title": "Rejoindre « {{score}} »",
-    "blurb": "{{invitedBy}} t'a invité. Tu pourras ouvrir la partition, lire chacune de ses versions et enregistrer les tiennes.",
+    "title": "Rejoindre « {{band}} »",
+    "blurb": "{{invitedBy}} t'a invité. Tu pourras ouvrir toutes les partitions du groupe, lire chacune de leurs versions et enregistrer les tiennes.",
     "signedInAs": "Connecté en tant que {{email}}.",
     "haveAccount": "Tu as déjà un compte ?",
     "logIn": "Connecte-toi",
-    "failed": "Impossible de rejoindre cette partition. Réessaie.",
-    "joining": "Connexion à la partition…",
-    "join": "Rejoindre cette partition",
+    "failed": "Impossible de rejoindre ce groupe. Réessaie.",
+    "joining": "Connexion au groupe…",
+    "join": "Rejoindre le groupe",
     "createAccount": "Créer un compte pour rejoindre"
   },
   "credentials": {
@@ -132,15 +132,15 @@
     "showValues": "Afficher les valeurs à la place"
   },
   "invite": {
-    "title": "Inviter quelqu'un sur « {{name}} »",
-    "description": "Envoie-lui ce lien. Quiconque l'ouvre et se connecte rejoint la partition et peut y enregistrer des versions — alors envoie-le au groupe, pas sur un canal public.",
+    "title": "Inviter quelqu'un dans « {{name}} »",
+    "description": "Envoie-lui ce lien. Quiconque l'ouvre et se connecte rejoint le groupe, voit toutes ses partitions et peut y enregistrer des versions — alors envoie-le au groupe, pas sur un canal public.",
     "failed": "Impossible de créer un lien. Réessaie.",
     "linkLabel": "Lien d'invitation",
     "making": "Création du lien…",
     "copyLabel": "Copier le lien d'invitation pour {{name}}",
-    "thisScore": "cette partition",
     "expires": "Il ne sert qu'une fois, et expire {{when}}.",
-    "once": "Une personne, une fois."
+    "once": "Une personne, une fois.",
+    "thisBand": "ce groupe"
   },
   "members": {
     "owner": "{{email}} — propriétaire",

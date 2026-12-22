@@ -43,17 +43,17 @@
     "broken": {
       "title": "This link doesn’t work",
       "unknown": "That link does not name anything. Ask for a new one.",
-      "footer": "Ask whoever shared the score to send you a new one.",
+      "footer": "Ask whoever invited you to send you a new one.",
       "goToScores": "Go to your scores"
     },
-    "title": "Join “{{score}}”",
-    "blurb": "{{invitedBy}} invited you. You’ll be able to open the score, read every version of it and save your own.",
+    "title": "Join “{{band}}”",
+    "blurb": "{{invitedBy}} invited you. You’ll be able to open every score in the band, read every version and save your own.",
     "signedInAs": "Signed in as {{email}}.",
     "haveAccount": "Already have an account?",
     "logIn": "Log in",
-    "failed": "Could not join this score. Try again.",
+    "failed": "Could not join this band. Try again.",
     "joining": "Joining…",
-    "join": "Join this score",
+    "join": "Join the band",
     "createAccount": "Create an account to join"
   },
   "credentials": {
@@ -133,14 +133,14 @@
   },
   "invite": {
     "title": "Invite someone to “{{name}}”",
-    "description": "Send them this link. Whoever opens it and signs in joins the score and can save versions to it — so send it to the band and not to a public channel.",
+    "description": "Send them this link. Whoever opens it and signs in joins the band, sees every score in it and can save versions — so send it to the band and not to a public channel.",
     "failed": "Could not make a link. Try again.",
     "linkLabel": "Invite link",
     "making": "Making a link…",
     "copyLabel": "Copy the invite link for {{name}}",
-    "thisScore": "this score",
     "expires": "It works once, and stops working {{when}}.",
-    "once": "One person, once."
+    "once": "One person, once.",
+    "thisBand": "this band"
   },
   "members": {
     "owner": "{{email}} — owner",

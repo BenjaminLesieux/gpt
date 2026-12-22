@@ -62,7 +62,7 @@ export interface CloneClaim {
   /** ISO. Five minutes out; the dialog says so rather than letting it lapse
    * silently. */
   expiresAt: string;
-  scoreName: string;
+  bandName: string;
 }
 
 export interface Score {
@@ -162,19 +162,19 @@ export type Member =
   | { status: 'joined'; id: string; email: string; role: 'owner' | 'member' }
   | { status: 'invited'; id: string; invitedBy: string; expiresAt: string };
 
-/** The link that puts a second person on a score. The code is the whole of
- * it; the URL it goes in is the client's, and `invite-link.ts` builds it. */
-export interface ScoreInvite {
+/** The link that puts someone in a band. The code is the whole of it; the
+ * URL it goes in is the client's, and `invite-link.ts` builds it. */
+export interface BandInvite {
   code: string;
   /** ISO, days out. The dialog says so: a link pasted into a chat thread
    * outlives the conversation that explained it. */
   expiresAt: string;
-  scoreName: string;
+  bandName: string;
 }
 
 /** What the accept screen may say before anyone agrees to anything. */
 export interface InvitePeek {
-  scoreName: string;
+  bandName: string;
   /** The member who held the link out — half of what is being agreed to. */
   invitedBy: string;
 }
@@ -194,6 +194,8 @@ export interface ScoreDetail {
   url: string;
   createdAt: string;
   role: 'owner' | 'member';
+  /** Who owns it — and so who an invite from this page is to. */
+  band: { id: string; name: string };
   members: Member[];
 }
 
@@ -357,8 +359,8 @@ export const api = {
     }),
 
   /** Mints the link that puts a second person on a score. */
-  createInvite: (id: string) =>
-    request<ScoreInvite>(`/scores/${encodeURIComponent(id)}/invites`, {
+  createInvite: (bandId: string) =>
+    request<BandInvite>(`/bands/${encodeURIComponent(bandId)}/invites`, {
       method: 'POST',
     }),
 
@@ -370,7 +372,7 @@ export const api = {
   peekInvite: (code: string) =>
     request<InvitePeek>(`/invites/${encodeURIComponent(code)}`),
 
-  /** Spends it. Needs a session: it puts an *account* on a score. */
+  /** Spends it. Needs a session: it puts an *account* in a band. */
   acceptInvite: (code: string) =>
     request<{ id: string; name: string; role: 'member' }>(
       `/invites/${encodeURIComponent(code)}`,

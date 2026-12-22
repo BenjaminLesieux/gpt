@@ -1,12 +1,13 @@
 /**
- * Adding a second person to a score, as a link — the hub has no mailer, so an
- * invite cannot be addressed to anybody.
+ * Adding someone to a band, as a link — the hub has no mailer, so an invite
+ * cannot be addressed to anybody. Joining the band is what gives them every
+ * score it owns (ADR 0012).
  *
  * `claims.ts` again, decision for decision: sha256 of the code and never the
  * code, single-use in the UPDATE's own WHERE, peek and accept separate so a
- * screen can name the score first. It differs in two ways, both because the
+ * screen can name the band first. It differs in two ways, both because the
  * far end is a person rather than an app on the same machine: it lives for
- * days, and accepting needs a session because it adds an *account* to a score.
+ * days, and accepting needs a session because it adds an *account* to a band.
  */
 
 import { createHash, randomBytes } from 'node:crypto';
@@ -16,10 +17,9 @@ import type { FastifyInstance } from 'fastify';
 import { errorBody } from '../app/errors';
 import { requireAccount } from '../auth/session-guard';
 import type { HubDatabase } from '../db/client';
-import { accounts, scoreInvites, scores } from '../db/schema';
+import { accounts, bandInvites, bands } from '../db/schema';
 import { newId } from '../ids';
-import { addBandMember } from '../bands/bands';
-import { readMemberScore } from './members';
+import { addBandMember, readMemberBand } from './bands';
 
 /** Long enough to survive a weekend, short enough that one forgotten in a chat
  * thread stops working before anybody has changed bands. */
@@ -28,42 +28,42 @@ export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const CODE_BYTES = 32;
 
 type InviteLookup =
-  | { status: 'valid'; scoreId: string; scoreName: string; invitedBy: string }
+  | { status: 'valid'; bandId: string; bandName: string; invitedBy: string }
   | { status: 'accepted' }
   | { status: 'expired' }
   | { status: 'unknown' };
 
 type InviteAcceptance =
-  | { status: 'joined'; scoreId: string; scoreName: string }
-  | { status: 'already_a_member'; scoreName: string }
+  | { status: 'joined'; bandId: string; bandName: string }
+  | { status: 'already_a_member'; bandName: string }
   | { status: 'accepted' }
   | { status: 'expired' }
   | { status: 'unknown' };
 
-/** Mints an invite, collecting that score's dead ones on the way past. */
-export function createScoreInvite(
+/** Mints an invite, collecting that band's dead ones on the way past. */
+export function createBandInvite(
   db: HubDatabase,
-  scoreId: string,
+  bandId: string,
   invitedBy: string,
   now: Date = new Date()
 ) {
   const code = randomBytes(CODE_BYTES).toString('base64url');
   const expiresAt = new Date(now.getTime() + INVITE_TTL_MS);
 
-  db.delete(scoreInvites)
+  db.delete(bandInvites)
     .where(
       and(
-        eq(scoreInvites.scoreId, scoreId),
-        or(lte(scoreInvites.expiresAt, now), isNotNull(scoreInvites.acceptedAt))
+        eq(bandInvites.bandId, bandId),
+        or(lte(bandInvites.expiresAt, now), isNotNull(bandInvites.acceptedAt))
       )
     )
     .run();
 
-  db.insert(scoreInvites)
+  db.insert(bandInvites)
     .values({
       id: newId(),
       codeHash: hashCode(code),
-      scoreId,
+      bandId,
       invitedBy,
       createdAt: now,
       expiresAt,
@@ -77,27 +77,27 @@ export function createScoreInvite(
 /**
  * What the accept screen may say before anyone agrees to anything. Consumes
  * nothing — accepting to fill a screen would burn the invite on every cancel.
- * The score's name comes from here rather than the link, so a crafted link
- * cannot say *Blackbird* and put someone on something else.
+ * The band's name comes from here rather than the link, so a crafted link
+ * cannot say *The Beatles* and put someone in something else.
  */
-export function peekScoreInvite(
+export function peekBandInvite(
   db: HubDatabase,
   code: string,
   now: Date = new Date()
 ): InviteLookup {
   const row = db
     .select({
-      expiresAt: scoreInvites.expiresAt,
-      acceptedAt: scoreInvites.acceptedAt,
-      scoreId: scores.id,
-      scoreName: scores.name,
+      expiresAt: bandInvites.expiresAt,
+      acceptedAt: bandInvites.acceptedAt,
+      bandId: bands.id,
+      bandName: bands.name,
       // The only name an account has until someone types one.
       invitedBy: accounts.email,
     })
-    .from(scoreInvites)
-    .innerJoin(scores, eq(scoreInvites.scoreId, scores.id))
-    .innerJoin(accounts, eq(scoreInvites.invitedBy, accounts.id))
-    .where(eq(scoreInvites.codeHash, hashCode(code)))
+    .from(bandInvites)
+    .innerJoin(bands, eq(bandInvites.bandId, bands.id))
+    .innerJoin(accounts, eq(bandInvites.invitedBy, accounts.id))
+    .where(eq(bandInvites.codeHash, hashCode(code)))
     .get();
 
   if (!row) return { status: 'unknown' };
@@ -106,8 +106,8 @@ export function peekScoreInvite(
 
   return {
     status: 'valid',
-    scoreId: row.scoreId,
-    scoreName: row.scoreName,
+    bandId: row.bandId,
+    bandName: row.bandName,
     invitedBy: row.invitedBy,
   };
 }
@@ -121,40 +121,40 @@ export function peekScoreInvite(
  * would let two people who both read "not yet accepted" both join. The peek
  * afterwards only turns "no rows changed" into the right sentence.
  *
- * The one read up front asks a different question — is this caller already on
- * the score's band — and exists so the unique index on `band_members` cannot throw
+ * The one read up front asks a different question — is this caller already in
+ * the band — and exists so the unique index on `band_members` cannot throw
  * when the inviter opens their own link.
  */
-export function acceptScoreInvite(
+export function acceptBandInvite(
   db: HubDatabase,
   code: string,
   accountId: string,
   now: Date = new Date()
 ): InviteAcceptance {
   const codeHash = hashCode(code);
-  const score = invitedScore(db, codeHash);
+  const band = invitedBand(db, codeHash);
 
   // Refused without spending it, so it is still there for whoever it was for.
-  if (score && readMemberScore(db, score.id, accountId)) {
-    return { status: 'already_a_member', scoreName: score.name };
+  if (band && readMemberBand(db, band.id, accountId)) {
+    return { status: 'already_a_member', bandName: band.name };
   }
 
   const spent = db
-    .update(scoreInvites)
+    .update(bandInvites)
     .set({ acceptedAt: now })
     .where(
       and(
-        eq(scoreInvites.codeHash, codeHash),
-        isNull(scoreInvites.acceptedAt),
+        eq(bandInvites.codeHash, codeHash),
+        isNull(bandInvites.acceptedAt),
         // An expired invite is left alone rather than marked accepted, so the
         // sweep can still recognise it for what it is.
-        gt(scoreInvites.expiresAt, now)
+        gt(bandInvites.expiresAt, now)
       )
     )
     .run();
 
   if (spent.changes !== 1) {
-    const why = peekScoreInvite(db, code, now);
+    const why = peekBandInvite(db, code, now);
     // `valid` is unreachable: the UPDATE takes every valid invite. If it ever
     // is reached, someone spent it between the two statements, and "already
     // used" is the honest answer.
@@ -162,29 +162,27 @@ export function acceptScoreInvite(
   }
 
   // Unreachable: the UPDATE matched a row, so the invite is there and the
-  // foreign key means the score is too.
-  if (!score) return { status: 'unknown' };
+  // foreign key means the band is too.
+  if (!band) return { status: 'unknown' };
 
-  // Joining through one score's invite puts them in its band, and so on every
-  // score the band owns. Invites themselves move to the band in #40.
-  addBandMember(db, score.bandId, accountId, 'member', now);
+  addBandMember(db, band.id, accountId, 'member', now);
 
-  return { status: 'joined', scoreId: score.id, scoreName: score.name };
+  return { status: 'joined', bandId: band.id, bandName: band.name };
 }
 
-/** Which score a code names, whatever state the invite is in. */
-function invitedScore(db: HubDatabase, codeHash: string) {
+/** Which band a code names, whatever state the invite is in. */
+function invitedBand(db: HubDatabase, codeHash: string) {
   return db
-    .select({ id: scores.id, name: scores.name, bandId: scores.bandId })
-    .from(scoreInvites)
-    .innerJoin(scores, eq(scoreInvites.scoreId, scores.id))
-    .where(eq(scoreInvites.codeHash, codeHash))
+    .select({ id: bands.id, name: bands.name })
+    .from(bandInvites)
+    .innerJoin(bands, eq(bandInvites.bandId, bands.id))
+    .where(eq(bandInvites.codeHash, codeHash))
     .get();
 }
 
 /** Startup hygiene, as with sessions and claims. */
 export function purgeExpiredInvites(db: HubDatabase, now: Date = new Date()): number {
-  return db.delete(scoreInvites).where(lte(scoreInvites.expiresAt, now)).run().changes;
+  return db.delete(bandInvites).where(lte(bandInvites.expiresAt, now)).run().changes;
 }
 
 function hashCode(code: string): string {
@@ -221,42 +219,42 @@ export async function inviteRoutes(fastify: FastifyInstance, opts: InviteRoutesO
    * and being asked to sign up before being told what for is how an invite
    * gets ignored. It names the inviter, because who is asking is half of what
    * the invitee is agreeing to — and anyone holding this code can join the
-   * score anyway, which is the larger disclosure by far.
+   * band anyway, which is the larger disclosure by far.
    */
   fastify.get('/:code', { config: { rateLimit: INVITE_LIMIT } }, async (request, reply) => {
     const { code } = request.params as { code: string };
-    const invite = peekScoreInvite(db, code);
+    const invite = peekBandInvite(db, code);
 
     if (invite.status !== 'valid') {
       return reply.code(inviteStatus(invite.status)).send(inviteError(invite.status));
     }
 
-    return reply.send({ scoreName: invite.scoreName, invitedBy: invite.invitedBy });
+    return reply.send({ bandName: invite.bandName, invitedBy: invite.invitedBy });
   });
 
   /**
-   * Hands back nothing but the score joined. Deliberately not a clone url and
-   * a token: this puts a person on a score, and getting it onto a machine is
-   * the Clone button and `claims.ts`.
+   * Hands back nothing but the band joined. Deliberately not a clone url and
+   * a token: this puts a person in a band, and getting a score onto a machine
+   * is the Clone button and `claims.ts`.
    */
   fastify.post('/:code', { config: { rateLimit: INVITE_LIMIT } }, async (request, reply) => {
     const account = requireAccount(db, request, reply, cookieSecure);
     if (!account) return reply;
 
     const { code } = request.params as { code: string };
-    const accepted = acceptScoreInvite(db, code, account.id);
+    const accepted = acceptBandInvite(db, code, account.id);
 
     if (accepted.status === 'already_a_member') {
       return reply
         .code(409)
-        .send(errorBody('already_a_member', `You are already on ${accepted.scoreName}.`));
+        .send(errorBody('already_a_member', `You are already in ${accepted.bandName}.`));
     }
 
     if (accepted.status !== 'joined') {
       return reply.code(inviteStatus(accepted.status)).send(inviteError(accepted.status));
     }
 
-    return reply.code(201).send({ id: accepted.scoreId, name: accepted.scoreName, role: 'member' });
+    return reply.code(201).send({ id: accepted.bandId, name: accepted.bandName, role: 'member' });
   });
 }
 
