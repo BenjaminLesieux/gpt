@@ -325,6 +325,9 @@ importers:
       '@gpt/alphatab-react':
         specifier: workspace:^
         version: link:../alphatab-react
+      '@gpt/gpt-core':
+        specifier: workspace:^
+        version: link:../gpt-core
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1

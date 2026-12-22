@@ -18,6 +18,10 @@ export type {
 } from "./types/diff";
 export type { Commit, CommitAuthor, Branch, RepoStatus } from "./types/commit";
 
+// Instrument families, for track colours
+export { INSTRUMENTS, instrumentOf, instrumentFromProgram } from "./instrument";
+export type { Instrument } from "./instrument";
+
 // Merge types
 export type {
   MergeCell,

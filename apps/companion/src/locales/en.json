@@ -122,6 +122,8 @@
       "restore": "Restore"
     },
     "playback": {
+      "mute": "Mute {{track}}",
+      "solo": "Solo {{track}}",
       "play": "Play",
       "pause": "Pause",
       "stop": "Stop",

@@ -122,6 +122,8 @@
       "restore": "Restaurer"
     },
     "playback": {
+      "mute": "Couper {{track}}",
+      "solo": "Isoler {{track}}",
       "play": "Lecture",
       "pause": "Pause",
       "stop": "Stop",

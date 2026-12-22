@@ -219,7 +219,10 @@
     "position": "Playback position",
     "loop": "Loop",
     "speed": "Playback speed",
-    "allTracks": "All tracks"
+    "allTracks": "All tracks",
+    "tracks": "Tracks",
+    "mute": "Mute {{track}}",
+    "solo": "Solo {{track}}"
   },
   "branches": {
     "noVersions": "No versions of its own yet",

@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TabDiff, darkTheme } from '@gpt/alphatab-react';
+import { TabDiff } from '@gpt/alphatab-react';
+import { useScorePalette } from '@gpt/ui/score/palette';
 import { changeCounts } from '@gpt/gpt-core';
 import type { Version } from '@/lib/ipc';
 import { StageMessage, StageSpinner } from './ScoreStage';
 import { DiffTrackTabs } from './DiffTrackTabs';
 import { useVersionDiff } from './useVersionBytes';
 
+// Colours come from the theme, through `palette`, not from settings.
 const SETTINGS = {
-  ...darkTheme,
   core: { engine: 'svg' as const, logLevel: 'error' as const },
   // Two rendered scores side by side, and nothing to play: the synth would
   // only cost startup time here.
@@ -28,6 +29,7 @@ export function DiffStage({ fileId, base, head }: DiffStageProps) {
   // null is "All tracks": the stage opens on the whole score and narrows to one
   // instrument only when asked.
   const [track, setTrack] = useState<number | null>(null);
+  const palette = useScorePalette();
 
   // Every track carries its own tally so the tabs can say where the edit landed
   // before you switch to it.
@@ -98,6 +100,7 @@ export function DiffStage({ fileId, base, head }: DiffStageProps) {
         diff={diff}
         trackIndex={track}
         settings={SETTINGS}
+        palette={palette}
         baseLabel={versionLabel(base, t('extended.timeline.autoSnapshot'))}
         headLabel={versionLabel(head, t('extended.timeline.autoSnapshot'))}
         style={{ flex: 1, minHeight: 0 }}
