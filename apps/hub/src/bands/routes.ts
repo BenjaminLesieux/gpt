@@ -1,9 +1,16 @@
 import rateLimit from '@fastify/rate-limit';
 import type { FastifyInstance } from 'fastify';
+import { z } from 'zod';
 import { errorBody } from '../app/errors';
 import { requireAccount } from '../auth/session-guard';
 import type { HubDatabase } from '../db/client';
-import { listBandMembers, listMemberBands, readMemberBand, serializeMembers } from './bands';
+import {
+  listBandMembers,
+  listMemberBands,
+  readMemberBand,
+  renameBand,
+  serializeMembers,
+} from './bands';
 import { createBandInvite } from './invites';
 
 export interface BandRoutesOptions {
@@ -14,6 +21,13 @@ export interface BandRoutesOptions {
 /** An invite makes one row, and pressing the button twice because the first
  * link went nowhere is the expected behaviour rather than abuse. */
 const INVITE_LIMIT = { max: 60, timeWindow: '1 hour' };
+
+const bandRename = z.object({
+  name: z
+    .string()
+    .transform((value) => value.trim())
+    .pipe(z.string().min(1).max(100)),
+});
 
 export async function bandRoutes(fastify: FastifyInstance, opts: BandRoutesOptions) {
   const { db, cookieSecure } = opts;
@@ -32,6 +46,31 @@ export async function bandRoutes(fastify: FastifyInstance, opts: BandRoutesOptio
     if (!account) return reply;
 
     return reply.send(listMemberBands(db, account.id));
+  });
+
+  fastify.patch('/:id', async (request, reply) => {
+    const account = requireAccount(db, request, reply, cookieSecure);
+    if (!account) return reply;
+
+    const parsed = bandRename.safeParse(request.body);
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      return reply
+        .code(400)
+        .send(errorBody('invalid_request', `${issue.path.join('.')}: ${issue.message}`));
+    }
+
+    const { id } = request.params as { id: string };
+    const band = readMemberBand(db, id, account.id);
+    if (!band) {
+      return reply.code(404).send(errorBody('no_such_band', 'No band with that id.'));
+    }
+    if (band.role !== 'owner') {
+      return reply.code(403).send(errorBody('not_the_owner', 'Only the band’s owner can rename it.'));
+    }
+
+    renameBand(db, band.id, parsed.data.name);
+    return reply.send({ ...band, name: parsed.data.name });
   });
 
   /** Everyone in the band, plus the invites nobody has opened yet. */

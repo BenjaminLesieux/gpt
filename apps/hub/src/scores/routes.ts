@@ -67,7 +67,7 @@ const newScore = z.object({
     .string()
     .transform((value) => value.trim())
     .pipe(z.string().min(1).max(200)),
-  /** The caller's first band when left out, until the web can pick one (#41). */
+  /** The caller's first band when left out. The web always says which. */
   bandId: z.string().optional(),
 });
 
@@ -476,6 +476,7 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
       rows.map((row) => ({
         id: row.id,
         name: row.name,
+        bandId: row.bandId,
         url: cloneUrl(publicUrl, row.bandId, row.id),
         createdAt: row.createdAt.toISOString(),
         // Names, ids and dates only. The values do not exist any more, and a
