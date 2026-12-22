@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '@/lib/theme';
 import { useTranslation } from 'react-i18next';
 import { Maximize2, X } from 'lucide-react';
 import { Button } from '@gpt/ui/button';
@@ -26,6 +27,9 @@ type Mode = 'commit' | 'switcher' | 'branch';
  */
 export function PanelApp() {
   const { t } = useTranslation();
+  // The panel has no theme control of its own: it follows the OS, or the
+  // choice made in the extended window.
+  useTheme();
   const auth = useAuth();
   const signedIn = auth.state?.kind === 'signedIn';
   const shownAt = usePanelShown();

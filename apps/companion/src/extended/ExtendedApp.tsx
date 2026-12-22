@@ -24,6 +24,7 @@ import { isMac } from '@/lib/platform';
 import { SignIn } from '@/sign-in/SignIn';
 import { useAuth } from '@/sign-in/useAuth';
 import { AccountMenu } from './AccountMenu';
+import { ThemeMenu } from './ThemeMenu';
 import { AdoptDialog } from './AdoptDialog';
 import { ClaimDialog } from './ClaimDialog';
 import { DiffStage } from './DiffStage';
@@ -360,6 +361,7 @@ function Shell({
             {header}
           </div>
           <UpdateButton onError={onError} />
+          <ThemeMenu />
           {account}
         </header>
         {children}

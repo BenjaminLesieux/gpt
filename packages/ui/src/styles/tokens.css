@@ -1,161 +1,185 @@
-/* ============================================================
-   GITARPRO DESIGN SYSTEM — Tokens
-   Bauhaus-dark / Interpol-cold aesthetic.
-   Adapted from gitarpro-design-system/project/colors_and_type.css
-   ============================================================ */
+/* Gitarpro Design System — generated from tokens.json by scripts/build-tokens.mjs.
+   Do not edit: change tokens.json and run `pnpm nx run @gpt/ui:tokens`. */
 
-/* ── Brand fonts ─────────────────────────────────────────── */
-/* ── Base palette ─────────────────────────────────────────── */
-:root {
-  --color-bg:             #0c0c0c;
-  --color-surface:        #141414;
-  --color-surface-raised: #1c1c1c;
-  --color-surface-hover:  #242424;
-  --color-overlay:        rgba(0, 0, 0, 0.72);
-
-  --color-border:         #2a2a2a;
-  --color-border-subtle:  #1f1f1f;
-  --color-border-strong:  #3a3a3a;
-
-  --color-fg-1:           #f0f0f0;
-  --color-fg-2:           #8a8a8a;
-  --color-fg-3:           #484848;
-  --color-fg-inverse:     #0c0c0c;
-
-  --color-accent:         oklch(55% 0.16 22);
-  --color-accent-bright:  oklch(62% 0.18 22);
-  --color-accent-dim:     oklch(55% 0.16 22 / 15%);
-  --color-accent-border:  oklch(55% 0.16 22 / 40%);
-
-  /* The history graph. Branch lanes are told apart by position and weight,
-     never by hue — a rainbow of lanes is how every other git UI spends the
-     accent it then has nothing left to say with. The main line is the
-     brightest thing in the gutter; a branch is the same grey, dimmer. */
-  --color-graph-line:        #5e5e5e;
-  --color-graph-line-branch: #3d3d3d;
-  --color-graph-node:        #cfcfcf;
-
-  --color-added:          oklch(58% 0.13 145);
-  --color-added-bg:       oklch(58% 0.13 145 / 12%);
-  --color-removed:        oklch(55% 0.16 22);
-  --color-removed-bg:     oklch(55% 0.16 22 / 12%);
-  --color-changed:        oklch(65% 0.14 60);
-  --color-changed-bg:     oklch(65% 0.14 60 / 12%);
-
-  --color-success:        var(--color-added);
-  --color-danger:         var(--color-accent);
-  --color-warning:        var(--color-changed);
-  --color-info:           oklch(60% 0.12 230);
-
-  /* Kept in step with --color-ring in app.css: focus must not wear the same
-     red as danger, or a focused control reads as a rejected one. */
-  --color-focus:          oklch(80% 0 0 / 70%);
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #120c09;
+  --color-surface: #1c1411;
+  --color-surface-raised: #271e1a;
+  --color-surface-hover: #332924;
+  --color-overlay: rgba(8, 5, 4, 0.72);
+  --color-border-subtle: #2a221e;
+  --color-border: #3e332e;
+  --color-border-strong: #736660;
+  --color-fg-1: #f7f1e8;
+  --color-fg-2: #cec2b5;
+  --color-fg-3: #a09288;
+  --color-fg-inverse: #211815;
+  --color-accent: #fa6349;
+  --color-accent-bright: #ff8259;
+  --color-accent-2: #faca4b;
+  --color-on-accent-2: #120c09;
+  --color-on-accent: #120c09;
+  --color-accent-dim: #fa634929;
+  --color-accent-border: #fa634973;
+  --color-added: #3aced6;
+  --color-added-bg: #3aced629;
+  --color-removed: #fa695e;
+  --color-removed-bg: #fa695e29;
+  --color-changed: #f6b84d;
+  --color-changed-bg: #f6b84d29;
+  --color-success: var(--color-added);
+  --color-danger: var(--color-removed);
+  --color-warning: var(--color-changed);
+  --color-info: #bcabf1;
+  --color-focus: #f6d653;
+  --color-track-guitar: #fd923e;
+  --color-track-bass: #4fcb9c;
+  --color-track-drums: #ec6480;
+  --color-track-vocals: #f780bc;
+  --color-track-keys: #efd956;
+  --color-track-strings: #71c1f7;
+  --color-track-other: #c1a6e3;
+  --shadow-lift: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.6);
 }
 
-/* ── Spacing / radius / shadow ────────────────────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #fdfaf4;
+  --color-surface: #f7f2ea;
+  --color-surface-raised: #ffffff;
+  --color-surface-hover: #eee7dc;
+  --color-overlay: rgba(33, 24, 21, 0.4);
+  --color-border-subtle: #e7e2da;
+  --color-border: #d7d0c6;
+  --color-border-strong: #90847a;
+  --color-fg-1: #211815;
+  --color-fg-2: #51453f;
+  --color-fg-3: #6a5d56;
+  --color-fg-inverse: #f7f1e8;
+  --color-accent: #cc2a1b;
+  --color-accent-bright: #b31415;
+  --color-accent-2: #945f00;
+  --color-on-accent-2: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-accent-dim: #cc2a1b1f;
+  --color-accent-border: #cc2a1b73;
+  --color-added: #006e84;
+  --color-added-bg: #006e841f;
+  --color-removed: #be2323;
+  --color-removed-bg: #be23231f;
+  --color-changed: #905100;
+  --color-changed-bg: #90510024;
+  --color-success: var(--color-added);
+  --color-danger: var(--color-removed);
+  --color-warning: var(--color-changed);
+  --color-info: #6849ab;
+  --color-focus: #194cb1;
+  --color-track-guitar: #a54500;
+  --color-track-bass: #007255;
+  --color-track-drums: #b11f4b;
+  --color-track-vocals: #b22578;
+  --color-track-keys: #756208;
+  --color-track-strings: #0068a7;
+  --color-track-other: #725195;
+  --shadow-lift: 0 2px 8px rgba(60, 30, 10, 0.12);
+  --shadow-menu: 0 4px 16px rgba(60, 30, 10, 0.16);
+  --shadow-overlay: 0 12px 40px rgba(60, 30, 10, 0.22);
+}
+
 :root {
-  --space-1:   4px;
-  --space-2:   8px;
-  --space-3:  12px;
-  --space-4:  16px;
-  --space-5:  20px;
-  --space-6:  24px;
-  --space-8:  32px;
+  --font-sans: 'Bauhaus', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Space Mono', 'Fira Code', 'Courier New', monospace;
+  --type-hero-font: var(--font-sans);
+  --type-hero-size: 48px;
+  --type-hero-weight: 700;
+  --type-hero-leading: 1.05;
+  --type-hero-tracking: -0.02em;
+  --type-display-font: var(--font-sans);
+  --type-display-size: 36px;
+  --type-display-weight: 700;
+  --type-display-leading: 1.2;
+  --type-display-tracking: -0.02em;
+  --type-h1-font: var(--font-sans);
+  --type-h1-size: 28px;
+  --type-h1-weight: 600;
+  --type-h1-leading: 1.2;
+  --type-h2-font: var(--font-sans);
+  --type-h2-size: 22px;
+  --type-h2-weight: 500;
+  --type-h2-leading: 1.35;
+  --type-h3-font: var(--font-sans);
+  --type-h3-size: 18px;
+  --type-h3-weight: 500;
+  --type-h3-leading: 1.35;
+  --type-body-font: var(--font-sans);
+  --type-body-size: 14px;
+  --type-body-weight: 400;
+  --type-body-leading: 1.5;
+  --type-small-font: var(--font-sans);
+  --type-small-size: 12px;
+  --type-small-weight: 400;
+  --type-small-leading: 1.5;
+  --type-label-font: var(--font-sans);
+  --type-label-size: 12px;
+  --type-label-weight: 500;
+  --type-label-tracking: 0.04em;
+  --type-code-font: var(--font-mono);
+  --type-code-size: 12px;
+  --type-code-weight: 400;
+  --type-code-leading: 1.5;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
 
-  --radius-sm:   2px;
-  --radius-md:   2px;
-  --radius-lg:   4px;
+  /* radius */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
 
-  --shadow-focus:   0 0 0 2px var(--color-focus);
-  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.6);
-  --shadow-menu:    0 4px 16px rgba(0, 0, 0, 0.5);
-}
-
-/* ── Typography ───────────────────────────────────────────── */
-:root {
-  --font-sans:  "Bauhaus", "Helvetica Neue", Arial, sans-serif;
-  --font-mono:  "Space Mono", "Fira Code", "Courier New", monospace;
-
-  --text-xs:   11px;
-  --text-sm:   12px;
+  /* text */
+  --text-xs: 11px;
+  --text-sm: 12px;
   --text-base: 14px;
-  --text-md:   16px;
-  --text-lg:   18px;
-  --text-xl:   22px;
-  --text-2xl:  28px;
-  --text-3xl:  36px;
-  --text-4xl:  48px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 48px;
 
-  --leading-tight:  1.2;
-  --leading-snug:   1.35;
+  /* leading */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
   --leading-normal: 1.5;
-  --leading-loose:  1.7;
+  --leading-loose: 1.7;
 
-  --tracking-tight:  -0.02em;
-  --tracking-normal:  0;
-  --tracking-wide:    0.04em;
-  --tracking-widest:  0.12em;
+  /* tracking */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-widest: 0.12em;
 
-  --weight-light:    300;
-  --weight-regular:  400;
-  --weight-medium:   500;
+  /* weight */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold:     700;
-}
-
-/* ── Motion ───────────────────────────────────────────────── */
-:root {
-  --transition-fast: 100ms ease;
-  --transition-base: 150ms ease;
-  --transition-slow: 250ms ease;
-}
-
-/* ── Reset ────────────────────────────────────────────────── */
-@layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html, body, #root {
-    height: 100%;
-  }
-
-  body {
-    background: var(--color-bg);
-    color: var(--color-fg-1);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: var(--leading-normal);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-}
-
-@layer base {
-  code, pre, .mono {
-    font-family: var(--font-mono);
-  }
-
-  a {
-    color: var(--color-accent-bright);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-  }
-  a:hover { color: var(--color-fg-1); }
-
-  button {
-    font-family: inherit;
-    font-size: inherit;
-    color: inherit;
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  --weight-bold: 700;
 }

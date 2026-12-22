@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check"
+  },
   "exports": {
     "./package.json": "./package.json",
     "./theme.css": "./src/styles/theme.css",
@@ -30,7 +34,8 @@
       "types": "./dist/components/ui/*.d.ts",
       "import": "./dist/components/ui/*.js",
       "default": "./dist/components/ui/*.js"
-    }
+    },
+    "./base.css": "./src/styles/base.css"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

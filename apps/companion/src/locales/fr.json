@@ -203,6 +203,12 @@
     "link": {
       "opened": "Sur la branche « {{branch}} ».",
       "notHere": "Cette partition n'est pas sur cet ordinateur. Ouvre-la sur {{hub}} et clique sur Cloner."
+    },
+    "theme": {
+      "label": "Thème",
+      "system": "Comme le système",
+      "dark": "Scène sombre",
+      "light": "Plein jour"
     }
   }
 }

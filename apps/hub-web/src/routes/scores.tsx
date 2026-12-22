@@ -87,7 +87,7 @@ function ScoreRow({
             {unfinished && (
               <Badge
                 variant="outline"
-                className="shrink-0 rounded-sm border-border-strong bg-popover text-xs font-normal text-warning-bright"
+                className="shrink-0 rounded-sm border-border-strong bg-popover text-xs font-normal text-warning"
               >
                 {t('scores.setupUnfinished')}
               </Badge>
@@ -197,7 +197,7 @@ function ScoresPage() {
       {upstreamDown && (
         <div className="flex flex-none flex-wrap items-center justify-between gap-4 border-b border-border bg-card px-6 py-3.5">
           <p className="flex items-center gap-3 text-base leading-snug text-foreground">
-            <span aria-hidden className="size-1.5 shrink-0 bg-warning-bright" />
+            <span aria-hidden className="size-1.5 shrink-0 bg-warning" />
             {t('scores.upstreamDown')}
           </p>
           <Button

@@ -54,7 +54,7 @@ export function CopyButton({
       onClick={copy}
       className={cn(
         'min-w-[76px] rounded-sm border-border',
-        copied && 'border-success-border text-success-bright',
+        copied && 'border-success text-success',
         className
       )}
     >

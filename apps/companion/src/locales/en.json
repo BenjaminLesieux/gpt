@@ -203,6 +203,12 @@
     "link": {
       "opened": "Now on branch “{{branch}}”.",
       "notHere": "That score isn't on this computer. Open it on {{hub}} and press Clone."
+    },
+    "theme": {
+      "label": "Theme",
+      "system": "Match system",
+      "dark": "Dark stage",
+      "light": "Daylight"
     }
   }
 }
