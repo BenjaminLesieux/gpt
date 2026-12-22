@@ -102,7 +102,7 @@ export function ClaimDialog({ claim, onClose, onAdopted }: ClaimDialogProps) {
         {failure && (
           <p
             role="alert"
-            className="border-l-2 border-destructive/60 bg-destructive/10 py-1.5 pr-2 pl-2 text-xs text-destructive"
+            className="rounded-sm border border-destructive/40 bg-diff-removed-bg px-2 py-1.5 text-sm text-destructive"
           >
             {failure}
           </p>

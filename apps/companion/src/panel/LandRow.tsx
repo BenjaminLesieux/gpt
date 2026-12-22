@@ -71,7 +71,7 @@ export function LandRow({ file, onError }: { file: TrackedFile; onError(message:
           size="sm"
           pressed={asking}
           onPressedChange={(pressed) => void toggle(pressed)}
-          className="h-6 min-w-0 px-1.5 text-[10px] text-muted-foreground aria-pressed:text-foreground [&_svg]:size-3"
+          className="h-6 min-w-0 px-2 text-xs [&_svg]:size-3"
         >
           <Users />
           {t('panel.land.askFirst')}
@@ -80,7 +80,7 @@ export function LandRow({ file, onError }: { file: TrackedFile; onError(message:
       {outcome && (
         <p
           role="status"
-          className={cn('mt-1 truncate font-mono text-[10px]', tone(outcome))}
+          className={cn('mt-1 truncate font-mono text-xs', tone(outcome))}
           title={
             outcome.status === 'conflicts'
               ? outcome.conflicts.map((conflict) => conflict.description).join('\n')

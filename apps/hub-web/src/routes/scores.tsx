@@ -80,7 +80,7 @@ function ScoreRow({
             <Link
               to="/scores/$scoreId"
               params={{ scoreId: score.id }}
-              className="truncate rounded-sm text-base text-foreground transition-colors duration-100 hover:text-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="truncate rounded-sm text-base text-foreground transition-colors hover:text-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {score.name}
             </Link>
@@ -261,9 +261,9 @@ function ScoresPage() {
                   key={row}
                   className="flex h-10 items-center gap-4 border-b border-border-subtle px-4 last:border-b-0"
                 >
-                  <Skeleton className="h-2.5 w-[140px] rounded-none bg-popover" />
-                  <Skeleton className="h-2.5 flex-1 rounded-none bg-card" />
-                  <Skeleton className="h-2.5 w-20 rounded-none bg-card" />
+                  <Skeleton className="h-2.5 w-[140px] rounded-xs bg-popover" />
+                  <Skeleton className="h-2.5 flex-1 rounded-xs bg-card" />
+                  <Skeleton className="h-2.5 w-20 rounded-xs bg-card" />
                 </div>
               ))}
             </div>

@@ -17,7 +17,13 @@ interface TrackChipProps extends ComponentProps<'span'> {
  * A track chip: a pill in the track's colour with a dot and its name, as in
  * the design system's CommitList. Extra children (a count) go after the name.
  */
-export function TrackChip({ instrument, name, className, children, ...props }: TrackChipProps) {
+export function TrackChip({
+  instrument,
+  name,
+  className,
+  children,
+  ...props
+}: TrackChipProps) {
   return (
     <span
       data-slot="track-chip"

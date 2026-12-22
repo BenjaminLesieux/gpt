@@ -99,6 +99,11 @@
       }
     },
     "stage": {
+      "legend": {
+        "added": "added",
+        "removed": "removed",
+        "changed": "changed"
+      },
       "allTracks": "All tracks",
       "tracks": "Tracks",
       "trackUnchanged": "no change",

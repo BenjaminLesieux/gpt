@@ -9,7 +9,10 @@ import { instrumentOf } from '@gpt/gpt-core';
  */
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
   return () => observer.disconnect();
 }
 
@@ -21,7 +24,9 @@ export function useDocumentTheme(): string {
 
 /** A token's value in the theme on screen, e.g. `token('color-fg-1')`. */
 function token(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(`--${name}`)
+    .trim();
 }
 
 /**

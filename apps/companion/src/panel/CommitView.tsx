@@ -7,7 +7,6 @@ import {
   CornerDownLeft,
   EyeOff,
   FileQuestion,
-  GitBranch,
 } from 'lucide-react';
 import { Button } from '@gpt/ui/button';
 import { Input } from '@gpt/ui/input';
@@ -23,6 +22,7 @@ import {
 } from '@/lib/ipc';
 import { dateLocale, formatRelative } from '@gpt/ui/lib/time';
 import { cn } from '@gpt/ui/lib/utils';
+import { BranchDot } from '@gpt/ui/score/branch-tag';
 import { canLand, LandRow } from './LandRow';
 import { PanelBody } from './PanelShell';
 import { VersionLedger } from './VersionLedger';
@@ -115,28 +115,29 @@ export function CommitView({
           <button
             type="button"
             onClick={onOpenSwitcher}
-            className="group flex min-w-0 flex-1 items-center gap-2 text-left outline-none"
+            className="group flex min-w-0 flex-1 items-center gap-2 rounded-sm text-left outline-none focus-visible:shadow-focus"
             aria-label={t('panel.switchFile')}
           >
-            <span className="h-4 w-[3px] shrink-0 bg-brand transition-all group-hover:h-5 group-focus-visible:h-5" />
+            <span className="h-4 w-1 shrink-0 rounded-pill bg-brand transition-[height] ease-swing group-hover:h-5 group-focus-visible:h-5" />
             <span className="truncate text-md leading-tight font-bold tracking-tight" title={active.path}>
               {active.name}
             </span>
-            <ChevronsUpDown className="size-3 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
+            <ChevronsUpDown className="size-3 shrink-0 text-fg-3 transition-colors group-hover:text-foreground" />
           </button>
+          {/* The branch tag, as a button: its dot is the accent on main. */}
           <Button
-            variant="ghost"
+            variant="secondary"
             size="xs"
             onClick={onOpenBranches}
             aria-label={t('panel.switchBranch')}
-            className="max-w-[40%] shrink-0 font-mono text-[10px] text-muted-foreground hover:text-foreground"
+            className="max-w-[40%] shrink-0 gap-1.5 border-border pr-3 pl-2 font-mono font-normal"
           >
-            <GitBranch data-icon="inline-start" />
+            <BranchDot name={active.branch} />
             <span className="truncate">{active.branch}</span>
           </Button>
         </div>
 
-        <p className="mt-0.5 pl-[15px] font-mono text-[10px] text-muted-foreground">
+        <p className="mt-0.5 pl-3 font-mono text-xs text-muted-foreground">
           {session.lastChangeAt
             ? t('panel.lastChange', {
                 when: formatRelative(session.lastChangeAt, dateLocale(i18n.language)),
@@ -177,16 +178,17 @@ export function CommitView({
             <div
               data-rejected={rejected || undefined}
               className={cn(
-                'flex h-10 items-center gap-2.5 border border-input bg-background/40 px-2.5 transition-colors',
-                'focus-within:border-brand-border focus-within:bg-background/80',
-                'data-rejected:animate-[panel-reject_220ms_ease] data-rejected:border-destructive/70',
+                // The input spec on the row: the control inside is bare.
+                'flex h-10 items-center gap-2.5 rounded-sm border border-input bg-card px-3 transition-[background-color,border-color,box-shadow] hover:bg-popover',
+                'focus-within:border-primary focus-within:shadow-focus',
+                'data-rejected:animate-[panel-reject_var(--duration-eighth)_var(--ease-swing)] data-rejected:border-destructive',
               )}
             >
               <span
                 aria-hidden
                 className={cn(
-                  'h-4 w-[3px] shrink-0 transition-colors',
-                  ready ? 'bg-brand-bright' : 'bg-brand/40',
+                  'h-4 w-1 shrink-0 rounded-pill transition-colors',
+                  ready ? 'bg-brand' : 'bg-border-strong',
                 )}
               />
               <Input
@@ -215,7 +217,7 @@ export function CommitView({
                   aria-hidden
                   className={cn(
                     'size-3.5 shrink-0 transition-colors',
-                    ready ? 'text-brand-bright' : 'text-muted-foreground/40',
+                    ready ? 'text-brand-bright' : 'text-fg-3',
                   )}
                 />
               )}
@@ -296,12 +298,13 @@ function Notice({
   onAction?(): void;
 }) {
   return (
-    <div className="mt-2 flex items-center gap-2 border-l-2 border-warning/60 bg-warning/10 py-1 pr-1 pl-2">
+    // A status row, not a left-border card: the tint, its 40% border, the icon.
+    <div className="mt-2 flex items-center gap-2 rounded-sm border border-warning/40 bg-diff-changed-bg py-1 pr-1 pl-2">
       <span aria-hidden className="shrink-0 text-warning [&_svg]:size-3">
         {icon}
       </span>
       <span
-        className="min-w-0 flex-1 truncate font-mono text-[10px] text-muted-foreground"
+        className="min-w-0 flex-1 truncate font-mono text-xs text-foreground"
         title={detail ?? label}
       >
         {label}
@@ -322,11 +325,11 @@ function ConfirmationBar({ version }: { version: Version }) {
   return (
     <div
       role="status"
-      className="flex h-10 animate-[panel-confirm_160ms_cubic-bezier(0.16,1,0.3,1)] items-center gap-2.5 border border-success/60 bg-success/15 px-2.5"
+      className="flex h-10 animate-[panel-confirm_var(--duration-sixteenth)_var(--ease-out)] items-center gap-2.5 rounded-sm border border-success/40 bg-diff-added-bg px-3"
     >
       <Check className="size-3.5 shrink-0 text-success" />
       <span className="flex-1 truncate text-sm text-foreground">{version.message}</span>
-      <Kbd className="h-4 bg-transparent px-0 font-mono text-[10px] tracking-widest text-success uppercase">
+      <Kbd className="h-4 bg-transparent px-0 font-mono text-xs font-bold tracking-widest text-success uppercase">
         {t('panel.saved')}
       </Kbd>
     </div>

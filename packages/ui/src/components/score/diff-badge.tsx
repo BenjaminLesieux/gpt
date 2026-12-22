@@ -26,7 +26,12 @@ interface DiffBadgeProps extends ComponentProps<'span'> {
 }
 
 /** A diff badge: a pill in the state's tint, its symbol, then the words. */
-export function DiffBadge({ kind, className, children, ...props }: DiffBadgeProps) {
+export function DiffBadge({
+  kind,
+  className,
+  children,
+  ...props
+}: DiffBadgeProps) {
   return (
     <span
       data-slot="diff-badge"

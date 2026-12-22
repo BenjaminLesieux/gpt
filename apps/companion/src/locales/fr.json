@@ -99,6 +99,11 @@
       }
     },
     "stage": {
+      "legend": {
+        "added": "ajout",
+        "removed": "suppression",
+        "changed": "modification"
+      },
       "allTracks": "Toutes les pistes",
       "tracks": "Pistes",
       "trackUnchanged": "aucun changement",

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
+import { BranchDot } from '@gpt/ui/score/branch-tag';
 import {
   Command,
   CommandGroup,
@@ -61,16 +62,17 @@ export function BranchSwitcher({
                 key={branch}
                 value={branch}
                 onSelect={() => onSelect(branch)}
-                className="gap-2.5 rounded-none px-3 py-1.5"
+                className="mx-1.5 gap-2.5 px-1.5 py-1.5"
               >
                 <span
                   aria-hidden
                   className={
                     branch === current
-                      ? 'h-3.5 w-[3px] shrink-0 bg-brand'
-                      : 'h-3.5 w-[3px] shrink-0 bg-transparent'
+                      ? 'h-3.5 w-1 shrink-0 rounded-pill bg-brand'
+                      : 'h-3.5 w-1 shrink-0 rounded-pill'
                   }
                 />
+                <BranchDot name={branch} />
                 <span className="min-w-0 flex-1 truncate font-mono text-xs">{branch}</span>
               </CommandItem>
             ))}
@@ -84,7 +86,7 @@ export function BranchSwitcher({
                   forceMount
                   value={`__start__ ${name}`}
                   onSelect={() => onSelect(name)}
-                  className="gap-2.5 rounded-none px-3 py-1.5 text-xs"
+                  className="mx-1.5 gap-2.5 px-1.5 py-1.5 text-xs"
                 >
                   <Plus className="size-3.5 text-brand-bright" />
                   {t('panel.startBranch', { name })}

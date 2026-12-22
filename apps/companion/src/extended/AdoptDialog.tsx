@@ -149,7 +149,7 @@ export function AdoptDialog({ open, files, onClose, onAdopted, onError }: AdoptD
             </div>
 
             {insecure && (
-              <p className="flex items-start gap-2 border-l-2 border-warning/60 bg-warning/10 py-1.5 pr-2 pl-2 text-xs text-muted-foreground">
+              <p className="flex items-start gap-2 rounded-sm border border-warning/40 bg-diff-changed-bg px-2 py-1.5 text-sm text-foreground">
                 <TriangleAlert aria-hidden className="mt-px size-3.5 shrink-0 text-warning" />
                 {t('extended.remote.insecure')}
               </p>

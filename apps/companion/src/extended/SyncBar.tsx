@@ -28,7 +28,7 @@ export function SyncBar({ file, sync, onOpenSettings, onPull }: SyncBarProps) {
   if (!file.remote) {
     return (
       <Button variant="ghost" size="xs" onClick={onOpenSettings} className="ml-auto">
-        <CloudOff data-icon="inline-start" className="opacity-60" />
+        <CloudOff data-icon="inline-start" className="text-fg-3" />
         {t('extended.remote.setUp')}
       </Button>
     );
@@ -63,7 +63,7 @@ export function SyncBar({ file, sync, onOpenSettings, onPull }: SyncBarProps) {
       </Tooltip>
 
       <Button variant="ghost" size="xs" onClick={onOpenSettings}>
-        <Cloud data-icon="inline-start" className="opacity-60" />
+        <Cloud data-icon="inline-start" className="text-fg-3" />
         {t('extended.remote.configured')}
       </Button>
     </div>
@@ -79,22 +79,21 @@ function Standing({ state, busy }: { state: SyncState; busy: boolean }) {
 
   switch (state.kind) {
     case 'upToDate':
-      return <Label>{t('extended.sync.upToDate')}</Label>;
+      return <StatusPill>{t('extended.sync.upToDate')}</StatusPill>;
     case 'ahead':
-      return <Label>{t('extended.sync.ahead', { count: state.versions })}</Label>;
+      return <StatusPill>{t('extended.sync.ahead', { count: state.versions })}</StatusPill>;
     case 'behind':
-      return <Label>{t('extended.sync.behind', { count: state.versions })}</Label>;
+      // The StatusPanel's hot count: this is what needs a person.
+      return <StatusPill tone="hot">{t('extended.sync.behind', { count: state.versions })}</StatusPill>;
     case 'diverged':
       return (
         <Tooltip>
           <TooltipTrigger
             render={
-              <span className="flex items-center gap-1.5 text-warning" tabIndex={0}>
-                <GitBranch aria-hidden className="size-3.5 shrink-0" />
-                <span className="font-mono text-[10px] whitespace-nowrap">
-                  {t('extended.sync.diverged')}
-                </span>
-              </span>
+              <StatusPill tone="warning" tabIndex={0}>
+                <GitBranch aria-hidden className="size-3 shrink-0" />
+                {t('extended.sync.diverged')}
+              </StatusPill>
             }
           />
           <TooltipContent className="max-w-72">
@@ -107,8 +106,26 @@ function Standing({ state, busy }: { state: SyncState; busy: boolean }) {
   }
 }
 
-function Label({ children }: { children: React.ReactNode }) {
+const TONE = {
+  quiet: 'border-border bg-popover text-muted-foreground',
+  hot: 'border-primary bg-primary text-primary-foreground',
+  warning: 'border-warning/40 bg-diff-changed-bg text-warning',
+} as const;
+
+/** The StatusPanel's count pill, carrying the whole status in words. */
+function StatusPill({
+  tone = 'quiet',
+  className,
+  ...props
+}: React.ComponentProps<'span'> & { tone?: keyof typeof TONE }) {
   return (
-    <span className="font-mono text-[10px] whitespace-nowrap text-muted-foreground">{children}</span>
+    <span
+      className={cn(
+        'inline-flex h-6 items-center gap-1.5 rounded-pill border px-2.5 font-mono text-xs whitespace-nowrap outline-none focus-visible:shadow-focus',
+        TONE[tone],
+        className,
+      )}
+      {...props}
+    />
   );
 }

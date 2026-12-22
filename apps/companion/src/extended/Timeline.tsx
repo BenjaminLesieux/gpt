@@ -64,7 +64,7 @@ export function Timeline({ history, headId, baseId, onSelect, onCompare }: Timel
         <SectionHeading label={t('extended.timeline.versions')} count={history.versions.length} />
 
         {history.versions.length === 0 ? (
-          <p className="px-4 pb-3 text-xs text-muted-foreground/70">
+          <p className="px-4 pb-3 text-sm text-fg-3">
             {t('extended.timeline.noVersions')}
           </p>
         ) : (
@@ -78,21 +78,21 @@ export function Timeline({ history, headId, baseId, onSelect, onCompare }: Timel
           type="button"
           onClick={() => setShowSnapshots((open) => !open)}
           aria-expanded={showSnapshots}
-          className="flex w-full items-center gap-1.5 px-4 py-2 text-[10px] font-bold tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
+          className="flex w-full items-center gap-1.5 rounded-sm px-4 py-2 text-xs font-bold tracking-widest text-muted-foreground uppercase transition-colors outline-none hover:text-foreground focus-visible:shadow-focus"
         >
           <ChevronRight
             aria-hidden
-            className={cn('size-3 transition-transform', showSnapshots && 'rotate-90')}
+            className={cn('size-3 transition-transform ease-swing', showSnapshots && 'rotate-90')}
           />
           {t('extended.timeline.recovery')}
-          <span className="font-mono text-[10px] font-normal tracking-normal text-muted-foreground/60">
+          <span className="font-mono font-normal tracking-normal text-fg-3">
             {history.snapshots.length}
           </span>
         </button>
 
         {showSnapshots &&
           (history.snapshots.length === 0 ? (
-            <p className="px-4 pb-3 text-xs text-muted-foreground/70">
+            <p className="px-4 pb-3 text-sm text-fg-3">
               {t('extended.timeline.noSnapshots')}
             </p>
           ) : (
@@ -142,10 +142,10 @@ function ComparePin({ isBase, onCompare }: { isBase: boolean; onCompare(): void 
 
 function SectionHeading({ label, count }: { label: string; count: number }) {
   return (
-    <h2 className="flex items-baseline gap-2 px-4 pt-3 pb-1.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
+    <h2 className="flex items-baseline gap-2 px-4 pt-3 pb-1.5 text-xs font-bold tracking-widest text-muted-foreground uppercase">
       <HistoryIcon aria-hidden className="size-3" />
       {label}
-      <span className="font-mono text-[10px] font-normal tracking-normal text-muted-foreground/60">
+      <span className="font-mono font-normal tracking-normal text-fg-3">
         {count}
       </span>
     </h2>

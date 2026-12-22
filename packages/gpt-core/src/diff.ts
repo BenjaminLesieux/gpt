@@ -313,6 +313,37 @@ export function changedBars(diff: ScoreDiff, trackIndex: number | null): Changed
   return changes;
 }
 
+/** One cell of a diff lane: the measure's state for that track, and its number. */
+export interface LaneCell {
+  type: "added" | "removed" | "changed" | "equal";
+  /** 1-based, as a player counts bars: head's number where head has the bar, else base's. */
+  number: number;
+}
+
+/**
+ * A track's verdict on every measure of the alignment, in reading order, so
+ * lanes for different tracks line up bar for bar. `null` where the track has
+ * no bar at all — a measure only base has, for a track only head has. With a
+ * null trackIndex the lane is the whole score's.
+ */
+export function measureLane(diff: ScoreDiff, trackIndex: number | null): (LaneCell | null)[] {
+  const pairing = trackIndex === null ? null : diff.tracks[trackIndex];
+  if (trackIndex !== null && !pairing) return [];
+
+  return diff.measures.map((measure): LaneCell | null => {
+    const number = (measure.headIndex ?? measure.baseIndex) + 1;
+    if (pairing && pairing.baseTrack === null) {
+      return measure.headIndex === null ? null : { type: "added", number };
+    }
+    if (pairing && pairing.headTrack === null) {
+      return measure.baseIndex === null ? null : { type: "removed", number };
+    }
+    if (measure.type !== "changed" || !pairing) return { type: measure.type, number };
+    const touched = measure.changedTracks.some((change) => change.trackIndex === trackIndex);
+    return { type: touched ? "changed" : "equal", number };
+  });
+}
+
 /** How many bars were gained, lost, or rewritten — the tally a track picker chips. */
 export function changeCounts(diff: ScoreDiff, trackIndex: number | null): ChangeCounts {
   const counts: ChangeCounts = { changed: 0, added: 0, removed: 0, total: 0 };

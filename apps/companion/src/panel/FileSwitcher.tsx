@@ -47,20 +47,20 @@ export function FileSwitcher({
                 key={file.id}
                 value={`${file.name} ${file.path}`}
                 onSelect={() => onSelect(file.id)}
-                className="gap-2.5 rounded-none px-3 py-1.5"
+                className="mx-1.5 gap-2.5 px-1.5 py-1.5"
               >
                 <span
                   aria-hidden
                   className={
                     file.id === activeId
-                      ? 'h-3.5 w-[3px] shrink-0 bg-brand'
-                      : 'h-3.5 w-[3px] shrink-0 bg-transparent'
+                      ? 'h-3.5 w-1 shrink-0 rounded-pill bg-brand'
+                      : 'h-3.5 w-1 shrink-0 rounded-pill'
                   }
                 />
                 {/* The name takes the slack so every folder starts at the
                     same column, whatever the names are called. */}
                 <span className="min-w-0 flex-1 truncate text-xs">{file.name}</span>
-                <span className="max-w-[55%] shrink-0 truncate font-mono text-[10px] text-muted-foreground/70">
+                <span className="max-w-[55%] shrink-0 truncate font-mono text-xs text-fg-3">
                   {folderOf(file.path)}
                 </span>
               </CommandItem>
@@ -73,7 +73,7 @@ export function FileSwitcher({
             <CommandItem
               value="__add__"
               onSelect={onAddFile}
-              className="gap-2.5 rounded-none px-3 py-1.5 text-xs"
+              className="mx-1.5 gap-2.5 px-1.5 py-1.5 text-xs"
             >
               <Plus className="size-3.5 text-brand-bright" />
               {t('panel.trackAnotherFile')}

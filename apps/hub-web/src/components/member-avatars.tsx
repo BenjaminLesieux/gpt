@@ -37,7 +37,7 @@ export function MemberAvatars({ members }: { members: Member[] }) {
                     // square the tooltip is the only thing that says what it
                     // is — there are no letters in it to read.
                     tabIndex={0}
-                    className={`flex size-6 items-center justify-center rounded-sm border font-mono text-[10px] text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                    className={`flex size-6 items-center justify-center rounded-sm border font-mono text-xs text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                       member.status === 'joined'
                         ? 'border-border bg-accent'
                         : 'border-dashed border-border'

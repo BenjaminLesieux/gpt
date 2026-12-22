@@ -15,31 +15,31 @@ export function VersionLedger({ versions }: { versions: Version[] }) {
 
   return (
     <section className="flex min-h-0 flex-1 flex-col border-t border-border" data-panel-stagger="">
-      <h2 className="flex shrink-0 items-baseline gap-2 px-3 pt-2 pb-1 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
+      {/* The CommitList header: xs, uppercase, widest tracking, bold, fg-2. */}
+      <h2 className="flex shrink-0 items-baseline gap-2 px-3 pt-2 pb-1 text-xs font-bold tracking-widest text-muted-foreground uppercase">
         {t('panel.recentVersions')}
         {versions.length > 0 && (
-          <span className="font-mono text-[10px] font-normal tracking-normal text-muted-foreground/60">
-            {versions.length}
-          </span>
+          <span className="font-mono font-normal tracking-normal text-fg-3">{versions.length}</span>
         )}
       </h2>
 
       {versions.length === 0 ? (
-        <p className="px-3 pb-2 text-xs text-muted-foreground/70">{t('panel.noVersionsYet')}</p>
+        <p className="px-3 pb-2 text-sm text-fg-3">{t('panel.noVersionsYet')}</p>
       ) : (
         <ScrollArea className="min-h-0 flex-1">
-          <ol className="pb-1">
+          {/* CommitList rows, packed for a 320px window: no hashes, by design. */}
+          <ol className="px-1.5 pb-1.5">
             {versions.map((version, index) => (
               <li key={version.id}>
-                <div className="group grid grid-cols-[1rem_1fr_auto] items-baseline gap-2 px-3 py-[3px] transition-colors hover:bg-accent">
-                  <span className="font-mono text-[10px] text-muted-foreground/50 tabular-nums group-hover:text-brand-bright">
+                <div className="group grid grid-cols-[1rem_1fr_auto] items-baseline gap-2 rounded-sm px-1.5 py-1 transition-colors hover:bg-accent">
+                  <span className="font-mono text-xs text-fg-3 tabular-nums group-hover:text-brand-bright">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="truncate text-xs text-foreground/90" title={version.message}>
+                  <span className="truncate text-sm text-foreground" title={version.message}>
                     {version.message}
                   </span>
                   <time
-                    className="font-mono text-[10px] whitespace-nowrap text-muted-foreground"
+                    className="font-mono text-xs whitespace-nowrap text-fg-3"
                     dateTime={version.at.toISOString()}
                   >
                     {formatRelative(version.at, dateLocale(i18n.language))}

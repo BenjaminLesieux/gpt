@@ -136,6 +136,9 @@
   --font-weight-bold:     var(--weight-bold);
 
   /* ── Motion ───────────────────────────────────────────── */
+  /* Every transition-* utility runs on a sixteenth unless it says otherwise. */
+  --default-transition-duration: var(--duration-sixteenth);
+  --default-transition-timing-function: var(--ease-out);
   --ease-out:   var(--ease-out);
   --ease-swing: var(--ease-swing);
   --animate-pulse-on-beat: gpt-pulse var(--beat) var(--ease-out) infinite;
