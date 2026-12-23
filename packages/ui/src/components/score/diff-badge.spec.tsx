@@ -19,8 +19,8 @@ describe('DiffBadge', () => {
 });
 
 describe('Logotype', () => {
-  it('reads as the word gpt', () => {
-    render(<Logotype />);
-    expect(screen.getByText('t').parentElement?.textContent).toBe('gpt');
+  it('reads as the word Orphée', () => {
+    const { container } = render(<Logotype />);
+    expect(container.textContent).toBe('Orphée');
   });
 });

@@ -3,13 +3,13 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@gpt/ui/button';
+import { Logotype } from '@gpt/ui/score/logotype';
 import { Separator } from '@gpt/ui/separator';
 import type { Band } from '@/lib/api';
 import { bandMembersQuery, useCreateInvite } from '@/lib/queries';
 import { BandSwitcher } from './band-switcher';
 import { InviteDialog } from './invite-dialog';
 import { MemberAvatars } from './member-avatars';
-import { Wordmark } from './wordmark';
 
 /**
  * The signed-in shell. Content starts below it, so a left nav can be added
@@ -40,7 +40,7 @@ export function Header({
           aria-label={t('common.yourSongs')}
           className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <Wordmark className="text-md" />
+          <Logotype className="text-md" />
         </Link>
         {band && (
           <>
