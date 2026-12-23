@@ -124,3 +124,58 @@ describe('GET /bands/:id/members', () => {
     expect(theirs.json()).toEqual(missing.json());
   });
 });
+
+describe('PATCH /bands/:id', () => {
+  function rename(bandId: string, session: string, name: string) {
+    return server.inject({
+      method: 'PATCH',
+      url: `/bands/${bandId}`,
+      cookies: { [SESSION_COOKIE]: session },
+      payload: { name },
+    });
+  }
+
+  it('should rename the band for everyone in it when its owner asks', async () => {
+    // Given
+    const guitarist = await signUp('guitarist@example.com');
+    const drummer = await signUp('drummer@example.com');
+    addBandMember(handle.db, guitarist.bandId, drummer.id, 'member');
+
+    // When
+    const response = await rename(guitarist.bandId, guitarist.session, '  Night Shift ');
+
+    // Then
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      id: guitarist.bandId,
+      name: 'Night Shift',
+      role: 'owner',
+    });
+    expect((await bandsOf(drummer.session)).json()).toContainEqual({
+      id: guitarist.bandId,
+      name: 'Night Shift',
+      role: 'member',
+    });
+  });
+
+  it('should refuse a member, a stranger and a blank name, changing nothing', async () => {
+    // Given
+    const guitarist = await signUp('guitarist@example.com');
+    const drummer = await signUp('drummer@example.com');
+    const stranger = await signUp('stranger@example.com');
+    addBandMember(handle.db, guitarist.bandId, drummer.id, 'member');
+
+    // When
+    const member = await rename(guitarist.bandId, drummer.session, 'Mine now');
+    const outsider = await rename(guitarist.bandId, stranger.session, 'Mine now');
+    const blank = await rename(guitarist.bandId, guitarist.session, '   ');
+
+    // Then
+    expect(member.statusCode).toBe(403);
+    expect(member.json().error.code).toBe('not_the_owner');
+    expect(outsider.statusCode).toBe(404);
+    expect(outsider.json().error.code).toBe('no_such_band');
+    expect(blank.statusCode).toBe(400);
+    expect((await bandsOf(guitarist.session)).json()[0].name).toBe('guitarist');
+  });
+});

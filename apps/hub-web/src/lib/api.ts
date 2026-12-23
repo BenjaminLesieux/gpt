@@ -12,6 +12,13 @@ export interface Account {
   email: string;
 }
 
+/** A band as this account sees it. */
+export interface Band {
+  id: string;
+  name: string;
+  role: 'owner' | 'member';
+}
+
 /** The one response that ever carries a token value. */
 export interface CreatedScore {
   id: string;
@@ -68,6 +75,7 @@ export interface CloneClaim {
 export interface Score {
   id: string;
   name: string;
+  bandId: string;
   url: string;
   createdAt: string;
   /** Empty when minting failed: the score exists, its sign-in details do not. */
@@ -147,7 +155,7 @@ export interface History {
 }
 
 /**
- * Someone on the score, or a link held out to someone who has not arrived.
+ * Someone in the band, or a link held out to someone who has not arrived.
  *
  * The union is the point. An invited person has no membership row at all, so
  * a list of members alone draws them as absent — and the inviter reads the
@@ -194,9 +202,8 @@ export interface ScoreDetail {
   url: string;
   createdAt: string;
   role: 'owner' | 'member';
-  /** Who owns it — and so who an invite from this page is to. */
-  band: { id: string; name: string };
-  members: Member[];
+  /** Who owns it, and so whose list it goes back to. */
+  band: Band;
 }
 
 export class HubError extends Error {
@@ -286,10 +293,10 @@ export const api = {
 
   listScores: () => request<Score[]>('/scores'),
 
-  createScore: (name: string) =>
+  createScore: (bandId: string, name: string) =>
     request<CreatedScore>('/scores', {
       method: 'POST',
-      body: JSON.stringify({ name }),
+      body: JSON.stringify({ bandId, name }),
     }),
 
   /**
@@ -358,7 +365,20 @@ export const api = {
       body: JSON.stringify({ name }),
     }),
 
-  /** Mints the link that puts a second person on a score. */
+  /** Every band this account is in, the one signup made first. */
+  listBands: () => request<Band[]>('/bands'),
+
+  readBandMembers: (id: string) =>
+    request<Band & { members: Member[] }>(`/bands/${encodeURIComponent(id)}/members`),
+
+  /** Refused for anyone but the owner. */
+  renameBand: (id: string, name: string) =>
+    request<Band>(`/bands/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ name }),
+    }),
+
+  /** Mints the link that puts a second person in a band. */
   createInvite: (bandId: string) =>
     request<BandInvite>(`/bands/${encodeURIComponent(bandId)}/invites`, {
       method: 'POST',

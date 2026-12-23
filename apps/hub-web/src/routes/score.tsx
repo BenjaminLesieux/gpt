@@ -3,7 +3,6 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { Link, createRoute } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
 import { Trans, useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
 import { Kbd } from '@gpt/ui/kbd';
 import { dateLocale, since } from '@gpt/ui/lib/time';
 import {
@@ -13,11 +12,9 @@ import {
   type HistoryLabels,
 } from '@gpt/ui/score/history';
 import { Branches } from '@/components/branches';
-import { InviteDialog } from '@/components/invite-dialog';
-import { MemberAvatars } from '@/components/member-avatars';
 import { VersionInspector } from '@/components/version-inspector';
 import { HubError, type Branch, type Version } from '@/lib/api';
-import { historyQuery, scoreQuery, useCreateInvite } from '@/lib/queries';
+import { historyQuery, scoreQuery } from '@/lib/queries';
 import { authedRoute } from './authed';
 
 /**
@@ -50,11 +47,6 @@ function ScorePage() {
   // Commit ids, newest first, exactly as the list holds them. One is a
   // version; more is a range and its two ends are the first and the last.
   const [selected, setSelected] = useState<string[]>([]);
-
-  // The band being invited to, not a boolean: the dialog names it, and it is
-  // what the invite is minted against.
-  const [inviting, setInviting] = useState<{ id: string; name: string } | null>(null);
-  const invite = useCreateInvite();
 
   const versions = useMemo(
     () => history.data?.pages.flatMap((page) => page.versions) ?? [],
@@ -98,12 +90,15 @@ function ScorePage() {
     <div className="flex min-h-0 flex-1">
       <main className="@container flex min-w-0 flex-1 flex-col">
         <nav className="flex h-10 flex-none items-center gap-3 px-4 text-sm wide:px-6">
-          <Link
-            to="/"
-            className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            {t('common.yourScores')}
-          </Link>
+          {score.data && (
+            <Link
+              to="/b/$bandId"
+              params={{ bandId: score.data.band.id }}
+              className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              {t('scores.title')}
+            </Link>
+          )}
           <span aria-hidden className="text-muted-foreground">
             /
           </span>
@@ -125,20 +120,6 @@ function ScorePage() {
               <Rule />
               <span>{state(total, versions, branches, locale, t)}</span>
             </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <MemberAvatars members={score.data?.members ?? []} />
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={!score.data}
-              onClick={() => score.data && setInviting(score.data.band)}
-              className="h-6.5 rounded-sm border-border bg-card px-2.5 text-sm"
-            >
-              {t('score.invite')}
-              <span className="sr-only">{t('score.inviteFor', { name: score.data?.band.name })}</span>
-            </Button>
           </div>
         </header>
 
@@ -197,21 +178,6 @@ function ScorePage() {
           )}
         </div>
       </main>
-
-      <InviteDialog
-        band={inviting}
-        onOpenChange={() => {
-          setInviting(null);
-          // The link is spent as far as this dialog is concerned: reopening
-          // mints a new one, and showing the old one meanwhile would be a
-          // code the inviter may already have pasted somewhere.
-          invite.reset();
-        }}
-        onInvite={invite.mutateAsync}
-        invite={invite.data ?? null}
-        minting={invite.isPending}
-        error={invite.error}
-      />
 
       {chosen.length > 0 && (
         <VersionInspector

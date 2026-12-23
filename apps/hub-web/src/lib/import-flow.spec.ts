@@ -38,12 +38,12 @@ describe('useImportScore', () => {
     const onImported = vi.fn();
 
     // When
-    const { result } = renderHook(() => useImportScore(onImported), { wrapper });
+    const { result } = renderHook(() => useImportScore('band1', onImported), { wrapper });
     result.current.mutate({ name: 'Bridge rewrite', file });
 
     // Then — one user-visible step, two calls, in that order.
     await waitFor(() => expect(onImported).toHaveBeenCalledWith(created));
-    expect(create).toHaveBeenCalledWith('Bridge rewrite');
+    expect(create).toHaveBeenCalledWith('band1', 'Bridge rewrite');
     expect(upload).toHaveBeenCalledWith(created.id, file);
   });
 
@@ -56,7 +56,7 @@ describe('useImportScore', () => {
     const onImported = vi.fn();
 
     // When
-    const { result } = renderHook(() => useImportScore(onImported), { wrapper });
+    const { result } = renderHook(() => useImportScore('band1', onImported), { wrapper });
     result.current.mutate({ name: 'Bridge rewrite', file });
 
     // Then — the credentials were minted and shown nowhere, and the server

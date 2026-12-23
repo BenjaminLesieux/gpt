@@ -142,6 +142,20 @@
     "once": "One person, once.",
     "thisBand": "this band"
   },
+  "band": {
+    "current": "Band: ",
+    "yours": "Your bands",
+    "invite": "Invite",
+    "inviteFor": " someone to {{name}}",
+    "rename": {
+      "open": "Rename “{{name}}”…",
+      "title": "Rename the band",
+      "description": "Everyone in the band sees the new name.",
+      "required": "Give the band a name.",
+      "saving": "Renaming…",
+      "submit": "Rename"
+    }
+  },
   "members": {
     "owner": "{{email}} — owner",
     "pending": "Invited by {{invitedBy}} — nobody has opened the link yet. It stops working {{when}}."
@@ -153,8 +167,6 @@
     "noBranchesInFlight": "no branches in flight",
     "branchesInFlight_one": "one branch in flight",
     "branchesInFlight_other": "{{count}} branches in flight",
-    "invite": "Invite",
-    "inviteFor": " someone to {{name}}",
     "history": "History",
     "selectedRange": "{{count}} selected · click a row to reset",
     "selectedOne": "1 selected · shift-click for a range",

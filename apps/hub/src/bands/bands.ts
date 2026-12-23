@@ -59,6 +59,11 @@ export function readMemberBand(
   return row ?? null;
 }
 
+/** Whether the caller may is the route's question, not this one's. */
+export function renameBand(db: HubDatabase, bandId: string, name: string): void {
+  db.update(bands).set({ name }).where(eq(bands.id, bandId)).run();
+}
+
 /** Every band this account is in, oldest membership first — the band of one leads. */
 export function listMemberBands(db: HubDatabase, accountId: string): MemberBand[] {
   return db

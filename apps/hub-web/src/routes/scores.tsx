@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, createRoute } from '@tanstack/react-router';
+import { Link, createRoute, notFound, redirect } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@gpt/ui/badge';
@@ -24,7 +24,9 @@ import { DeviceAvatars } from '@/components/device-avatars';
 import { ImportScoreDialog } from '@/components/import-score-dialog';
 import { HubError, type Score } from '@/lib/api';
 import { handOff } from '@/lib/credentials-handoff';
+import { pickBand } from '@/lib/current-band';
 import {
+  bandsQuery,
   scoresQuery,
   useCloneClaim,
   useCreateScore,
@@ -152,6 +154,7 @@ function ScoreRow({
 
 function ScoresPage() {
   const { t } = useTranslation();
+  const { bandId } = scoresRoute.useParams();
   const scores = useQuery(scoresQuery);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
@@ -173,13 +176,13 @@ function ScoresPage() {
     await navigate({ to: '/credentials' });
   }
 
-  const create = useCreateScore(showCredentials);
+  const create = useCreateScore(bandId, showCredentials);
   const finish = useMintToken(showCredentials);
   // Its own instance of the same mutation: the row's spinner and the clone
   // dialog's must not answer for each other.
   const showValues = useMintToken(showCredentials);
   const claim = useCloneClaim();
-  const importScore = useImportScore(showImportedCredentials);
+  const importScore = useImportScore(bandId, showImportedCredentials);
   const retryImport = useRetryImport(showImportedCredentials);
 
   // The one thing that needs the git side to answer. Everything already
@@ -189,7 +192,8 @@ function ScoresPage() {
     (finish.error instanceof HubError && finish.error.isUpstreamDown) ||
     (importScore.error instanceof HubError && importScore.error.isUpstreamDown);
 
-  const rows = scores.data ?? [];
+  // One list for every band, so switching is a filter and not a wait.
+  const rows = (scores.data ?? []).filter((score) => score.bandId === bandId);
   const empty = scores.isSuccess && rows.length === 0;
 
   return (
@@ -217,7 +221,7 @@ function ScoresPage() {
       )}
 
       <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-6 py-8">
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div className="flex items-baseline gap-3">
             <h1 className="text-xl font-medium tracking-tight">{t('scores.title')}</h1>
             {rows.length > 0 && (
@@ -308,7 +312,7 @@ function ScoresPage() {
 
         {rows.length > 0 && (
           <div className="border border-border-subtle">
-            <Table className="table-fixed">
+            <Table className="min-w-[900px] table-fixed">
               <TableCaption className="mt-0 border-t border-border-subtle px-4 py-3 text-left">
                 {t('scores.caption')}
               </TableCaption>
@@ -392,9 +396,30 @@ function ScoresPage() {
   );
 }
 
-export const scoresRoute = createRoute({
+/** Nothing of its own: the last band looked at, or the first. */
+export const homeRoute = createRoute({
   getParentRoute: () => authedRoute,
   path: '/',
-  loader: ({ context }) => context.queryClient.ensureQueryData(scoresQuery),
+  beforeLoad: async ({ context }) => {
+    const band = pickBand(await context.queryClient.ensureQueryData(bandsQuery));
+    if (!band) throw notFound();
+    throw redirect({ to: '/b/$bandId', params: { bandId: band.id }, replace: true });
+  },
+});
+
+export const scoresRoute = createRoute({
+  getParentRoute: () => authedRoute,
+  path: '/b/$bandId',
+  loader: async ({ context, params }) => {
+    const [bands] = await Promise.all([
+      context.queryClient.ensureQueryData(bandsQuery),
+      context.queryClient.ensureQueryData(scoresQuery),
+    ]);
+    if (!bands.some((band) => band.id === params.bandId)) {
+      throw redirect({ to: '/', replace: true });
+    }
+  },
+  // Another band is another page: no dialog, error or scroll carries over.
+  remountDeps: ({ params }) => params,
   component: ScoresPage,
 });

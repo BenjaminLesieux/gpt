@@ -245,6 +245,7 @@ describe('GET /scores', () => {
     expect(row).toMatchObject({
       id: created.id,
       name: 'Bridge rewrite',
+      bandId: await bandOf(session),
       url: created.url,
       tokens: [{ name: 'companion' }],
     });
