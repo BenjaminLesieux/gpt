@@ -18,13 +18,13 @@ export default defineConfig(() => ({
     alias: {
       '@': resolve(__dirname, 'src'),
     },
-    // Workspace packages publish their TypeScript sources under the `@gpt/source`
+    // Workspace packages publish their TypeScript sources under the `@orphee/source`
     // export condition, the same one tsconfig.base.json resolves types through.
     // Honouring it here is what keeps dev on source: the fallback is each
     // package's `dist`, which nothing in `tauri dev` rebuilds, so edits to the
     // diff engine would show up in typecheck and tests but silently not in the
     // running app.
-    conditions: ['@gpt/source', ...defaultClientConditions],
+    conditions: ['@orphee/source', ...defaultClientConditions],
   },
   server: {
     // Fixed port: tauri.conf.json's devUrl points at it.
@@ -63,7 +63,7 @@ export default defineConfig(() => ({
     },
   },
   test: {
-    name: '@gpt/companion',
+    name: '@orphee/companion',
     watch: false,
     globals: true,
     environment: 'jsdom',

@@ -39,7 +39,7 @@ const FIXTURE = path.join(
   '..',
   '..',
   'packages',
-  'gpt-core',
+  'score-core',
   'src',
   '__fixtures__',
   'sample.gp'
@@ -135,8 +135,8 @@ function touched(branch: { scope: { tracks: { name: string }[] } | null }): stri
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-branches-'));
-  work = path.join(await mkdtemp(path.join(tmpdir(), 'gpt-work-')), 'clone');
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-branches-'));
+  work = path.join(await mkdtemp(path.join(tmpdir(), 'orphee-work-')), 'clone');
   sample = await readFile(FIXTURE);
 
   handle = openDatabase(':memory:');

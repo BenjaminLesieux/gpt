@@ -1,5 +1,5 @@
 import { importer } from '@coderline/alphatab';
-import type { Score } from '@gpt/gpt-core';
+import type { Score } from '@orphee/score-core';
 
 /**
  * Parse `.gp` bytes into an alphaTab score — the input for `diffScores`.

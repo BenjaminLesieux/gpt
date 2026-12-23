@@ -88,7 +88,7 @@ describe('/connect', () => {
 
     const link = vi.mocked(openCloneLink).mock.calls[0][0];
     expect(link).toBe(
-      `gitarpro://signed-in?hub=${encodeURIComponent(window.location.origin)}` +
+      `orphee://signed-in?hub=${encodeURIComponent(window.location.origin)}` +
         `&code=${encodeURIComponent(CODE)}&state=${STATE}`
     );
     const parsed = new URL(link);

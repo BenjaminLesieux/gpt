@@ -1,7 +1,7 @@
-# @gpt/ui
+# @orphee/ui
 
 The shadcn/ui + BaseUI primitives, the Orphée design tokens, and the product
-components both apps render — the score player under `@gpt/ui/score/*` — shared
+components both apps render — the score player under `@orphee/ui/score/*` — shared
 by the companion (Tauri) and the hub (web) so the two halves of the product
 cannot drift apart. Product components take their copy as props; the apps
 translate it.
@@ -9,8 +9,8 @@ translate it.
 ## Using it
 
 ```tsx
-import { Button } from '@gpt/ui/button';
-import { cn } from '@gpt/ui/lib/utils';
+import { Button } from '@orphee/ui/button';
+import { cn } from '@orphee/ui/lib/utils';
 ```
 
 Each primitive is its own subpath — there is no barrel, because
@@ -19,7 +19,7 @@ Each primitive is its own subpath — there is no barrel, because
 In CSS, after the app's own `@import 'tailwindcss'`:
 
 ```css
-@import '@gpt/ui/theme.css';
+@import '@orphee/ui/theme.css';
 ```
 
 `theme.css` pulls in `tokens.css` and `base.css` and points shadcn's
@@ -32,8 +32,8 @@ Tailwind itself.
 truth. `src/styles/tokens.css` is generated from it — never edit it by hand:
 
 ```sh
-pnpm nx run @gpt/ui:tokens        # regenerate tokens.css
-pnpm nx run @gpt/ui:tokens:check  # fail if it has drifted (also a unit test)
+pnpm nx run @orphee/ui:tokens        # regenerate tokens.css
+pnpm nx run @orphee/ui:tokens:check  # fail if it has drifted (also a unit test)
 ```
 
 Colours and shadows come in two themes: Dark stage (the default, on `:root`
@@ -42,7 +42,7 @@ and `[data-theme="dark"]`) and Daylight (`[data-theme="light"]`). Set
 are exactly those of tokens.json (`--color-bg`, `--space-4`, `--radius-pill`).
 
 `base.css` is hand-written: the focus ring, motion timing (`--beat`,
-`--duration-sixteenth`, `--ease-swing`), the `gpt-pulse` and `gpt-meter`
+`--duration-sixteenth`, `--ease-swing`), the `orphee-pulse` and `orphee-meter`
 keyframes, the reduced-motion rule and the `.track-<instrument>` classes.
 
 Utilities: shadcn's slots first (`bg-background`, `text-muted-foreground`,

@@ -4,7 +4,7 @@ import { ScorePlayer, type ScorePlayerLabels } from './player';
 
 // alphaTab needs a real browser to render anything; what this spec is about is
 // what the player puts on screen for each state the score can be in.
-vi.mock('@gpt/alphatab-react', () => {
+vi.mock('@orphee/alphatab-react', () => {
   const useScore = vi.fn();
   return {
     AlphaTab: {
@@ -45,7 +45,7 @@ vi.mock('@gpt/alphatab-react', () => {
   };
 });
 
-const { useScore, usePlayback } = vi.mocked(await import('@gpt/alphatab-react'));
+const { useScore, usePlayback } = vi.mocked(await import('@orphee/alphatab-react'));
 
 const labels: ScorePlayerLabels = {
   play: 'Play',

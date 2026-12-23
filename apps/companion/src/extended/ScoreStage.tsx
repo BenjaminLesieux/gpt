@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScorePlayer } from '@gpt/ui/score/player';
-import { Spinner } from '@gpt/ui/spinner';
+import { ScorePlayer } from '@orphee/ui/score/player';
+import { Spinner } from '@orphee/ui/spinner';
 import type { Version } from '@/lib/ipc';
 import { useVersionBytes } from './useVersionBytes';
 

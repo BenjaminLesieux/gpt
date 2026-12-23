@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { GitMerge, Users } from 'lucide-react';
-import { Button } from '@gpt/ui/button';
-import { Spinner } from '@gpt/ui/spinner';
-import { Toggle } from '@gpt/ui/toggle';
-import { cn } from '@gpt/ui/lib/utils';
+import { Button } from '@orphee/ui/button';
+import { Spinner } from '@orphee/ui/spinner';
+import { Toggle } from '@orphee/ui/toggle';
+import { cn } from '@orphee/ui/lib/utils';
 import { askFirst, landBranch, setAskFirst, type LandOutcome, type TrackedFile } from '@/lib/ipc';
 
 const MAIN = 'main';

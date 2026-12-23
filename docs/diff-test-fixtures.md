@@ -14,7 +14,7 @@ application itself.
 
 ## What we already know about the base file
 
-`packages/gpt-core/src/__fixtures__/sample.gp` — container `VERSION` 7.0:
+`packages/score-core/src/__fixtures__/sample.gp` — container `VERSION` 7.0:
 
 | | |
 |---|---|
@@ -40,7 +40,7 @@ Three rules, and they matter more than the edits themselves:
 ### Step 0 — the shared base
 
 Open `sample.gp`, change **nothing**, and Save As
-`packages/gpt-core/src/__fixtures__/edits/00-base.gp`.
+`packages/score-core/src/__fixtures__/edits/00-base.gp`.
 
 This is deliberate. `sample.gp` was written by whatever version produced it; if
 you edit it directly with a newer Guitar Pro, every pair carries both your edit
@@ -71,7 +71,7 @@ generated from the manifest, not hard-coded.
 
 ### Manifest
 
-Create `packages/gpt-core/src/__fixtures__/edits/manifest.json` alongside the
+Create `packages/score-core/src/__fixtures__/edits/manifest.json` alongside the
 files:
 
 ```json

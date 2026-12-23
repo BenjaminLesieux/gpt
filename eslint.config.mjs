@@ -92,7 +92,7 @@ const react = tseslint.config(
   }
 );
 
-// ─── Non-React surface (gpt-core) ────────────────────────────────────────────
+// ─── Non-React surface (score-core) ────────────────────────────────────────────
 
 const node = tseslint.config(...base, {
   rules: {
@@ -105,9 +105,9 @@ const node = tseslint.config(...base, {
 // ─── Per-project overrides ────────────────────────────────────────────────────
 
 export default tseslint.config(
-  // packages/gpt-core
+  // packages/score-core
   {
-    files: ["packages/gpt-core/**/*.ts"],
+    files: ["packages/score-core/**/*.ts"],
     extends: [...node],
   },
   // packages/alphatab-react

@@ -15,7 +15,7 @@ use crate::error::Result;
 
 /// Matches the bundle identifier, so the entries are attributable in
 /// Keychain Access rather than showing up as an anonymous service.
-const SERVICE: &str = "com.gitarpro.companion";
+const SERVICE: &str = "com.orphee.companion";
 
 /// Where the companion token lives, beside the per-file remote tokens. File
 /// ids are hex, so this cannot collide with one.
@@ -42,6 +42,19 @@ pub fn read(file_id: &str) -> Result<Option<String>> {
 pub fn clear(file_id: &str) -> Result<()> {
     match entry(file_id)?.delete_credential() {
         Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
+        Err(err) => Err(err.into()),
+    }
+}
+
+/// Moves an entry here from another service name. See [`crate::migrate`].
+pub fn take_over(old_service: &str, id: &str) -> Result<()> {
+    let old = keyring::Entry::new(old_service, id)?;
+    match old.get_password() {
+        Ok(token) => {
+            store(id, &token)?;
+            Ok(old.delete_credential()?)
+        }
+        Err(keyring::Error::NoEntry) => Ok(()),
         Err(err) => Err(err.into()),
     }
 }

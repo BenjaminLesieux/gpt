@@ -112,7 +112,7 @@ describe('switching bands', () => {
   it('should open the first band when the remembered one is not theirs', async () => {
     // Given what another account left in this browser
     stubHub();
-    localStorage.setItem('gpt.band', 'someone-elses');
+    localStorage.setItem('orphee.band', 'someone-elses');
 
     // When
     const router = mount('/');

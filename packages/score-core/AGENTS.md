@@ -1,4 +1,4 @@
-# @gpt/gpt-core
+# @orphee/score-core
 
 ## Purpose
 
@@ -48,21 +48,21 @@ git show 229021d:apps/cli/src/commands/merge.ts
 
 ```typescript
 // AlphaTab model aliases
-import type { Score, Track, Staff, Bar, Voice, Beat, Note, MasterBar } from "@gpt/gpt-core";
+import type { Score, Track, Staff, Bar, Voice, Beat, Note, MasterBar } from "@orphee/score-core";
 
 // Diff
-import { diffScores, barsForTrack, changedBars, changeCounts } from "@gpt/gpt-core";
-import type { ScoreDiff, MeasureDiff, BarDiff, TrackPairing } from "@gpt/gpt-core";
+import { diffScores, barsForTrack, changedBars, changeCounts } from "@orphee/score-core";
+import type { ScoreDiff, MeasureDiff, BarDiff, TrackPairing } from "@orphee/score-core";
 
 // Merge
-import { mergeScores, applyMerge } from "@gpt/gpt-core";
-import type { MergeResult, MergeCell, ConflictLocation } from "@gpt/gpt-core";
+import { mergeScores, applyMerge } from "@orphee/score-core";
+import type { MergeResult, MergeCell, ConflictLocation } from "@orphee/score-core";
 
 // Side-by-side layout
-import { alignedSystems, barContent, changedContent, DEFAULT_BARS_PER_ROW } from "@gpt/gpt-core";
+import { alignedSystems, barContent, changedContent, DEFAULT_BARS_PER_ROW } from "@orphee/score-core";
 
 // Conflict sidecar (serializable — carries no AlphaTab types)
-import { CONFLICT_SIDECAR, unresolvedCount, isFullyResolved } from "@gpt/gpt-core";
+import { CONFLICT_SIDECAR, unresolvedCount, isFullyResolved } from "@orphee/score-core";
 ```
 
 ## Source layout
@@ -119,8 +119,8 @@ src/
 ## Testing
 
 ```bash
-pnpm nx build @gpt/gpt-core
-pnpm nx test @gpt/gpt-core
+pnpm nx build @orphee/score-core
+pnpm nx test @orphee/score-core
 ```
 
 All logic here must be unit-tested. Tests live in `src/**/*.spec.ts`.

@@ -1,7 +1,7 @@
 /**
  * The link that reaches the companion.
  *
- *   gitarpro://adopt?hub=<origin>&claim=<code>
+ *   orphee://adopt?hub=<origin>&claim=<code>
  *
  * Not `?url=&username=&token=`. A custom-scheme URL is handed to the OS,
  * which routes it to whichever installed app registered the scheme and which
@@ -15,7 +15,7 @@
  * why the companion refuses anything but https and shows the origin in its
  * confirmation dialog.
  */
-export const CLONE_SCHEME = 'gitarpro';
+export const CLONE_SCHEME = 'orphee';
 
 export function cloneLink(hubOrigin: string, code: string): string {
   const query = new URLSearchParams({ hub: hubOrigin, claim: code });
@@ -29,7 +29,7 @@ export function openLink(hubOrigin: string, scoreId: string, branch: string): st
 }
 
 /**
- * The answer to `/connect`: `gitarpro://signed-in?hub=<origin>&code=<code>&state=<state>`.
+ * The answer to `/connect`: `orphee://signed-in?hub=<origin>&code=<code>&state=<state>`.
  * The code is useless without the verifier the companion kept, and `state` is
  * handed back untouched so the companion can refuse a link it did not ask for.
  */
@@ -66,7 +66,7 @@ export function isConnectable(
  * page of our own: the hub is self-hosted and every operator's copy would
  * otherwise point somewhere different.
  */
-export const DOWNLOAD_URL = 'https://github.com/BenjaminLesieux/gpt/releases/latest';
+export const DOWNLOAD_URL = 'https://github.com/BenjaminLesieux/orphee/releases/latest';
 
 /**
  * Hands the link to the OS. There is no success to observe — a scheme with no

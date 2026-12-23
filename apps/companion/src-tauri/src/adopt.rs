@@ -368,7 +368,7 @@ mod tests {
     #[test]
     fn the_suggested_name_comes_from_the_last_segment_of_the_url() {
         assert_eq!(
-            suggested_file_name("https://hub.gitarpro.app/git/blackbird.git"),
+            suggested_file_name("https://hub.orphee.app/git/blackbird.git"),
             "blackbird.gp"
         );
         assert_eq!(suggested_file_name("/Volumes/backup/riff/"), "riff.gp");

@@ -4,16 +4,16 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, createRoute, redirect } from '@tanstack/react-router';
 import { PencilIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from '@gpt/ui/empty';
-import { Field, FieldError } from '@gpt/ui/field';
-import { Input } from '@gpt/ui/input';
+} from '@orphee/ui/empty';
+import { Field, FieldError } from '@orphee/ui/field';
+import { Input } from '@orphee/ui/input';
 import { ScoreView } from '@/components/score-view';
 import { SongDialog } from '@/components/song-dialog';
 import { HubError, MAX_SONG_NAME, type Song } from '@/lib/api';

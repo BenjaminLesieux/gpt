@@ -12,7 +12,7 @@
   "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "src/**/__fixtures__/**"],
   "references": [
     {
-      "path": "../../packages/gpt-core/tsconfig.lib.json"
+      "path": "../../packages/score-core/tsconfig.lib.json"
     }
   ]
 }

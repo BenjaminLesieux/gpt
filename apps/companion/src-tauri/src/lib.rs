@@ -2,7 +2,7 @@
 //!
 //! The Rust layer stays deliberately thin: windows, tray, global shortcut,
 //! storage and file watching. Every bit of Guitar Pro domain logic lives in
-//! TypeScript (`packages/gpt-core`).
+//! TypeScript (`packages/score-core`).
 
 mod adopt;
 mod auth;
@@ -15,6 +15,7 @@ mod events;
 mod git;
 mod guitar_pro;
 mod hub;
+mod migrate;
 mod normalize;
 mod panel;
 mod pull;
@@ -50,7 +51,7 @@ pub fn run() {
     #[cfg(windows)]
     let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
         if let Err(err) = window::open_extended(app) {
-            eprintln!("[gitarpro] could not reopen the window: {err}");
+            eprintln!("[orphee] could not reopen the window: {err}");
         }
     }));
 
@@ -109,6 +110,7 @@ pub fn run() {
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
 
             let data_dir = app.path().app_data_dir()?;
+            migrate::run(&data_dir)?;
             std::fs::create_dir_all(&data_dir)?;
 
             let state = AppState::load(data_dir)?;
@@ -161,7 +163,7 @@ pub fn run() {
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { .. } = event {
                 if let Err(err) = window::open_extended(app) {
-                    eprintln!("[gitarpro] could not reopen the window: {err}");
+                    eprintln!("[orphee] could not reopen the window: {err}");
                 }
             }
 

@@ -8,7 +8,7 @@ const SCORE: CreatedScore = {
   name: 'Blackbird',
   url: 'https://hub.example/git/acc/abcdefgh.git',
   username: 'git',
-  token: 'gpt_notarealtoken',
+  token: 'orphee_notarealtoken',
   tokenName: 'companion',
 };
 

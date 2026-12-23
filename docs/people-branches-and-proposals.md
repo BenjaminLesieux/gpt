@@ -176,7 +176,7 @@ a branch, named after what it is for — *Bass line*, *New chorus*.
 
 ## The fact that makes this cheap
 
-`packages/gpt-core` already contains a note-level three-way merge — `mergeScores`
+`packages/score-core` already contains a note-level three-way merge — `mergeScores`
 → `applyMerge`, with a conflict sidecar — and a bar-level diff with per-track
 attribution. The merge is spec'd and wired to **nothing**. `packages/alphatab-react`
 has `TabDiff`, which renders a real before/after.
@@ -187,7 +187,7 @@ for each drum bar `base == ours` so it takes theirs, for each bass bar
 guaranteed by the shape of the edit. The engine's best case is the band's
 common case.
 
-And `packages/gpt-core/vite.config.mts` sets `environment: 'node'`, with
+And `packages/score-core/vite.config.mts` sets `environment: 'node'`, with
 `diff.integration.spec.ts` parsing a real four-track `.gp` through
 `importer.ScoreLoader.loadScoreFromBytes`. **The hub can parse, diff and merge
 scores server-side today.** No browser, no new runtime, no headless anything.
@@ -239,7 +239,7 @@ choose, because choosing means hearing both, and the companion already has
 sentence and a button that opens the app.
 
 This also keeps alphaTab out of `hub-web`, which today depends on neither it
-nor `gpt-core` and stays a small web app that renders a list.
+nor `score-core` and stays a small web app that renders a list.
 
 **Refused: refusing conflicts outright** — *the song moved on, redo it*. Zero
 conflict UI, and it throws away the merge engine's entire reason for existing

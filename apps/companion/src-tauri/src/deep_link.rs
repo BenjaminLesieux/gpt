@@ -1,11 +1,11 @@
-//! `gitarpro://` — the hub handing a score, or a sign-in, to this machine.
+//! `orphee://` — the hub handing a score, or a sign-in, to this machine.
 //!
 //! Three shapes:
 //!
 //! ```text
-//! gitarpro://adopt?hub=https://hub.example.com&claim=<code>
-//! gitarpro://open?hub=https://hub.example.com&score=<id>&branch=<name>
-//! gitarpro://signed-in?hub=https://hub.example.com&code=<code>&state=<nonce>
+//! orphee://adopt?hub=https://hub.example.com&claim=<code>
+//! orphee://open?hub=https://hub.example.com&score=<id>&branch=<name>
+//! orphee://signed-in?hub=https://hub.example.com&code=<code>&state=<nonce>
 //! ```
 //!
 //! `open` carries no secret at all and buys nothing: it points at a score this
@@ -46,7 +46,7 @@ use crate::secrets;
 use crate::state::AppState;
 use crate::window;
 
-pub const SCHEME: &str = "gitarpro";
+pub const SCHEME: &str = "orphee";
 /// The actions the scheme carries. Anything else is ignored rather than
 /// reported: an unknown link is not this app's business.
 const ADOPT: &str = "adopt";
@@ -139,7 +139,7 @@ fn deliver(app: &AppHandle, url: &Url) {
     }
 
     if let Err(err) = window::open_extended(app) {
-        eprintln!("[gitarpro] could not open the window for a link: {err}");
+        eprintln!("[orphee] could not open the window for a link: {err}");
         return;
     }
     events::claim_arrived(app, &link);
@@ -157,7 +157,7 @@ fn deliver_open(app: &AppHandle, link: OpenLink) {
     }
 
     if let Err(err) = window::open_extended(app) {
-        eprintln!("[gitarpro] could not open the window for a link: {err}");
+        eprintln!("[orphee] could not open the window for a link: {err}");
         return;
     }
 
@@ -203,7 +203,7 @@ fn open(state: &AppState, link: &OpenLink) -> Result<Option<String>> {
     Ok(Some(file.id))
 }
 
-/// `gitarpro://adopt?…` puts `adopt` in the host for a scheme with an
+/// `orphee://adopt?…` puts `adopt` in the host for a scheme with an
 /// authority, and in the path for one without. Accept either rather than
 /// depending on which shape the browser normalised to.
 fn action(url: &Url) -> Option<&str> {
@@ -277,8 +277,7 @@ mod tests {
 
     #[test]
     fn an_adopt_link_carries_a_hub_and_a_claim() {
-        let parsed =
-            link("gitarpro://adopt?hub=https%3A%2F%2Fhub.example.com&claim=abc123").unwrap();
+        let parsed = link("orphee://adopt?hub=https%3A%2F%2Fhub.example.com&claim=abc123").unwrap();
 
         assert_eq!(parsed.hub, "https://hub.example.com");
         assert_eq!(parsed.claim, "abc123");
@@ -286,8 +285,7 @@ mod tests {
 
     #[test]
     fn the_order_of_the_parameters_does_not_matter() {
-        let parsed =
-            link("gitarpro://adopt?claim=abc123&hub=https%3A%2F%2Fhub.example.com").unwrap();
+        let parsed = link("orphee://adopt?claim=abc123&hub=https%3A%2F%2Fhub.example.com").unwrap();
 
         assert_eq!(parsed.hub, "https://hub.example.com");
     }
@@ -296,7 +294,7 @@ mod tests {
     #[test]
     fn an_encoded_ampersand_in_the_origin_cannot_add_a_claim() {
         let parsed =
-            link("gitarpro://adopt?hub=https%3A%2F%2Fevil.example%2F%3Fclaim%3Dtheirs&claim=mine")
+            link("orphee://adopt?hub=https%3A%2F%2Fevil.example%2F%3Fclaim%3Dtheirs&claim=mine")
                 .unwrap();
 
         assert_eq!(parsed.claim, "mine");
@@ -314,16 +312,16 @@ mod tests {
     #[test]
     fn an_action_we_do_not_know_is_ignored() {
         assert_eq!(
-            link("gitarpro://settings?hub=https%3A%2F%2Fh.example&claim=abc"),
+            link("orphee://settings?hub=https%3A%2F%2Fh.example&claim=abc"),
             None
         );
     }
 
     #[test]
     fn a_link_missing_either_value_is_not_a_link() {
-        assert_eq!(link("gitarpro://adopt?hub=https%3A%2F%2Fh.example"), None);
-        assert_eq!(link("gitarpro://adopt?claim=abc"), None);
-        assert_eq!(link("gitarpro://adopt?hub=&claim=abc"), None);
+        assert_eq!(link("orphee://adopt?hub=https%3A%2F%2Fh.example"), None);
+        assert_eq!(link("orphee://adopt?claim=abc"), None);
+        assert_eq!(link("orphee://adopt?hub=&claim=abc"), None);
     }
 
     fn open_link(raw: &str) -> Option<OpenLink> {
@@ -333,7 +331,7 @@ mod tests {
     #[test]
     fn an_open_link_carries_a_hub_a_score_and_a_branch() {
         let parsed = open_link(
-            "gitarpro://open?hub=https%3A%2F%2Fhub.example.com&score=k7m2x&branch=new-chorus",
+            "orphee://open?hub=https%3A%2F%2Fhub.example.com&score=k7m2x&branch=new-chorus",
         )
         .unwrap();
 
@@ -351,7 +349,7 @@ mod tests {
     #[test]
     fn an_encoded_branch_name_is_decoded_once() {
         let parsed = open_link(
-            "gitarpro://open?branch=ideas%2Fnew+chorus&score=k7m2x&hub=https%3A%2F%2Fhub.example.com",
+            "orphee://open?branch=ideas%2Fnew+chorus&score=k7m2x&hub=https%3A%2F%2Fhub.example.com",
         )
         .unwrap();
 
@@ -361,7 +359,7 @@ mod tests {
     #[test]
     fn an_encoded_ampersand_in_the_origin_cannot_change_the_branch() {
         let parsed = open_link(
-            "gitarpro://open?hub=https%3A%2F%2Fevil.example%2F%3Fbranch%3Dtheirs&score=k7m2x&branch=mine",
+            "orphee://open?hub=https%3A%2F%2Fevil.example%2F%3Fbranch%3Dtheirs&score=k7m2x&branch=mine",
         )
         .unwrap();
 
@@ -372,20 +370,20 @@ mod tests {
     #[test]
     fn an_open_link_missing_or_emptying_any_value_is_not_a_link() {
         assert_eq!(
-            open_link("gitarpro://open?hub=https%3A%2F%2Fh.example&score=k7m2x"),
+            open_link("orphee://open?hub=https%3A%2F%2Fh.example&score=k7m2x"),
             None
         );
         assert_eq!(
-            open_link("gitarpro://open?hub=https%3A%2F%2Fh.example&branch=b"),
+            open_link("orphee://open?hub=https%3A%2F%2Fh.example&branch=b"),
             None
         );
-        assert_eq!(open_link("gitarpro://open?score=k7m2x&branch=b"), None);
+        assert_eq!(open_link("orphee://open?score=k7m2x&branch=b"), None);
         assert_eq!(
-            open_link("gitarpro://open?hub=https%3A%2F%2Fh.example&score=&branch=b"),
+            open_link("orphee://open?hub=https%3A%2F%2Fh.example&score=&branch=b"),
             None
         );
         assert_eq!(
-            open_link("gitarpro://open?hub=https%3A%2F%2Fh.example&score=k7m2x&branch="),
+            open_link("orphee://open?hub=https%3A%2F%2Fh.example&score=k7m2x&branch="),
             None
         );
     }
@@ -394,8 +392,8 @@ mod tests {
     /// claim, and a claim does not open anything.
     #[test]
     fn open_and_adopt_are_different_links() {
-        let open = "gitarpro://open?hub=https%3A%2F%2Fh.example&score=k7m2x&branch=b&claim=abc";
-        let adopt = "gitarpro://adopt?hub=https%3A%2F%2Fh.example&claim=abc&score=k7m2x&branch=b";
+        let open = "orphee://open?hub=https%3A%2F%2Fh.example&score=k7m2x&branch=b&claim=abc";
+        let adopt = "orphee://adopt?hub=https%3A%2F%2Fh.example&claim=abc&score=k7m2x&branch=b";
 
         assert_eq!(link(open), None);
         assert_eq!(open_link(adopt), None);
@@ -408,7 +406,7 @@ mod tests {
     #[test]
     fn a_signed_in_link_carries_a_hub_a_code_and_a_state() {
         let url = Url::parse(
-            "gitarpro://signed-in?hub=https%3A%2F%2Fhub.example.com&code=c0de&state=n0nce",
+            "orphee://signed-in?hub=https%3A%2F%2Fhub.example.com&code=c0de&state=n0nce",
         )
         .unwrap();
 
@@ -426,10 +424,10 @@ mod tests {
     #[test]
     fn a_signed_in_link_missing_any_value_is_not_a_link() {
         for raw in [
-            "gitarpro://signed-in?hub=https%3A%2F%2Fh.example&code=c",
-            "gitarpro://signed-in?hub=https%3A%2F%2Fh.example&state=s",
-            "gitarpro://signed-in?code=c&state=s",
-            "gitarpro://signed-in?hub=https%3A%2F%2Fh.example&code=&state=s",
+            "orphee://signed-in?hub=https%3A%2F%2Fh.example&code=c",
+            "orphee://signed-in?hub=https%3A%2F%2Fh.example&state=s",
+            "orphee://signed-in?code=c&state=s",
+            "orphee://signed-in?hub=https%3A%2F%2Fh.example&code=&state=s",
         ] {
             assert_eq!(parse_signed_in(&Url::parse(raw).unwrap()), None, "{raw}");
         }

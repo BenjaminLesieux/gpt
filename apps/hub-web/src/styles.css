@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@gpt/ui/theme.css';
+@import '@orphee/ui/theme.css';
 
 /* ============================================================
    Hub-only overrides.

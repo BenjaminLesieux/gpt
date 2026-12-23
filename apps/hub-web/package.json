@@ -1,5 +1,5 @@
 {
-  "name": "@gpt/hub-web",
+  "name": "@orphee/hub-web",
   "version": "0.0.1",
   "private": true,
   "nx": {
@@ -8,8 +8,8 @@
   "dependencies": {
     "@coderline/alphatab": "^1.8.2",
     "@coderline/alphatab-vite": "1.9.0-alpha.1785",
-    "@gpt/alphatab-react": "workspace:^",
-    "@gpt/ui": "workspace:^",
+    "@orphee/alphatab-react": "workspace:^",
+    "@orphee/ui": "workspace:^",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "^5.102.8",
     "@tanstack/react-router": "^1.170.35",

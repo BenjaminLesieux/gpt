@@ -26,7 +26,7 @@ let gitRoot: string;
 let session: string;
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-companion-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-companion-'));
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);
 

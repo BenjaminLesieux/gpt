@@ -1485,39 +1485,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gitarpro-companion"
-version = "0.0.1"
-dependencies = [
- "base64 0.22.1",
- "core-foundation 0.10.1",
- "core-foundation-sys",
- "dunce",
- "getrandom 0.3.4",
- "git2",
- "keyring",
- "libc",
- "notify",
- "objc2-app-kit",
- "objc2-foundation",
- "reqwest",
- "serde",
- "serde_json",
- "sha2",
- "tauri",
- "tauri-build",
- "tauri-plugin-deep-link",
- "tauri-plugin-dialog",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "tempfile",
- "thiserror 2.0.19",
- "url",
- "windows-sys 0.59.0",
- "zip 5.1.1",
-]
-
-[[package]]
 name = "glib"
 version = "0.18.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2828,6 +2795,39 @@ checksum = "9aa2b01e1d916879f73a53d01d1d6cee68adbb31d6d9177a8cfce093cced1d50"
 dependencies = [
  "futures-core",
  "pin-project-lite",
+]
+
+[[package]]
+name = "orphee-companion"
+version = "0.0.1"
+dependencies = [
+ "base64 0.22.1",
+ "core-foundation 0.10.1",
+ "core-foundation-sys",
+ "dunce",
+ "getrandom 0.3.4",
+ "git2",
+ "keyring",
+ "libc",
+ "notify",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-dialog",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "tempfile",
+ "thiserror 2.0.19",
+ "url",
+ "windows-sys 0.59.0",
+ "zip 5.1.1",
 ]
 
 [[package]]

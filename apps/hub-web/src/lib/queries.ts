@@ -179,7 +179,7 @@ export function useCloneClaim() {
 /**
  * Mints a token for a score that already exists, and shows it. Two buttons
  * call this — *Finish setup* on a score whose creation half-failed, and
- * *Show the values instead* when the `gitarpro://` link reached nothing —
+ * *Show the values instead* when the `orphee://` link reached nothing —
  * which is why the page holds two instances of it: one pending spinner each.
  */
 export function useMintToken(onMinted: (score: CreatedScore) => void) {

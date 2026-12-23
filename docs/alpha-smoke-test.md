@@ -9,7 +9,7 @@ things break: the dev build disables blur-to-dismiss, runs unminified, has
 devtools, and is not the binary TCC granted anything to.
 
 ```bash
-APPLE_SIGNING_IDENTITY="-" pnpm nx bundle @gpt/companion
+APPLE_SIGNING_IDENTITY="-" pnpm nx bundle @orphee/companion
 open apps/companion/src-tauri/target/release/bundle/macos/
 ```
 
@@ -22,11 +22,11 @@ companion README's *Bundling* section for why.
 The app keeps everything under one directory, so a clean run is one move:
 
 ```bash
-mv ~/Library/"Application Support"/com.gitarpro.companion{,.bak}
+mv ~/Library/"Application Support"/com.orphee.companion{,.bak}
 ```
 
 Tokens live in the login keychain, not there — Keychain Access, service
-`com.gitarpro.companion`, if you want those gone too.
+`com.orphee.companion`, if you want those gone too.
 
 ## The loop
 

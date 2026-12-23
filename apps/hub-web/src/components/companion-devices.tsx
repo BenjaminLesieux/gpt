@@ -10,11 +10,11 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@gpt/ui/alert-dialog';
-import { Button } from '@gpt/ui/button';
-import { dateLocale, since } from '@gpt/ui/lib/time';
-import { Spinner } from '@gpt/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@gpt/ui/table';
+} from '@orphee/ui/alert-dialog';
+import { Button } from '@orphee/ui/button';
+import { dateLocale, since } from '@orphee/ui/lib/time';
+import { Spinner } from '@orphee/ui/spinner';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@orphee/ui/table';
 import { HubError, type CompanionToken } from '@/lib/api';
 import { companionTokensQuery, useRevokeCompanionToken } from '@/lib/queries';
 

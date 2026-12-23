@@ -1,7 +1,7 @@
 /**
  * Handing a score to a machine that does not have it yet.
  *
- * The thing the browser puts in a `gitarpro://` link is a *claim*, not a
+ * The thing the browser puts in a `orphee://` link is a *claim*, not a
  * token. A custom-scheme URL is handed to LaunchServices, which is not an
  * access log but is not nothing either: any installed app may register the
  * same scheme, and browsers vary on whether an external-protocol navigation

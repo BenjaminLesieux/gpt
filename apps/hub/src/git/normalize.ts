@@ -3,7 +3,7 @@
  * (`apps/companion/src-tauri/src/normalize.rs`). Both must produce the same
  * bytes for the same input, or a score imported here and then saved in Guitar
  * Pro would record a version for a change no musician made.
- * `packages/gpt-core/src/__fixtures__/sample.normalized.gp` is the golden both
+ * `packages/score-core/src/__fixtures__/sample.normalized.gp` is the golden both
  * suites assert against. See `docs/normalize-gp.md` for why any of this exists.
  */
 

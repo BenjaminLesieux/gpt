@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
-import { cn } from '@gpt/ui/lib/utils';
+import { Button } from '@orphee/ui/button';
+import { cn } from '@orphee/ui/lib/utils';
 
 interface CopyButtonProps {
   value: string;

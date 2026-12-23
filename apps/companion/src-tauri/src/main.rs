@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    gitarpro_companion_lib::run();
+    orphee_companion_lib::run();
 }

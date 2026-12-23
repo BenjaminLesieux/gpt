@@ -78,8 +78,8 @@ async function commit(clone: string, message: string): Promise<string> {
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-git-'));
-  workspace = await mkdtemp(path.join(tmpdir(), 'gpt-work-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-git-'));
+  workspace = await mkdtemp(path.join(tmpdir(), 'orphee-work-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);

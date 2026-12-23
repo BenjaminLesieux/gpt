@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@gpt/ui/avatar';
-import { dateLocale, since } from '@gpt/ui/lib/time';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@gpt/ui/tooltip';
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@orphee/ui/avatar';
+import { dateLocale, since } from '@orphee/ui/lib/time';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@orphee/ui/tooltip';
 import type { ScoreToken } from '@/lib/api';
 
 /**

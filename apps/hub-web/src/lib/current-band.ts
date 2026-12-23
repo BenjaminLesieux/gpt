@@ -1,6 +1,6 @@
 import type { Band } from './api';
 
-const KEY = 'gpt.band';
+const KEY = 'orphee.band';
 
 /**
  * Storage throws outright when a browser blocks it. Forgetting which band was

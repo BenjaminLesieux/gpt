@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TabDiff } from '@gpt/alphatab-react';
-import { useScorePalette } from '@gpt/ui/score/palette';
-import { changeCounts, instrumentOf, measureLane } from '@gpt/gpt-core';
-import { DiffBadge } from '@gpt/ui/score/diff-badge';
+import { TabDiff } from '@orphee/alphatab-react';
+import { useScorePalette } from '@orphee/ui/score/palette';
+import { changeCounts, instrumentOf, measureLane } from '@orphee/score-core';
+import { DiffBadge } from '@orphee/ui/score/diff-badge';
 import type { Version } from '@/lib/ipc';
 import { StageMessage, StageSpinner } from './ScoreStage';
 import { DiffTrackLanes } from './DiffTrackLanes';
@@ -54,7 +54,7 @@ export function DiffStage({ fileId, base, head }: DiffStageProps) {
     [diff],
   );
   const scoreLane = useMemo(() => (diff ? measureLane(diff, null) : []), [diff]);
-  // gpt-core's own summary is a fixed English sentence across all tracks; the
+  // score-core's own summary is a fixed English sentence across all tracks; the
   // toolbar breaks down only what the selected tab shows.
   const counts = useMemo(
     () => (diff ? changeCounts(diff, track) : { changed: 0, added: 0, removed: 0, total: 0 }),

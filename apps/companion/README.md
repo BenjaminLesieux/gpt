@@ -1,4 +1,4 @@
-# @gpt/companion
+# @orphee/companion
 
 Orphée's resident companion app (macOS menu bar; Windows tray later). Built
 with Tauri v2 — Rust host + React webview. See
@@ -25,13 +25,13 @@ OpenSSL at all.
 
 | Command                             | What it does                                             |
 | ----------------------------------- | -------------------------------------------------------- |
-| `pnpm nx dev @gpt/companion`         | `tauri dev` — Vite on :4210 + the Rust host, hot reload  |
-| `pnpm nx build @gpt/companion`       | `vite build` — webview assets only, into `dist/`         |
-| `pnpm nx bundle @gpt/companion`      | `tauri build` — the macOS `.app` / `.dmg`                |
-| `pnpm nx typecheck @gpt/companion`   | `tsc --build`                                            |
-| `pnpm nx test @gpt/companion`        | `vitest` — the webview's unit tests                      |
-| `pnpm nx cargo-check @gpt/companion` | `cargo check` on `src-tauri`                             |
-| `pnpm nx cargo-test @gpt/companion`  | `cargo test` on `src-tauri`                              |
+| `pnpm nx dev @orphee/companion`         | `tauri dev` — Vite on :4210 + the Rust host, hot reload  |
+| `pnpm nx build @orphee/companion`       | `vite build` — webview assets only, into `dist/`         |
+| `pnpm nx bundle @orphee/companion`      | `tauri build` — the macOS `.app` / `.dmg`                |
+| `pnpm nx typecheck @orphee/companion`   | `tsc --build`                                            |
+| `pnpm nx test @orphee/companion`        | `vitest` — the webview's unit tests                      |
+| `pnpm nx cargo-check @orphee/companion` | `cargo check` on `src-tauri`                             |
+| `pnpm nx cargo-test @orphee/companion`  | `cargo test` on `src-tauri`                              |
 
 ## Bundling
 
@@ -39,7 +39,7 @@ OpenSSL at all.
 names no identity, so the same target serves both cases below.
 
 ```bash
-APPLE_SIGNING_IDENTITY="-" pnpm nx bundle @gpt/companion
+APPLE_SIGNING_IDENTITY="-" pnpm nx bundle @orphee/companion
 ```
 
 That is the alpha build: ad-hoc signed, hardened runtime on (Tauri's default),
@@ -64,7 +64,7 @@ notarization credentials — no config change, only environment:
 ```bash
 export APPLE_SIGNING_IDENTITY="Developer ID Application: Your Name (TEAMID)"
 export APPLE_ID="you@example.com" APPLE_PASSWORD="app-specific-password" APPLE_TEAM_ID="TEAMID"
-pnpm nx bundle @gpt/companion
+pnpm nx bundle @orphee/companion
 ```
 
 Tauri notarizes and staples when all three of the second group are present, and
@@ -106,7 +106,7 @@ src-tauri/
 
 ## Storage
 
-`~/Library/Application Support/com.gitarpro.companion/` (Tauri's
+`~/Library/Application Support/com.orphee.companion/` (Tauri's
 `app_data_dir`, keyed by the bundle identifier):
 
 ```
@@ -123,17 +123,17 @@ holding one across a prune.
 Bytes are run through `normalize_gp` before hashing, so a Guitar Pro save that
 changed no music produces no new version. It lives in Rust because
 auto-snapshots fire from a background thread and must not depend on a live
-webview. It began as a port of a TypeScript version in `gpt-core`, which went
+webview. It began as a port of a TypeScript version in `score-core`, which went
 with the CLI in M6 — there is one implementation now, and no pair that has to
 agree on byte-exact output. It only rebuilds the zip container: everything that
-understands a *score* stays in `gpt-core`. See
+understands a *score* stays in `score-core`. See
 [`docs/normalize-gp.md`](../../docs/normalize-gp.md).
 
 Untracking keeps the repo, so re-tracking the same path finds its history.
 
 Remote tokens are **not** in `config.json` — that file is plain text and holds a
 descriptor only (URL, auth kind, username). The token lives in the login
-keychain under service `com.gitarpro.companion`, keyed by the tracked file's id.
+keychain under service `com.orphee.companion`, keyed by the tracked file's id.
 Two scores on the same server therefore hold two copies of one token: the price
 of a secret whose lifetime is exactly one config entry, so clearing a remote can
 delete its token without wondering who else was using it.
@@ -165,7 +165,7 @@ refused by the credential callback.
 
 [`src-tauri/src/hub.rs`](src-tauri/src/hub.rs) is the one place this process
 speaks HTTP that `git2` is not speaking for it: reading what a
-`gitarpro://` claim is about, and spending it. `reqwest` on its default
+`orphee://` claim is about, and spending it. `reqwest` on its default
 features, which in 0.13 means rustls — no OpenSSL, and so none of the
 `/opt/homebrew` load commands the `git2` note above is about. Redemption
 happens there rather than in the webview because the CSP's `connect-src` is a
@@ -181,7 +181,7 @@ Every command is wrapped and typed in [`src/lib/ipc.ts`](src/lib/ipc.ts):
 `syncState`, `fetchRemote`, `pullRemote`, `peekClaim`, `adoptClaim`, plus the
 window controls. Four events go the other way: `file-saved` (after each
 debounced save of a tracked file), `tracked-files-changed`,
-`push-status-changed`, and `claim-arrived` (a `gitarpro://` link reached this
+`push-status-changed`, and `claim-arrived` (a `orphee://` link reached this
 machine).
 
 `fetchRemote` and `pullRemote` are `async` commands wrapped in
@@ -251,12 +251,12 @@ Two styling notes worth knowing before touching `styles/app.css`:
   and from `RunEvent::Reopen` when the app is already resident and the user
   clicks it in the dock, Spotlight or Finder. Without that second path, opening
   a running Orphée would appear to do nothing.
-- `gitarpro://adopt?hub=…&claim=…` is how the hub hands a score to this
+- `orphee://adopt?hub=…&claim=…` is how the hub hands a score to this
   machine — see [`src-tauri/src/deep_link.rs`](src-tauri/src/deep_link.rs).
   macOS registers the scheme from the bundle's `Info.plist` through
   LaunchServices, so **it cannot be exercised under `tauri dev`**: bundle the
   app, run it once from `/Applications` so LaunchServices sees it, then
-  `open 'gitarpro://adopt?hub=https%3A%2F%2Fhub.example.com&claim=abc'`. The
+  `open 'orphee://adopt?hub=https%3A%2F%2Fhub.example.com&claim=abc'`. The
   scheme is declared in `tauri.conf.json` under `plugins.deep-link.desktop`
   and the bundler writes `CFBundleURLTypes` from it; the checked-in
   `Info.plist` only carries `LSUIElement` and is merged over the generated one.

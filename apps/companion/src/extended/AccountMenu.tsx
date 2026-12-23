@@ -10,10 +10,10 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@gpt/ui/alert-dialog';
-import { Button } from '@gpt/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@gpt/ui/dropdown-menu';
-import { Spinner } from '@gpt/ui/spinner';
+} from '@orphee/ui/alert-dialog';
+import { Button } from '@orphee/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@orphee/ui/dropdown-menu';
+import { Spinner } from '@orphee/ui/spinner';
 
 interface AccountMenuProps {
   email: string;

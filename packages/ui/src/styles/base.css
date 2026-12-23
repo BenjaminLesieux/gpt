@@ -33,17 +33,17 @@
 }
 
 /* On the beat: playback pulses and level meters. */
-@keyframes gpt-pulse {
+@keyframes orphee-pulse {
   0%   { transform: scale(1);    opacity: 1; }
   50%  { transform: scale(1.35); opacity: 0.55; }
   100% { transform: scale(1);    opacity: 1; }
 }
-@keyframes gpt-meter {
+@keyframes orphee-meter {
   0%, 100% { transform: scaleY(0.35); }
   25%      { transform: scaleY(1); }
   60%      { transform: scaleY(0.6); }
 }
-.pulse-on-beat { animation: gpt-pulse var(--beat) var(--ease-out) infinite; }
+.pulse-on-beat { animation: orphee-pulse var(--beat) var(--ease-out) infinite; }
 
 /* ── Track colours ──────────────────────────────────────── */
 /* Set --track on a row, chip or lane; read it with var(--track).

@@ -59,7 +59,7 @@ async function repositories(bandId: string): Promise<string[]> {
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-songs-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-songs-'));
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);
 

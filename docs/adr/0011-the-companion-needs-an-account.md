@@ -44,13 +44,13 @@ No password is ever typed into the companion.
    hub's `/connect` page in the browser with the challenge and the nonce.
 2. The browser signs in as usual — the session cookie never leaves it.
 3. The hub mints a one-time code and hands it back as
-   `gitarpro://signed-in?hub=…&code=…&state=…`.
+   `orphee://signed-in?hub=…&code=…&state=…`.
 4. The companion checks the nonce, sends the code **and the verifier** to the
    hub, and receives an account token and the account's email.
 
 This is the clone claim's shape (`scores/claims.ts`, `deep_link.rs`) with two
 additions the claim did not need. **PKCE**, because `deep_link.rs` already
-names the risk: any installed app may register `gitarpro://`, and a code
+names the risk: any installed app may register `orphee://`, and a code
 intercepted there is useless without the verifier, which never left the
 companion. **The nonce**, because a link the companion did not ask for must not
 sign it in — otherwise a crafted link signs you in as someone else, and your

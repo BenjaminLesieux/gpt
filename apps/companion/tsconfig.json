@@ -7,7 +7,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@gpt/gpt-core": ["../../packages/gpt-core/src/index.ts"]
+      "@orphee/score-core": ["../../packages/score-core/src/index.ts"]
     }
   }
 }

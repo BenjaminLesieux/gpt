@@ -7,7 +7,7 @@
       "path": "./packages/alphatab-react"
     },
     {
-      "path": "./packages/gpt-core"
+      "path": "./packages/score-core"
     },
     {
       "path": "./apps/companion"

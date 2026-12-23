@@ -24,7 +24,7 @@ const FIXTURE = path.join(
   '..',
   '..',
   'packages',
-  'gpt-core',
+  'score-core',
   'src',
   '__fixtures__',
   'sample.gp'
@@ -60,7 +60,7 @@ function importScore(
 
 beforeEach(async () => {
   sample = await readFile(FIXTURE);
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-import-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-import-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);

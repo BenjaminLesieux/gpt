@@ -434,7 +434,7 @@ pub async fn pick_and_adopt_remote(
     adopt_remote(app, path, url, auth, token).await.map(Some)
 }
 
-/// What a `gitarpro://` link is about, before anything is spent.
+/// What a `orphee://` link is about, before anything is spent.
 ///
 /// The name comes back from the hub rather than out of the link, so a crafted
 /// link cannot say *Blackbird* and deliver something else — which is the
@@ -648,7 +648,7 @@ mod tests {
         let score = dir.path().join("riff.gp");
         let fixture = std::fs::read(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../../packages/gpt-core/src/__fixtures__/sample.gp"
+            "/../../../packages/score-core/src/__fixtures__/sample.gp"
         ))
         .unwrap();
         std::fs::write(&score, &fixture).unwrap();

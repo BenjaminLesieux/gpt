@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
-import { BranchDot } from '@gpt/ui/score/branch-tag';
+import { BranchDot } from '@orphee/ui/score/branch-tag';
 import {
   Command,
   CommandGroup,
@@ -9,7 +9,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@gpt/ui/command';
+} from '@orphee/ui/command';
 import { listBranches } from '@/lib/ipc';
 import { PanelBody } from './PanelShell';
 

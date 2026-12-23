@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './fonts.css';
-@import '@gpt/ui/theme.css';
+@import '@orphee/ui/theme.css';
 
 @custom-variant dark (&:is(.dark *));
 
 /* Selection, the focus ring and the reduced-motion rule are the design
-   system's, from @gpt/ui/base.css (pulled in by theme.css). */
+   system's, from @orphee/ui/base.css (pulled in by theme.css). */
 
 /* ── Window-specific base ──────────────────────────────────────────────────
    The panel is a frameless, transparent window: the OS surface must stay

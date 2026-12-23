@@ -1,4 +1,4 @@
-import type { VersionScope } from '@gpt/ui/score/history';
+import type { VersionScope } from '@orphee/ui/score/history';
 import i18n from './i18n';
 
 /**
@@ -75,7 +75,7 @@ export interface ScoreToken {
 
 /**
  * A capability to take one score onto one more machine. The code goes in a
- * `gitarpro://` link and nothing else does — see `clone-link.ts`.
+ * `orphee://` link and nothing else does — see `clone-link.ts`.
  */
 export interface CloneClaim {
   code: string;

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,7 +9,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@gpt/ui/dropdown-menu';
+} from '@orphee/ui/dropdown-menu';
 import { useTheme, type ThemePreference } from '@/lib/theme';
 
 const ICONS = { system: Monitor, dark: Moon, light: Sun } as const;

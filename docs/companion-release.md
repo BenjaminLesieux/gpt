@@ -9,20 +9,20 @@ Do this before the first release. The public key goes into every build, so it
 cannot change later without everyone reinstalling.
 
 ```bash
-pnpm --dir apps/companion tauri signer generate -w ~/.tauri/gitarpro-updater.key
+pnpm --dir apps/companion tauri signer generate -w ~/.tauri/orphee-updater.key
 ```
 
 It asks for a password. Then store both halves of the secret:
 
 ```bash
-gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/gitarpro-updater.key
+gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/orphee-updater.key
 ```
 
 ```bash
 gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD
 ```
 
-Put the contents of `~/.tauri/gitarpro-updater.key.pub` into
+Put the contents of `~/.tauri/orphee-updater.key.pub` into
 `apps/companion/src-tauri/tauri.conf.json` as `plugins.updater.pubkey` and
 commit it. Keep the private key and password in a password manager too: GitHub
 will not give them back.

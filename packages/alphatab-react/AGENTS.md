@@ -1,10 +1,10 @@
-# @gpt/alphatab-react
+# @orphee/alphatab-react
 
 ## Purpose
 
 A React wrapper around [AlphaTab](https://alphatab.net) — the Guitar Pro file renderer. This package is **publishable to npm** and designed for any React project that needs to render `.gp` tablatures.
 
-It is **not** GPT-specific. It does not depend on `@gpt/gpt-core` for rendering logic (only for diff types). The GPT desktop uses it, but so could any external project.
+It is **not** Score-specific. It does not depend on `@orphee/score-core` for rendering logic (only for diff types). The Orphée desktop uses it, but so could any external project.
 
 ## Public API
 
@@ -15,7 +15,7 @@ import {
   useAlphaTab,              // low-level AT instance access (escape hatch)
   useScore,                 // reactive score loading state
   usePlayback,              // play/pause/stop + current beat
-} from "@gpt/alphatab-react";
+} from "@orphee/alphatab-react";
 ```
 
 ### Minimal usage
@@ -88,7 +88,7 @@ AlphaTab is not React-friendly out of the box. The lifecycle is:
 ## Testing
 
 ```bash
-pnpm nx test @gpt/alphatab-react
+pnpm nx test @orphee/alphatab-react
 ```
 
 Mock `@coderline/alphatab` entirely in tests. Use `vi.mock("@coderline/alphatab", ...)` to inject a controllable fake API.

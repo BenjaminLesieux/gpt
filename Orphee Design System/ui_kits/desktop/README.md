@@ -1,6 +1,6 @@
-# Gitarpro Desktop UI Kit
+# Orphée Desktop UI Kit
 
-High-fidelity interactive prototype for the **gpt desktop** Electron app.
+High-fidelity interactive prototype for the **orphee desktop** Electron app.
 
 ## Screens
 
@@ -22,7 +22,7 @@ ui_kits/desktop/
 
 ## Usage
 
-Open `index.html` in a browser. Click nav items to switch between views. The prototype uses fake/demo data throughout — it does not connect to any real `gpt` CLI process.
+Open `index.html` in a browser. Click nav items to switch between views. The prototype uses fake/demo data throughout — it does not connect to any real `orphee` CLI process.
 
 ## Design notes
 

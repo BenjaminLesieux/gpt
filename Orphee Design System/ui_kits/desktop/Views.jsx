@@ -1,4 +1,4 @@
-// Gitarpro Desktop — View components
+// Orphée Desktop — View components
 // All main panel views: History, Status/Commit, Diff, Merge, OpenRepo
 
 // ── Shared atoms ─────────────────────────────────────────────
@@ -405,7 +405,7 @@ function OpenRepoView({ onOpen }) {
         </button>
       </div>
       <div style={{ fontSize:11, color:'#333', fontFamily:"'Space Mono', monospace", textAlign:'center' }}>
-        gpt init &amp;&amp; gpt add song.gp &amp;&amp; gpt commit -m "init"
+        orphee init &amp;&amp; orphee add song.gp &amp;&amp; orphee commit -m "init"
       </div>
     </div>
   );

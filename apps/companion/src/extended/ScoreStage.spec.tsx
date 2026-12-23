@@ -6,7 +6,7 @@ import { ScoreStage } from './ScoreStage';
 
 // What alphaTab does with the bytes is ScorePlayer's own spec; this one is
 // about getting the bytes to it.
-vi.mock('@gpt/ui/score/player', () => ({
+vi.mock('@orphee/ui/score/player', () => ({
   ScorePlayer: (props: {
     identity: string;
     labels: { play: string };

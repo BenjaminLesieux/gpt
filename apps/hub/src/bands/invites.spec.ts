@@ -35,7 +35,7 @@ async function signUp(email: string): Promise<{ id: string; session: string }> {
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-invites-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-invites-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);

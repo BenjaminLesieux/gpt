@@ -1,5 +1,5 @@
 /* Orphée Design System — generated from tokens.json by scripts/build-tokens.mjs.
-   Do not edit: change tokens.json and run `pnpm nx run @gpt/ui:tokens`. */
+   Do not edit: change tokens.json and run `pnpm nx run @orphee/ui:tokens`. */
 
 :root,
 [data-theme="dark"] {

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import type { Instrument, LaneCell } from '@gpt/gpt-core';
-import { DiffLanes, type DiffLane } from '@gpt/ui/score/diff-lanes';
+import type { Instrument, LaneCell } from '@orphee/score-core';
+import { DiffLanes, type DiffLane } from '@orphee/ui/score/diff-lanes';
 
 export interface DiffTrackLane {
   name: string;

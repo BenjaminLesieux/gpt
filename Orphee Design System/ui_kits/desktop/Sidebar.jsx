@@ -1,4 +1,4 @@
-// Gitarpro Desktop — Sidebar component
+// Orphée Desktop — Sidebar component
 // Shared to window so index.html can use it
 
 const COMMITS = [

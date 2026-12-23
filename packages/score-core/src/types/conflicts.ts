@@ -1,11 +1,11 @@
 // ── Serializable conflict sidecar ─────────────────────────────────────────────
 //
-// Written to .gpt-conflicts.json when `gpt merge` produces unresolved conflicts.
+// Written to .orphee-conflicts.json when `orphee merge` produces unresolved conflicts.
 // Contains no AlphaTab objects — fully JSON-serializable so the desktop UI
 // can read it without spawning the CLI.
 
 /** The filename of the merge conflict sidecar (at repo root). */
-export const CONFLICT_SIDECAR = ".gpt-conflicts.json" as const;
+export const CONFLICT_SIDECAR = ".orphee-conflicts.json" as const;
 
 /** A single conflict location — mirrors ConflictLocation from merge.ts. */
 export interface SidecarConflict {

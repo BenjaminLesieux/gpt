@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, createRoute, redirect } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import { HubError } from '@/lib/api';
 import { connectSearch, isConnectable, openCloneLink, signedInLink } from '@/lib/clone-link';
 import { accountQuery, useCompanionCode } from '@/lib/queries';

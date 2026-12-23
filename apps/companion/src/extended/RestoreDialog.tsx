@@ -9,8 +9,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@gpt/ui/alert-dialog';
-import { Spinner } from '@gpt/ui/spinner';
+} from '@orphee/ui/alert-dialog';
+import { Spinner } from '@orphee/ui/spinner';
 import { restoreVersion, type TrackedFile, type Version } from '@/lib/ipc';
 
 interface RestoreDialogProps {

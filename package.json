@@ -1,5 +1,5 @@
 {
-  "name": "@gpt/source",
+  "name": "@orphee/source",
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
@@ -8,7 +8,7 @@
     "typecheck": "pnpm nx run-many -t typecheck",
     "test": "pnpm nx run-many -t test",
     "build": "pnpm nx run-many -t build",
-    "dev": "pnpm nx run-many -t dev -p @gpt/companion,hub-web,@gpt/hub --parallel=3"
+    "dev": "pnpm nx run-many -t dev -p @orphee/companion,hub-web,@orphee/hub --parallel=3"
   },
   "private": true,
   "devDependencies": {

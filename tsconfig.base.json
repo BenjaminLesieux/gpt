@@ -16,11 +16,11 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@gpt/source"],
+    "customConditions": ["@orphee/source"],
     "baseUrl": ".",
     "paths": {
-      "@gpt/gpt-core": ["packages/gpt-core/src/index.ts"],
-      "@gpt/alphatab-react": ["packages/alphatab-react/src/index.ts"]
+      "@orphee/score-core": ["packages/score-core/src/index.ts"],
+      "@orphee/alphatab-react": ["packages/alphatab-react/src/index.ts"]
     }
   }
 }

@@ -5,7 +5,7 @@ export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/packages/ui',
   test: {
-    name: '@gpt/ui',
+    name: '@orphee/ui',
     watch: false,
     globals: true,
     environment: 'jsdom',

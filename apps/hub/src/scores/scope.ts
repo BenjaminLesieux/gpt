@@ -1,6 +1,6 @@
 import { importer } from '@coderline/alphatab';
-import { changeCounts, diffScores } from '@gpt/gpt-core';
-import type { Score } from '@gpt/gpt-core';
+import { changeCounts, diffScores } from '@orphee/score-core';
+import type { Score } from '@orphee/score-core';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { HubDatabase } from '../db/client';
 import { versionScopes } from '../db/schema';

@@ -33,7 +33,7 @@ const FIXTURE = path.join(
   '..',
   '..',
   'packages',
-  'gpt-core',
+  'score-core',
   'src',
   '__fixtures__',
   'sample.gp'
@@ -104,8 +104,8 @@ async function push(...refs: string[]): Promise<void> {
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-history-'));
-  work = path.join(await mkdtemp(path.join(tmpdir(), 'gpt-work-')), 'clone');
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-history-'));
+  work = path.join(await mkdtemp(path.join(tmpdir(), 'orphee-work-')), 'clone');
   sample = await readFile(FIXTURE);
 
   handle = openDatabase(':memory:');

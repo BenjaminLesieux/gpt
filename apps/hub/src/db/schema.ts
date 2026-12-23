@@ -189,7 +189,7 @@ export const cloneClaims = sqliteTable(
       .references(() => scores.id, { onDelete: 'cascade' }),
     /**
      * The member who pressed Clone. Redemption carries no session — the app
-     * on the far end of the `gitarpro://` link has no account of its own — so
+     * on the far end of the `orphee://` link has no account of its own — so
      * without this the token it mints could only ever be attributed to the
      * owner, which for a shared score is the wrong person.
      */

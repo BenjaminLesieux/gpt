@@ -7,7 +7,7 @@ import {
   usePlayerPosition,
   useScore,
   useSeek,
-} from '@gpt/alphatab-react';
+} from '@orphee/alphatab-react';
 import { Button } from '../ui/button';
 import { ButtonGroup } from '../ui/button-group';
 import { Skeleton } from '../ui/skeleton';

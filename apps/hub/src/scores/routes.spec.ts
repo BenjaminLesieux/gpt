@@ -56,7 +56,7 @@ async function signUp(email: string): Promise<{ id: string; session: string; ban
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-scores-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-scores-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);
@@ -297,7 +297,7 @@ describe('the handoff', () => {
     remote.username = created.username;
     remote.password = created.token;
 
-    const workspace = await mkdtemp(path.join(tmpdir(), 'gpt-handoff-'));
+    const workspace = await mkdtemp(path.join(tmpdir(), 'orphee-handoff-'));
     const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
     await run('git', ['clone', '--quiet', remote.toString(), 'score'], { cwd: workspace, env });
 

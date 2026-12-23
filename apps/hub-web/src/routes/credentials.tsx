@@ -1,6 +1,6 @@
 import { createRoute, redirect } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import { CopyButton } from '@/components/copy-button';
 import { clearHandoff, peekHandoff, usePendingHandoff } from '@/lib/credentials-handoff';
 import { authedRoute } from './authed';
