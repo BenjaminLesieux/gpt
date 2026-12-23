@@ -328,6 +328,26 @@ describe('a conflicting merge', () => {
   });
 });
 
+describe('a conflict resolved on the branch', () => {
+  // What the companion pushes: see ADR 0016.
+  it('lands as its own bytes once main is its second parent', async () => {
+    await branch('bass-a', edited({ ...BASS, shift: 3 }));
+    await version('the same bar, another way', edited({ ...BASS, shift: 5 }));
+    await git('push', '--quiet', 'origin', 'main');
+    expect((await landBranch('bass-a')).json().status).toBe('conflicts');
+
+    const resolved = edited({ ...BASS, shift: 3 }, GUITAR);
+    await git('checkout', '--quiet', 'bass-a');
+    await git('merge', '--quiet', '--no-commit', '-s', 'ours', 'main');
+    await version('both together', resolved);
+    await git('push', '--quiet', 'origin', 'bass-a');
+
+    expect((await landBranch('bass-a')).json().status).toBe('landed');
+    const landed = await bare('cat-file', 'blob', `${MAIN_REF}:${SCORE_ENTRY}`);
+    expect(Buffer.compare(landed.stdout as unknown as Buffer, resolved)).toBe(0);
+  });
+});
+
 describe('with MERGE_WRITES off', () => {
   it('computes the merge, says it is clean, and writes nothing', async () => {
     await branch('bass-line', edited(BASS));

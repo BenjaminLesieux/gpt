@@ -1,8 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { exporter } from '@coderline/alphatab';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { TrackedFile, Version } from '@/lib/ipc';
 import i18n from '@/lib/i18n';
+import { parseScore } from '@/lib/score';
 import { ExtendedApp } from './ExtendedApp';
 
 vi.mock('@/lib/ipc', () => ({
@@ -16,6 +20,10 @@ vi.mock('@/lib/ipc', () => ({
   syncState: vi.fn(),
   fetchRemote: vi.fn(),
   pullRemote: vi.fn(),
+  conflictSides: vi.fn(),
+  saveChoices: vi.fn(),
+  commitResolution: vi.fn(),
+  getVersionBlob: vi.fn(),
   pickAndAdoptRemote: vi.fn(),
   listScores: vi.fn(),
   adoptScore: vi.fn(),
@@ -47,6 +55,14 @@ vi.mock('./DiffStage', () => ({
   DiffStage: ({ base, head }: { base: Version; head: Version }) => (
     <div>
       diff:{base.id}→{head.id}
+    </div>
+  ),
+}));
+
+vi.mock('./Passage', () => ({
+  Passage: ({ bar, track, playing }: { bar: number; track: number; playing: boolean }) => (
+    <div>
+      passage:{track}:{bar}:{playing ? 'playing' : 'still'}
     </div>
   ),
 }));
@@ -93,6 +109,8 @@ beforeEach(() => {
   ipc.setRemote.mockResolvedValue(undefined);
   ipc.syncState.mockResolvedValue({ kind: 'unconfigured' });
   ipc.listScores.mockResolvedValue([]);
+  ipc.conflictSides.mockResolvedValue(null);
+  ipc.saveChoices.mockResolvedValue(undefined);
 });
 
 /** The same file, but pointed at a server. */
@@ -735,5 +753,77 @@ describe('ExtendedApp signed out', () => {
     expect(ipc.signIn).toHaveBeenCalledWith('https://hub.example.com');
     expect(await screen.findByText('Waiting for the browser…')).toBeTruthy();
     expect(screen.queryByText('score:v2')).toBeNull();
+  });
+});
+
+describe('a branch and a song that changed the same bars', () => {
+  const SAMPLE = new Uint8Array(
+    readFileSync(join(import.meta.dirname, '../../../../packages/score-core/src/__fixtures__/sample.gp')),
+  );
+
+  /** The sample with the first note of bars 5 and 9 of the bass moved to `fret`. */
+  function edited(fret: number): Uint8Array {
+    const score = parseScore(SAMPLE);
+    for (const bar of [4, 8]) frets(score, bar)[0].fret = fret;
+    return new exporter.Gp7Exporter().export(score, null);
+  }
+
+  function frets(score: ReturnType<typeof parseScore>, bar: number) {
+    return score.tracks[0].staves[0].bars[bar].voices[0].beats.flatMap(({ notes }) => notes);
+  }
+
+  const song: Version = { ...intro, id: 'song', message: 'New verse', authorEmail: 'sam@example.com' };
+  const branch: Version = { ...bridge, id: 'branch' };
+
+  beforeEach(() => {
+    const blobs: Record<string, Uint8Array> = { base: SAMPLE, song: edited(21), branch: edited(22) };
+    ipc.getVersionBlob.mockImplementation(async (_file, rev) => blobs[rev]);
+    ipc.getActiveFile.mockResolvedValue({ ...synced, branch: 'bass-line' });
+    ipc.listTrackedFiles.mockResolvedValue([{ ...synced, branch: 'bass-line' }]);
+    ipc.commitResolution.mockResolvedValue(null);
+    // Bar 5 was decided before the app was last closed.
+    ipc.conflictSides.mockResolvedValue({
+      base: 'base',
+      song,
+      branch,
+      choices: { 'track:0:bar:4': 'theirs' },
+    });
+  });
+
+  it('picks up where it was left, and combines once every bar is chosen', async () => {
+    const user = userEvent.setup();
+    render(<ExtendedApp />);
+
+    expect(await screen.findByText(/1 thing to decide before “bass-line”/)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Choose…' }));
+
+    expect(screen.getByText('1 of 2 decided')).toBeTruthy();
+    expect(screen.getAllByText('passage:0:8:still')).toHaveLength(2);
+    expect(screen.queryByRole('button', { name: 'Combine' })).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Keep the song' }));
+    const choices = { 'track:0:bar:4': 'theirs', 'track:0:bar:8': 'ours' };
+    expect(ipc.saveChoices).toHaveBeenCalledWith('a1', 'song', 'branch', choices);
+
+    await user.click(screen.getByRole('button', { name: 'Combine' }));
+    await screen.findByText(/“bass-line” now includes the song/);
+
+    const [file, ours, theirs, , bytes] = ipc.commitResolution.mock.calls[0];
+    expect([file, ours, theirs]).toEqual(['a1', 'song', 'branch']);
+    const merged = parseScore(bytes);
+    expect(frets(merged, 4)[0].fret).toBe(22);
+    expect(frets(merged, 8)[0].fret).toBe(21);
+  });
+
+  it('keeps the choices on screen when the combined version is refused', async () => {
+    ipc.commitResolution.mockRejectedValue(new Error('the song moved'));
+    const user = userEvent.setup();
+    render(<ExtendedApp />);
+    await user.click(await screen.findByRole('button', { name: 'Choose…' }));
+    await user.click(screen.getByRole('button', { name: 'Take the branch' }));
+    await user.click(screen.getByRole('button', { name: 'Combine' }));
+
+    expect((await screen.findByRole('alert')).textContent).toMatch(/the song moved/);
+    expect(screen.getByText('2 of 2 decided')).toBeTruthy();
   });
 });

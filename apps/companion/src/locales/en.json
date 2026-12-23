@@ -59,11 +59,12 @@
       "landed": "Landed on main",
       "clean": "Would land cleanly — landing is in dry run on this hub",
       "waiting": "Waiting — the band is asked first",
-      "conflicts_one": "{{count}} bar needs a decision — see the hub",
-      "conflicts_other": "{{count}} bars need a decision — see the hub",
+      "conflicts_one": "{{count}} bar needs a decision",
+      "conflicts_other": "{{count}} bars need a decision",
       "unreadable": "The hub couldn't read this branch — nothing landed",
       "upToDate": "Nothing to land — main already has this",
-      "mainMoved": "Someone landed at the same time — try again"
+      "mainMoved": "Someone landed at the same time — try again",
+      "decide": "Choose…"
     }
   },
   "extended": {
@@ -215,6 +216,38 @@
       "system": "Match system",
       "dark": "Dark stage",
       "light": "Daylight"
+    },
+    "resolve": {
+      "waiting_one": "{{count}} thing to decide before “{{branch}}” can join the song.",
+      "waiting_other": "{{count}} things to decide before “{{branch}}” can join the song.",
+      "cannot": "The song and “{{branch}}” both changed, and Orphée can't combine them: tracks were added, removed or moved, bars were removed, or a second staff changed.",
+      "open": "Choose…",
+      "close": "Back to the versions",
+      "list": "Decisions",
+      "decided": "{{done}} of {{total}} decided",
+      "next": "Next",
+      "finish": "Combine",
+      "bar": "Bar {{bar}}",
+      "allTracks": "Every track: signature, repeats or feel",
+      "song": "In the song",
+      "branch": "In this branch",
+      "keepSong": "Keep the song",
+      "takeBranch": "Take the branch",
+      "chosenSong": "Song",
+      "chosenBranch": "Branch",
+      "undecided": "To decide",
+      "hearBoth": "Hear both",
+      "stop": "Stop",
+      "play": "Play {{side}}",
+      "field": {
+        "title": "Title",
+        "artist": "Artist",
+        "album": "Album",
+        "tempo": "Tempo"
+      },
+      "message": "Combine “{{branch}}” with the song",
+      "done": "“{{branch}}” now includes the song. Land it from the panel.",
+      "doneWithSafety": "“{{branch}}” now includes the song. What was on disk was snapshotted. Land it from the panel."
     }
   }
 }

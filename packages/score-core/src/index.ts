@@ -44,9 +44,9 @@ export type {
   MergeResult,
 } from "./types/merge";
 
-// Conflict sidecar types (serializable — no AT deps)
-export type { ConflictSidecar, FileConflictState, SidecarConflict } from "./types/conflicts";
-export { CONFLICT_SIDECAR, unresolvedCount, isFullyResolved } from "./types/conflicts";
+// Choosing between two sides of a merge
+export type { Choices, Decision, Side } from "./types/conflicts";
+export { applyDecisions, canCombine, decisionsOf, undecided } from "./resolve";
 
 // Core functions
 export { diffScores, barsForTrack, changedBars, changeCounts, measureLane } from "./diff";

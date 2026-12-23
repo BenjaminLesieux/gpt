@@ -14,8 +14,8 @@ import type {
  *   - Auto-resolved fields → value is written to ours immediately.
  *   - Auto-resolved bars (one side changed, or both-same) → ours' bar ref is replaced with
  *     theirs' bar when resolvedFrom is "theirs"; kept as-is for "ours" / "both-same".
- *   - Conflict bars → left as ours' version. User must resolve via the desktop UI
- *     before committing. The sidecar records exactly which paths need resolution.
+ *   - Conflict bars → left as ours' version. `applyDecisions` is what lets someone
+ *     choose otherwise.
  *   - theirs-only bars → theirs' bar (and masterBar) is copied into ours.
  *
  * After this call, `ours` is ready to be exported to bytes via `Gp7Exporter.export()`.
@@ -24,6 +24,30 @@ export function applyMerge(ours: Score, theirs: Score, result: MergeResult): voi
   applyMeta(ours, result.meta);
   applyMasterBars(ours, theirs, result.masterBars);
   applyTracks(ours, theirs, result.tracks);
+  renumber(ours);
+}
+
+/**
+ * alphaTab restarts its ids on every load and the exporter files bars, voices,
+ * beats and notes by them, so a bar taken from another score would overwrite
+ * whatever of ours has the same number.
+ */
+function renumber(score: Score): void {
+  let id = 0;
+  for (const track of score.tracks) {
+    for (const stave of track.staves) {
+      for (const bar of stave.bars) {
+        bar.id = id++;
+        for (const voice of bar.voices) {
+          voice.id = id++;
+          for (const beat of voice.beats) {
+            beat.id = id++;
+            for (const note of beat.notes) note.id = id++;
+          }
+        }
+      }
+    }
+  }
 }
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
@@ -126,9 +150,7 @@ function applyTracks(ours: Score, theirs: Score, tracks: TrackMerge[]): void {
         }
 
         case "conflict":
-          // Keep ours' bar as-is. The conflict sidecar records what needs resolving.
-          // Fine-grained field-level resolution (choosing ours vs theirs per field)
-          // is applied by `applyResolution()` in the desktop after the user decides.
+          // Keep ours' bar as-is, see above.
           break;
       }
     }

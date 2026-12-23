@@ -26,6 +26,7 @@ vi.mock('@/lib/ipc', () => ({
   listBranches: vi.fn(),
   switchBranch: vi.fn(),
   landBranch: vi.fn(),
+  showConflicts: vi.fn(),
   setAskFirst: vi.fn(),
   askFirst: vi.fn(),
   onFileSaved: vi.fn(() => Promise.resolve(() => {})),
@@ -351,7 +352,7 @@ describe('PanelApp', () => {
             { bar: 23, track: 'Guitar 1', description: 'both changed' },
           ],
         },
-        /2 bars need a decision — see the hub/,
+        /2 bars need a decision/,
       ],
       [{ status: 'unreadable' }, /couldn't read/],
       [{ status: 'up_to_date' }, /Nothing to land/],
@@ -366,6 +367,22 @@ describe('PanelApp', () => {
       expect(ipc.landBranch).toHaveBeenCalledWith('a1');
       expect((await screen.findByText(says)).getAttribute('role')).toBe('status');
       expect(ipc.hidePanel).not.toHaveBeenCalled();
+    });
+
+    it('takes a conflict to the window where it can be decided', async () => {
+      ipc.landBranch.mockResolvedValue({
+        status: 'conflicts',
+        cleanBars: 6,
+        conflicts: [{ bar: 19, track: 'Bass', description: 'both changed' }],
+      });
+      ipc.showConflicts.mockResolvedValue(undefined);
+      const user = userEvent.setup();
+      render(<PanelApp />);
+
+      await user.click(await screen.findByRole('button', { name: /Land on main/ }));
+      await user.click(await screen.findByRole('button', { name: 'Choose…' }));
+
+      expect(ipc.showConflicts).toHaveBeenCalledWith('a1');
     });
 
     it('shows the band is asked once the hub says the branch is waiting', async () => {

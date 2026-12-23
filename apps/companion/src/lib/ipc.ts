@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
+import type { Choices } from '@orphee/score-core';
 
 /**
  * Typed wrappers over the Rust commands — the only place that calls `invoke`.
@@ -126,6 +127,61 @@ export function hidePanel(): Promise<void> {
 }
 
 /** Create the extended window on first call, focus it afterwards. */
+/** Which side of a conflict: `ours` is the song, `theirs` the branch. */
+export interface ConflictSides {
+  /** The commit both sides started from. */
+  base: string;
+  song: Version;
+  branch: Version;
+  choices: Choices;
+}
+
+/** `null` when main holds nothing this branch lacks, as of the last fetch. */
+export async function conflictSides(id: string): Promise<ConflictSides | null> {
+  const wire = await invoke<
+    (Omit<ConflictSides, 'song' | 'branch'> & { song: WireVersion; branch: WireVersion }) | null
+  >('conflict_sides', { id });
+  return wire && { ...wire, song: version(wire.song), branch: version(wire.branch) };
+}
+
+/** Kept only for as long as both versions are still the newest on their side. */
+export function saveChoices(
+  id: string,
+  song: string,
+  branch: string,
+  choices: Choices,
+): Promise<void> {
+  return invoke('save_choices', { id, song, branch, choices });
+}
+
+/**
+ * Makes `bytes` the branch's newest version, on top of both sides. Resolves to
+ * the snapshot taken of the file on disk, if one was needed.
+ */
+export async function commitResolution(
+  id: string,
+  song: string,
+  branch: string,
+  message: string,
+  bytes: Uint8Array,
+): Promise<Version | null> {
+  return maybeVersion(
+    await invoke('commit_resolution', bytes, {
+      headers: {
+        'x-score': id,
+        'x-song': song,
+        'x-branch': branch,
+        'x-message': encodeURIComponent(message),
+      },
+    }),
+  );
+}
+
+/** Fetches, then shows this score's conflicts in the extended window. */
+export function showConflicts(id: string): Promise<void> {
+  return invoke('show_conflicts', { id });
+}
+
 export function openExtendedWindow(): Promise<void> {
   return invoke('open_extended_window');
 }

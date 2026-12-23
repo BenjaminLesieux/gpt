@@ -119,7 +119,11 @@ impl AppState {
     }
 
     pub fn open_repo(&self, id: &str) -> Result<Repository> {
-        git::open_or_init(&self.data_dir.join(REPOS_DIR).join(id))
+        git::open_or_init(&self.repo_dir(id))
+    }
+
+    pub fn repo_dir(&self, id: &str) -> PathBuf {
+        self.data_dir.join(REPOS_DIR).join(id)
     }
 
     pub fn active(&self) -> Option<String> {
