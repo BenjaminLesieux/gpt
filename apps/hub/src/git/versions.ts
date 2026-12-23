@@ -26,7 +26,7 @@ const BLOB_MODE = '100644';
  * companion's `companion@gitarpro.app` keeps the two sides' commits legible
  * to whoever later reads the history wondering where a version came from.
  */
-const AUTHOR = { name: 'Gitarpro', email: 'hub@gitarpro.app' };
+const AUTHOR = { name: 'Orphée', email: 'hub@gitarpro.app' };
 
 export type FirstVersion =
   | { status: 'written'; commit: string }

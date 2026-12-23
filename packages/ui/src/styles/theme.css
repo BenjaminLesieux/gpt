@@ -1,5 +1,5 @@
 /* ============================================================
-   Gitarpro design system — Tailwind v4 theme.
+   Orphée design system — Tailwind v4 theme.
    Shared by the companion and the hub so the two halves of the
    product cannot drift apart. Values live in tokens.css (generated
    from tokens.json) and switch with [data-theme]; this file only

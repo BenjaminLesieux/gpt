@@ -9,7 +9,6 @@
     "invalidHub": "Enter the hub's address, starting with https://."
   },
   "panel": {
-    "title": "Gitarpro",
     "close": "close",
     "extendedWindow": "Full window",
     "watching_one": "{{count}} file watched",
@@ -33,7 +32,7 @@
     "binding": {
       "unmatched": "Guitar Pro has “{{name}}” open — not tracked",
       "track": "Track…",
-      "blind": "Gitarpro can't see what Guitar Pro has open",
+      "blind": "Orphée can't see what Guitar Pro has open",
       "allow": "Allow…"
     },
     "recentVersions": "Recent versions",
@@ -68,7 +67,7 @@
     }
   },
   "extended": {
-    "title": "Gitarpro",
+    "title": "Orphée",
     "windowTitle": "Extended window",
     "account": {
       "signOut": "Sign out",
@@ -156,7 +155,7 @@
       "token": "Access token",
       "tokenPlaceholder": "Paste a personal access token",
       "tokenStored": "Stored — leave empty to keep it",
-      "tokenHint": "Kept in your system keychain, never in Gitarpro's settings file.",
+      "tokenHint": "Kept in your system keychain, never in Orphée's settings file.",
       "insecure": "This URL is not https, so the token would travel unencrypted.",
       "remove": "Remove remote",
       "cancel": "Cancel",
@@ -180,7 +179,7 @@
     },
     "claim": {
       "title": "Add “{{score}}” to this computer?",
-      "description": "Gitarpro will fetch it from {{hub}} and ask where to save it. This machine gets its own sign-in details.",
+      "description": "Orphée will fetch it from {{hub}} and ask where to save it. This machine gets its own sign-in details.",
       "from": "From",
       "reading": "Reading the link…",
       "action": "Choose where to save…",
@@ -196,7 +195,7 @@
       "behind_one": "{{count}} version waiting",
       "behind_other": "{{count}} versions waiting",
       "diverged": "changed in two places",
-      "divergedHelp": "This score gained {{ahead}} version(s) here and {{behind}} on the remote. Gitarpro can't combine them — restore the one you want to keep, save it in Guitar Pro, and name it.",
+      "divergedHelp": "This score gained {{ahead}} version(s) here and {{behind}} on the remote. Orphée can't combine them — restore the one you want to keep, save it in Guitar Pro, and name it.",
       "check": "Check the remote",
       "bringIn": "Bring them in",
       "broughtIn": "“{{version}}” is now the score on disk.",
@@ -204,7 +203,7 @@
     },
     "update": {
       "restart": "Restart to update",
-      "ready": "Gitarpro {{version}} is ready. Restarting takes a second; Guitar Pro is not touched.",
+      "ready": "Orphée {{version}} is ready. Restarting takes a second; Guitar Pro is not touched.",
       "waitForSync": "A version is still on its way to the hub. Try again in a moment."
     },
     "link": {
