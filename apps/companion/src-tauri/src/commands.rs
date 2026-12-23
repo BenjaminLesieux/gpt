@@ -17,6 +17,7 @@ use crate::normalize::normalize_gp;
 use crate::pull::{self, Pulled};
 use crate::push::PushStatus;
 use crate::remote::{self, SyncState};
+use crate::resolve::{self, Choices, Sides};
 use crate::secrets;
 use crate::state::{AppState, Binding};
 
@@ -503,6 +504,77 @@ fn on_hub(state: &AppState, id: &str) -> Result<(TrackedFile, hub::Hub, String, 
 
     let client = hub::Hub::new(found.origin.as_str())?;
     Ok((file, client, found.score, auth))
+}
+
+/// From the panel to the extended window, with main as the hub has it now: the
+/// landing that found the conflicts was judged against a main this machine may
+/// not have fetched. Arrives the way a `gitarpro://open` link does.
+#[tauri::command]
+pub async fn show_conflicts(app: AppHandle, id: String) -> Result<()> {
+    fetch_remote(app.clone(), id.clone()).await?;
+
+    let state = app.state::<AppState>();
+    let file = state.tracked(&id)?;
+    state.set_active(&id);
+    let opener = app.clone();
+    app.run_on_main_thread(move || {
+        if let Err(err) = crate::window::open_extended(&opener) {
+            eprintln!("[gitarpro] could not open the window for a conflict: {err}");
+        }
+    })?;
+    events::branch_opened(&app, id, file.branch);
+    Ok(())
+}
+
+/// What the window has to merge before this branch can land, as of the last
+/// fetch. `None` when there is nothing to combine.
+#[tauri::command]
+pub fn conflict_sides(state: State<'_, AppState>, id: String) -> Result<Option<Sides>> {
+    resolve::sides(&state, &id)
+}
+
+#[tauri::command]
+pub fn save_choices(
+    state: State<'_, AppState>,
+    id: String,
+    song: String,
+    branch: String,
+    choices: Choices,
+) -> Result<()> {
+    resolve::save_choices(&state, &id, song, branch, choices)
+}
+
+/// The merged score arrives as the raw request body — a score as a JSON array
+/// of numbers is several times its size — so the rest travels in headers,
+/// percent-encoded because a header holds ASCII only.
+#[tauri::command]
+pub fn commit_resolution(
+    state: State<'_, AppState>,
+    request: tauri::ipc::Request<'_>,
+) -> Result<Option<Version>> {
+    let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
+        return Err(Error::UnreadableMerge);
+    };
+    let header = |name: &str| {
+        request
+            .headers()
+            .get(name)
+            .and_then(|value| value.to_str().ok())
+            .and_then(|value| {
+                url::form_urlencoded::parse(format!("v={value}").as_bytes())
+                    .next()
+                    .map(|(_, decoded)| decoded.into_owned())
+            })
+            .unwrap_or_default()
+    };
+    resolve::commit(
+        &state,
+        &header("x-score"),
+        &header("x-song"),
+        &header("x-branch"),
+        bytes,
+        &header("x-message"),
+    )
 }
 
 /// The deliberate act: lands the file's current branch on main.

@@ -20,6 +20,7 @@ mod panel;
 mod pull;
 mod push;
 mod remote;
+mod resolve;
 mod secrets;
 mod shortcut;
 mod state;
@@ -93,6 +94,10 @@ pub fn run() {
             commands::adopt_claim,
             commands::update_ready,
             commands::restart_to_update,
+            commands::show_conflicts,
+            commands::conflict_sides,
+            commands::save_choices,
+            commands::commit_resolution,
             commands::land_branch,
             commands::set_ask_first,
             commands::ask_first,

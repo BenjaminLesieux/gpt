@@ -100,7 +100,7 @@ pub fn commit_snapshot(
     {
         return Ok(None);
     }
-    let commit = write(repo, SNAPSHOT_REF, blob, "", author)?;
+    let commit = write(repo, SNAPSHOT_REF, blob, "", author, None)?;
     Ok(Some(Version::from_commit(&commit, VersionKind::Snapshot)))
 }
 
@@ -123,8 +123,38 @@ pub fn commit_named(
     author: &Signature,
 ) -> Result<Version> {
     let blob = repo.blob(bytes)?;
-    let commit = write(repo, &branch_ref(branch), blob, message, author)?;
+    let commit = write(repo, &branch_ref(branch), blob, message, author, None)?;
     Ok(Version::from_commit(&commit, VersionKind::Named))
+}
+
+/// A named version that also descends from `merged`. The branch's own tip
+/// stays the first parent, which is the line [`list`] follows.
+pub fn commit_merge(
+    repo: &Repository,
+    branch: &str,
+    merged: Oid,
+    bytes: &[u8],
+    message: &str,
+    author: &Signature,
+) -> Result<Version> {
+    let blob = repo.blob(bytes)?;
+    let merged = repo.find_commit(merged)?;
+    let commit = write(
+        repo,
+        &branch_ref(branch),
+        blob,
+        message,
+        author,
+        Some(&merged),
+    )?;
+    Ok(Version::from_commit(&commit, VersionKind::Named))
+}
+
+pub fn version(repo: &Repository, id: Oid) -> Result<Version> {
+    Ok(Version::from_commit(
+        &repo.find_commit(id)?,
+        VersionKind::Named,
+    ))
 }
 
 /// Advances `branch` onto a commit that already has it as an ancestor.
@@ -239,13 +269,14 @@ fn write<'repo>(
     blob: Oid,
     message: &str,
     author: &Signature,
+    merged: Option<&Commit>,
 ) -> Result<Commit<'repo>> {
     let mut builder = repo.treebuilder(None)?;
     builder.insert(SCORE_ENTRY, blob, BLOB_MODE)?;
     let tree = repo.find_tree(builder.write()?)?;
 
     let parent = tip(repo, refname)?;
-    let parents: Vec<&Commit> = parent.iter().collect();
+    let parents: Vec<&Commit> = parent.iter().chain(merged).collect();
 
     let oid = repo.commit(Some(refname), author, author, message, &tree, &parents)?;
     Ok(repo.find_commit(oid)?)

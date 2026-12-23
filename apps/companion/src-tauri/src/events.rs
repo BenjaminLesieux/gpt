@@ -107,6 +107,19 @@ pub fn score_link_opened(app: &AppHandle, link: &OpenLink, opened: Result<Option
     );
 }
 
+/// The window's cue to show a score this machine already has on `branch`.
+pub fn branch_opened(app: &AppHandle, id: String, branch: String) {
+    let _ = app.emit(
+        SCORE_LINK_OPENED,
+        ScoreLinkOpened {
+            hub: String::new(),
+            branch,
+            id: Some(id),
+            error: None,
+        },
+    );
+}
+
 /// Signed in, signed out, or waiting on the browser. Both windows gate on it.
 pub fn auth_state_changed(app: &AppHandle, state: AuthState) {
     let _ = app.emit(AUTH_STATE_CHANGED, state);
