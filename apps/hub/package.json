@@ -52,6 +52,13 @@
             }
           }
         },
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "dependentTasksOutputFiles": "**/src/assets/web/**/*"
+          }
+        ],
         "dependsOn": [
           "^build",
           "copy-web"
@@ -139,10 +146,7 @@
             "externalDependencies": []
           },
           {
-            "projects": [
-              "hub-web"
-            ],
-            "input": "production"
+            "dependentTasksOutputFiles": "**/*"
           }
         ],
         "outputs": [
