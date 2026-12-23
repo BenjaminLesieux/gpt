@@ -68,7 +68,7 @@ describe('/connect', () => {
     mount(QUERY);
 
     expect(
-      await screen.findByRole('heading', { name: `Connect Gitarpro on ${DEVICE}?` })
+      await screen.findByRole('heading', { name: `Connect Orphée on ${DEVICE}?` })
     ).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Connect' })).toHaveLength(1);
   });
@@ -106,7 +106,7 @@ describe('/connect', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Log in' }));
 
     expect(
-      await screen.findByRole('heading', { name: `Connect Gitarpro on ${DEVICE}?` })
+      await screen.findByRole('heading', { name: `Connect Orphée on ${DEVICE}?` })
     ).toBeTruthy();
     expect(router.state.location.pathname).toBe('/connect');
     expect(router.state.location.search).toEqual({

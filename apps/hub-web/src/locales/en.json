@@ -143,9 +143,9 @@
   },
   "clone": {
     "title": "Add “{{name}}” to this computer",
-    "description": "Gitarpro should be asking you where to save it. It gets its own sign-in details for this machine — nothing is shared with the computer you set the score up on.",
+    "description": "Orphée should be asking you where to save it. It gets its own sign-in details for this machine — nothing is shared with the computer you set the score up on.",
     "nothingHappened": "Nothing happened?",
-    "download": "Download Gitarpro",
+    "download": "Download Orphée",
     "gettingValues": "Getting them…",
     "showValues": "Show the values instead"
   },
@@ -241,7 +241,7 @@
     "loadingScore": "Loading the score."
   },
   "player": {
-    "unreadable": "This version can't be shown here — the file is a Guitar Pro format the web player doesn't read. Open it in Gitarpro instead.",
+    "unreadable": "This version can't be shown here — the file is a Guitar Pro format the web player doesn't read. Open it in Orphée instead.",
     "play": "Play",
     "pause": "Pause",
     "stop": "Stop",
@@ -272,7 +272,7 @@
     "needsYou_other": "{{count}} bars need you:",
     "bar": "bar {{bar}}",
     "everyTrack": "all tracks",
-    "open": "Open in Gitarpro",
+    "open": "Open in Orphée",
     "waiting": "Merges cleanly — waiting for the band.",
     "land": "Land it",
     "landing": "Landing…",
@@ -281,7 +281,7 @@
     "mainMoved": "Someone landed something at the same time — try again."
   },
   "connect": {
-    "title": "Connect Gitarpro on {{device}}?",
+    "title": "Connect Orphée on {{device}}?",
     "thisComputer": "this computer",
     "blurb": "The app will sign every version you save as you, and list your scores.",
     "connect": "Connect",
@@ -289,11 +289,11 @@
     "failed": "Could not connect the app. Try again.",
     "sent": {
       "title": "You can close this tab",
-      "blurb": "Gitarpro is finishing signing in."
+      "blurb": "Orphée is finishing signing in."
     },
     "broken": {
       "title": "This link doesn’t work",
-      "blurb": "It is missing what Gitarpro needs to sign in.",
+      "blurb": "It is missing what Orphée needs to sign in.",
       "footer": "Start again from the app."
     }
   },
@@ -307,7 +307,7 @@
     "revoke": "Disconnect",
     "confirm": {
       "title": "Disconnect {{device}}?",
-      "description": "Gitarpro on that computer is signed out the next time it reaches the hub. Scores already on it stay there.",
+      "description": "Orphée on that computer is signed out the next time it reaches the hub. Scores already on it stay there.",
       "revoke": "Disconnect"
     }
   }

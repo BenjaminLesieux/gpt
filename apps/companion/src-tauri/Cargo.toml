@@ -1,7 +1,7 @@
 [package]
 name = "gitarpro-companion"
 version = "0.0.1"
-description = "Gitarpro — companion app for versioning Guitar Pro files"
+description = "Orphée — companion app for versioning Guitar Pro files"
 authors = ["Benjamin Lesieux"]
 edition = "2021"
 rust-version = "1.82"

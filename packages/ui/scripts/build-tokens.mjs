@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generates src/styles/tokens.css from src/styles/tokens.json, the token file
- * of the Gitarpro design system. tokens.json is the source of truth: edit it,
+ * of the Orphée design system. tokens.json is the source of truth: edit it,
  * then run `pnpm nx run @gpt/ui:tokens`. `--check` exits non-zero when the
  * committed stylesheet has drifted from the JSON instead of writing it.
  *

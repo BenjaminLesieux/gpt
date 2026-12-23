@@ -31,7 +31,7 @@ pub fn remote_ref(branch: &str) -> String {
 
 /// Sent when a token carries no username of its own. GitHub and Gitea-family
 /// servers all ignore the username on a personal access token, but libgit2
-/// still has to put something in the header. The Gitarpro hub is the
+/// still has to put something in the header. The Orphée hub is the
 /// exception: it reads the username as the account id and checks that the
 /// token belongs to it, so a score's own credentials always carry one.
 const DEFAULT_USERNAME: &str = "git";

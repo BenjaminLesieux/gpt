@@ -450,7 +450,7 @@ async fn read<T: serde::de::DeserializeOwned>(response: reqwest::Response) -> Re
     serde_json::from_slice(&body).map_err(|_| {
         Error::Hub(
             "unexpected_response".to_owned(),
-            "That address answered, but not like a Gitarpro hub.".to_owned(),
+            "That address answered, but not like an Orphée hub.".to_owned(),
         )
     })
 }

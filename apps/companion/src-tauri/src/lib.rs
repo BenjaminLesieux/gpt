@@ -1,4 +1,4 @@
-//! Gitarpro companion — resident menu-bar app.
+//! Orphée companion — resident menu-bar app.
 //!
 //! The Rust layer stays deliberately thin: windows, tray, global shortcut,
 //! storage and file watching. Every bit of Guitar Pro domain logic lives in
@@ -153,10 +153,10 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("error while building the Gitarpro companion")
+        .expect("error while building the Orphée companion")
         .run(|app, event| {
             // Opening an app that is already running does not start a second
-            // copy — AppKit sends this instead. Without it, clicking Gitarpro
+            // copy — AppKit sends this instead. Without it, clicking Orphée
             // in the dock or Spotlight would do nothing at all.
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { .. } = event {

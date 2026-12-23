@@ -74,12 +74,7 @@ export function PanelApp() {
   return (
     <PanelShell ref={card}>
       <PanelHeader>
-        <span className="flex items-center gap-2" data-tauri-drag-region>
-          <PanelMark />
-          <span className="text-xs font-bold tracking-widest text-muted-foreground uppercase" data-tauri-drag-region>
-            {t('panel.title')}
-          </span>
-        </span>
+        <PanelMark />
         {/* Nothing is watched while signed out. */}
         <WatchIndicator count={signedIn ? session.files.length : 0} />
       </PanelHeader>

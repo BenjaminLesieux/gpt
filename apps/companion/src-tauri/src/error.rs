@@ -81,7 +81,7 @@ pub enum Error {
     #[error("{0} has no branch \"{1}\" here or on its hub")]
     UnknownBranch(String, String),
 
-    #[error("{0} is not connected to a Gitarpro hub")]
+    #[error("{0} is not connected to an Orphée hub")]
     NotOnHub(String),
 
     #[error(transparent)]
