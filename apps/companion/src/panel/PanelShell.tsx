@@ -43,7 +43,7 @@ export function PanelHeader({ children }: { children: ReactNode }) {
   );
 }
 
-/** The gpt wordmark at its UI size, 18px in a surface pill. */
+/** The Orphée wordmark at its UI size, 18px in a surface pill. */
 export function PanelMark() {
   return (
     <span
