@@ -24,25 +24,32 @@ and nothing should start.
 
 ## Who uses it
 
-- `apps/companion` — `diffScores`, behind the extended window's diff view.
+- `apps/companion` — `diffScores`, behind the extended window's diff view, and
+  the merge, behind its resolve view.
 - `packages/alphatab-react` — `alignedSystems`, `changedBars`, `changedContent`
   in `<TabDiff>`.
-- `apps/hub` — not yet. [ADR 0008](../../docs/adr/0008-the-hub-parses-scores-and-merges-them.md)
-  makes it a consumer, for branch track scope and for merging.
+- `apps/hub` — `diffScores` for what a branch changes, and the merge that lands
+  it ([ADR 0008](../../docs/adr/0008-the-hub-parses-scores-and-merges-them.md)).
+
+## Merging
+
+`apps/hub` lands a branch with `mergeScores` and `applyMerge` when nothing
+conflicts. When something does, `apps/companion` resolves it: `decisionsOf`
+turns a merge result into the choices a person makes, `canCombine` says whether
+the merge can be written back whole, and `applyDecisions` writes it with those
+choices. See
+[ADR 0015](../../docs/adr/0015-a-resolved-conflict-is-a-merge-commit-on-the-branch.md).
+
+`applyMerge` moves bars between two separately loaded scores, and alphaTab
+restarts its ids on every load while the exporter files bars, voices, beats and
+notes by id. That is why it renumbers everything at the end: without it, two
+bars can share an id and one silently overwrites the other in the `.gp`.
 
 ## Dormant, and why
 
-`mergeScores`, `applyMerge`, `CONFLICT_SIDECAR`, `unresolvedCount`,
-`isFullyResolved` and `barsForTrack` have no consumer today. They are not
-speculative — their consumer was `apps/cli/src/commands/merge.ts`, deleted in
-`9a6c7b5 refactor: delete the CLI`. That command is the prior art for how the
-merge and resolve loop fit together:
-
-```sh
-git show 229021d:apps/cli/src/commands/merge.ts
-```
-
-`types/commit.ts` (`Commit`, `Branch`, `RepoStatus`) is orphaned the same way.
+`barsForTrack` has no consumer today, and `types/commit.ts` (`Commit`, `Branch`,
+`RepoStatus`) is orphaned. Both belonged to the CLI deleted in
+`9a6c7b5 refactor: delete the CLI`.
 
 ## Public API
 
@@ -61,8 +68,9 @@ import type { MergeResult, MergeCell, ConflictLocation } from "@gpt/gpt-core";
 // Side-by-side layout
 import { alignedSystems, barContent, changedContent, DEFAULT_BARS_PER_ROW } from "@gpt/gpt-core";
 
-// Conflict sidecar (serializable — carries no AlphaTab types)
-import { CONFLICT_SIDECAR, unresolvedCount, isFullyResolved } from "@gpt/gpt-core";
+// Resolving conflicts (decisions and choices are serializable)
+import { decisionsOf, undecided, canCombine, applyDecisions } from "@gpt/gpt-core";
+import type { Decision, Choices, Side } from "@gpt/gpt-core";
 ```
 
 ## Source layout
@@ -73,7 +81,7 @@ src/
     score.ts      — AlphaTab model aliases
     diff.ts       — ScoreDiff, MeasureDiff, BarDiff, TrackPairing
     merge.ts      — MergeResult and its cell/conflict types
-    conflicts.ts  — the serializable sidecar
+    conflicts.ts  — Decision, Choices, Side
     commit.ts     — Commit, Branch, RepoStatus (orphaned, see above)
   align.ts        — LCS over bar fingerprints
   compare.ts      — field-level comparison
@@ -81,6 +89,7 @@ src/
   diff.ts         — score-level alignment, per-track projection
   merge.ts        — three-way merge
   applyMerge.ts   — writes a MergeResult back onto a score
+  resolve.ts      — a conflicting merge as choices, and writing them back
   barContent.ts   — what changed inside a bar, for marking
   systems.ts      — row breaks shared by both panes
   index.ts        — public re-exports

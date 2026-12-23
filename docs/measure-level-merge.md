@@ -194,12 +194,11 @@ Each line is a commit.
    outcomes: two tracks in parallel, insertion on one side, track reorder, the
    same bar twice, meter vs content. The insertion and reorder cases fail on
    `main` today; write them first.
-4. **`refactor(gpt-core): a conflict is a measure`** — sidecar `schemaVersion: 2`,
-   `path` becomes `track[2].measure[18]`, `kind` collapses to one case.
-   `mergeScores`, `applyMerge` and `ConflictSidecar` are exported and consumed by
-   **nothing** outside `gpt-core` — verified by grep across `apps/` and
-   `packages/`. This contract is free to change exactly once, and this is the
-   moment.
+4. **`refactor(gpt-core): a conflict is a measure`** — `path` becomes
+   `track[2].measure[18]`, `kind` collapses to one case. The hub lands with
+   `mergeScores` and `applyMerge`, and the companion resolves with
+   `decisionsOf` and `applyDecisions` ([ADR 0015](adr/0015-a-resolved-conflict-is-a-merge-commit-on-the-branch.md)),
+   so all four move together.
 
 Then ADR 0008's dry run stands unchanged, and it gets easier: *what it would do*
 is now a list of measures, which is a sentence a musician reads.
