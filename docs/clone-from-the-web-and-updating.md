@@ -138,7 +138,7 @@ Clone ──POST /scores/:id/clone-claims (session)
 
 A `gitarpro://` link with no app behind it fails silently in every browser. So
 Clone is a dialog, not a bare link: it fires the scheme, and under it offers
-*Download Gitarpro* and *Show the values instead*. The second is the flow that
+*Download Orphée* and *Show the values instead*. The second is the flow that
 existed before — mint a token and go to `/credentials` — so the fallback is
 not new code, only a second entry point into it.
 

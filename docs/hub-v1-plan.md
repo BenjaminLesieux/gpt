@@ -1,11 +1,11 @@
-# Gitarpro Hub — v1 slice: serving git + auth
+# Orphée Hub — v1 slice: serving git + auth
 
 ## Vision
 
 Companion pushes to any plain HTTPS git remote. Decision 9 of
 [the companion plan](./companion-v1-plan.md) sealed the contract for what sits
 on the other end — "vanilla unmodified git server (Forgejo/Gitea) + separate
-Gitarpro web app with its own DB... **No custom sync protocol, ever**" — and
+Orphée web app with its own DB... **No custom sync protocol, ever**" — and
 deferred building it. The parenthesis was an example, not the requirement:
 `git http-backend` *is* the vanilla unmodified git server, and
 [ADR 0006](./adr/0006-the-hub-serves-git-itself.md) is why it runs inside the

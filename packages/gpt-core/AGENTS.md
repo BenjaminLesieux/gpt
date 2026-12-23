@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The score-aware half of Gitarpro, with no UI and no runtime of its own:
+The score-aware half of Orphée, with no UI and no runtime of its own:
 
 - **Diff engine** — what changed between two scores, aligned by content and
   attributed per track.

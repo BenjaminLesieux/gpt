@@ -1,8 +1,8 @@
-# Gitarpro
+# Orphée
 
 Version control for Guitar Pro scores, for people who do not want to know that.
 
-Guitar Pro is not extensible, so Gitarpro sits beside it: a macOS menu-bar app
+Guitar Pro is not extensible, so Orphée sits beside it: a macOS menu-bar app
 that watches the `.gp` files you point it at. Every save Guitar Pro makes is
 captured silently. When a version is worth keeping, a global hotkey brings up a
 small panel, you name it, and press Enter — about two seconds, without leaving

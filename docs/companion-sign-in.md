@@ -10,7 +10,7 @@ companion                     browser                         hub
 ─────────                     ───────                         ───
 verifier, challenge, state
 open /connect?challenge&state&device ──►  signed in? (session cookie)
-                              "Connect Gitarpro on <device>?"
+                              "Connect Orphée on <device>?"
                               [Connect] ── POST /companion/codes ──►  mint code
                               ◄── gitarpro://signed-in?hub&code&state
 state matches?
