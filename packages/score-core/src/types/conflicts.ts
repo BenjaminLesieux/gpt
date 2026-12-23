@@ -1,61 +1,18 @@
-// ── Serializable conflict sidecar ─────────────────────────────────────────────
-//
-// Written to .orphee-conflicts.json when `orphee merge` produces unresolved conflicts.
-// Contains no AlphaTab objects — fully JSON-serializable so the desktop UI
-// can read it without spawning the CLI.
+export type Side = "ours" | "theirs";
 
-/** The filename of the merge conflict sidecar (at repo root). */
-export const CONFLICT_SIDECAR = ".orphee-conflicts.json" as const;
+/** One thing somebody has to choose, and the smallest: a whole bar of one track. */
+export type Decision =
+  /** Both sides rewrote the same bar of the same track. */
+  | { key: string; kind: "bar"; bar: number; track: number; trackName: string }
+  /** Both sides changed a bar's signature, repeats or feel, for every track. */
+  | { key: string; kind: "masterBar"; bar: number; fields: string[] }
+  | {
+      key: string;
+      kind: "meta";
+      field: "title" | "artist" | "album" | "tempo";
+      ours: string | number;
+      theirs: string | number;
+    };
 
-/** A single conflict location — mirrors ConflictLocation from merge.ts. */
-export interface SidecarConflict {
-  /** Dot-notation path: "track[0].bar[4].voice[0].beat[0].note[s=1].fret" */
-  readonly path: string;
-  readonly kind: "field" | "structural-note" | "structural-beat";
-  readonly description: string;
-}
-
-/** Per-file conflict state, updated as the user resolves conflicts in the UI. */
-export interface FileConflictState {
-  /** Repo-relative path, e.g. "song.gp" */
-  readonly path: string;
-  /** Total number of conflict locations in this file. */
-  readonly conflictCount: number;
-  /** Full list of conflict locations. */
-  readonly conflicts: SidecarConflict[];
-  /**
-   * Resolutions accumulated as the user works through conflicts.
-   * Key = SidecarConflict.path, value = which side to keep.
-   * Starts empty; grows as the user resolves.
-   */
-  resolutions: Record<string, "ours" | "theirs">;
-}
-
-/** The complete sidecar written to disk after a conflicted merge. */
-export interface ConflictSidecar {
-  readonly schemaVersion: 1;
-  /** Common ancestor commit hash. */
-  readonly baseHash: string;
-  /** The branch we're merging INTO (current branch name). */
-  readonly oursRef: string;
-  /** The branch we're merging FROM. */
-  readonly theirsRef: string;
-  /** Head commit hash of theirsRef at merge time. */
-  readonly theirsHash: string;
-  /** ISO 8601 timestamp when the merge was initiated. */
-  readonly mergedAt: string;
-  readonly files: FileConflictState[];
-}
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-export function unresolvedCount(sidecar: ConflictSidecar): number {
-  return sidecar.files.reduce((sum, f) => {
-    const resolved = Object.keys(f.resolutions).length;
-    return sum + (f.conflictCount - resolved);
-  }, 0);
-}
-
-export function isFullyResolved(sidecar: ConflictSidecar): boolean {
-  return unresolvedCount(sidecar) === 0;
-}
+/** Keyed by `Decision.key`. */
+export type Choices = Record<string, Side>;

@@ -69,6 +69,12 @@ pub enum Error {
     #[error("{0} changed here and on the remote ({1} version(s) here, {2} there)")]
     Diverged(String, usize, usize),
 
+    #[error("{0} changed while you were choosing — open the conflicts again")]
+    SidesMoved(String),
+
+    #[error("the combined score could not be read back, so nothing was saved")]
+    UnreadableMerge,
+
     #[error("that would discard versions this score already has")]
     NotFastForward,
 

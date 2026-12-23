@@ -6,7 +6,7 @@ import { Button } from '@orphee/ui/button';
 import { Spinner } from '@orphee/ui/spinner';
 import { Toggle } from '@orphee/ui/toggle';
 import { cn } from '@orphee/ui/lib/utils';
-import { askFirst, landBranch, setAskFirst, type LandOutcome, type TrackedFile } from '@/lib/ipc';
+import { askFirst, landBranch, setAskFirst, showConflicts, type LandOutcome, type TrackedFile } from '@/lib/ipc';
 
 const MAIN = 'main';
 
@@ -77,6 +77,16 @@ export function LandRow({ file, onError }: { file: TrackedFile; onError(message:
           {t('panel.land.askFirst')}
         </Toggle>
       </div>
+      {outcome?.status === 'conflicts' && (
+        <Button
+          variant="link"
+          size="xs"
+          className="float-right mt-0.5 px-0"
+          onClick={() => void showConflicts(file.id).catch((cause) => onError(String(cause)))}
+        >
+          {t('panel.land.decide')}
+        </Button>
+      )}
       {outcome && (
         <p
           role="status"

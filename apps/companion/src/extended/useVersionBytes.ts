@@ -11,7 +11,7 @@ import { parseScore } from '@/lib/score';
 const CACHE_LIMIT = 8;
 const cache = new Map<string, Uint8Array>();
 
-async function loadBlob(fileId: string, rev: string): Promise<Uint8Array> {
+export async function loadBlob(fileId: string, rev: string): Promise<Uint8Array> {
   const key = `${fileId}:${rev}`;
   const cached = cache.get(key);
   if (cached) {
