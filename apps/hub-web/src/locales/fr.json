@@ -6,11 +6,11 @@
     "copied": "Copié",
     "genericError": "Un problème est survenu. Réessaie.",
     "unreachable": "Impossible de joindre le hub. Vérifie ta connexion.",
-    "yourScores": "Tes partitions",
+    "yourSongs": "Tes morceaux",
     "unnamedVersion": "Version sans nom",
     "name": "Nom",
     "namePlaceholder": "Riff sans titre",
-    "nameRequired": "Donne un nom à la partition."
+    "nameRequired": "Donne un nom au morceau."
   },
   "time": {
     "dayAtTime": "{{day}} à {{time}}"
@@ -44,7 +44,7 @@
       "title": "Ce lien ne fonctionne pas",
       "unknown": "Ce lien ne mène nulle part. Demande-en un nouveau.",
       "footer": "Demande à la personne qui t'a invité de t'en envoyer un nouveau.",
-      "goToScores": "Aller à tes partitions"
+      "goToSongs": "Aller à tes morceaux"
     },
     "title": "Rejoindre « {{band}} »",
     "blurb": "{{invitedBy}} t'a invité. Tu pourras ouvrir toutes les partitions du groupe, lire chacune de leurs versions et enregistrer les tiennes.",
@@ -73,26 +73,61 @@
     "copyAllLabel": "Copier les trois valeurs",
     "done": "Je les ai collées — terminé"
   },
-  "scores": {
-    "title": "Partitions",
-    "upstreamDown": "Le serveur de synchro est injoignable pour le moment. Tes partitions et tout ce que tu as enregistré sont en sécurité — tu ne peux simplement pas en ajouter de nouvelle avant son retour.",
-    "tryAgain": "Réessayer",
-    "unavailable": "Indisponible tant que le serveur est hors ligne",
-    "import": "Importer une partition",
-    "create": "Créer une partition",
-    "loading": "Chargement de tes partitions.",
-    "loadFailed": "Impossible de charger tes partitions.",
-    "empty": "Une partition, c'est un morceau, versionné. Crées-en une et chaque sauvegarde dans Guitar Pro arrive ici.",
-    "importExisting": "Importer un fichier que tu as déjà",
-    "caption": "Un carré, c'est un ordinateur que cette partition a atteint. Les jetons ne sont plus jamais affichés après la création d'une partition — chaque machine a le sien.",
+  "songs": {
+    "title": "Morceaux",
+    "new": "Nouveau morceau",
+    "loading": "Chargement de tes morceaux.",
+    "loadFailed": "Impossible de charger tes morceaux.",
+    "empty": "Un morceau, c'est tout ce sur quoi le groupe travaille, avec ou sans partition. Ajoutes-en un, puis donne-lui une partition quand il y a quelque chose à écrire.",
+    "caption": "Un carré, c'est un ordinateur que la partition du morceau a atteint. Les jetons ne sont plus jamais affichés après la création d'une partition — chaque machine a le sien.",
     "columns": {
-      "name": "Nom",
-      "url": "URL de clonage",
-      "created": "Créée",
-      "synced": "Synchronisée sur",
+      "name": "Morceau",
+      "score": "Partition",
+      "created": "Créé",
+      "synced": "Synchronisé sur",
       "actions": "Actions"
     },
     "createdToday": "Aujourd'hui, {{time}}",
+    "hasScore": "Oui",
+    "noScore": "Pas encore"
+  },
+  "song": {
+    "new": {
+      "title": "Nouveau morceau",
+      "description": "Un nom suffit. La partition peut venir plus tard.",
+      "submit": "Ajouter le morceau"
+    },
+    "addScore": {
+      "open": "Ajouter une partition",
+      "title": "Ajouter une partition à « {{name}} »",
+      "description": "Importe un fichier que tu as déjà, ou n'en mets pas pour partir d'une partition vide.",
+      "submit": "Ajouter la partition"
+    },
+    "file": {
+      "label": "Fichier Guitar Pro (facultatif)",
+      "description": "{{extensions}}. Il devient la première version de la partition, exactement comme si tu l'avais enregistré depuis l'app Gitarpro.",
+      "tooLarge": "Ce fichier dépasse 32 Mo, c'est plus que ce que le hub accepte."
+    },
+    "saving": "Enregistrement…",
+    "importing": "Importation…",
+    "retry": "Réessayer",
+    "stranded": {
+      "score": "« {{name}} » est enregistré, mais pas sa partition. Réessayer ajoute la partition au même morceau.",
+      "file": "« {{name}} » a sa partition, mais le fichier n'est pas arrivé. Renvoie-le, ou enregistre depuis l'app Gitarpro."
+    },
+    "rename": {
+      "open": "Renommer « {{name}} »",
+      "submit": "Renommer",
+      "saving": "Changement du nom…"
+    },
+    "noScore": {
+      "title": "Pas encore de partition.",
+      "body": "Ajoutes-en une pour garder toutes ses versions ici et la partager avec le groupe."
+    }
+  },
+  "scores": {
+    "upstreamDown": "Le serveur de synchro est injoignable pour le moment. Tes partitions et tout ce que tu as enregistré sont en sécurité — tu ne peux simplement pas en ajouter de nouvelle avant son retour.",
+    "tryAgain": "Réessayer",
     "setupUnfinished": "Configuration inachevée",
     "finishing": "Finalisation…",
     "finishSetup": "Terminer la configuration",
@@ -105,23 +140,6 @@
       "lastVersion": "{{name}} — dernière version {{when}}",
       "noVersions": "{{name}} — a la partition, aucune version enregistrée depuis"
     }
-  },
-  "create": {
-    "title": "Créer une partition",
-    "description": "Donne-lui le nom du morceau. Ça prend quelques secondes — on lui prépare un espace de stockage sur le serveur.",
-    "settingUp": "Préparation de « {{name}} »…",
-    "submit": "Créer"
-  },
-  "import": {
-    "title": "Importer une partition",
-    "file": "Fichier",
-    "description": "Un fichier Guitar Pro — {{extensions}}. Il devient la première version de la partition, exactement comme si tu l'avais enregistré depuis l'app Gitarpro.",
-    "tooLarge": "Ce fichier dépasse 32 Mo, c'est plus que ce que le hub accepte.",
-    "resending": "Nouvel envoi du fichier…",
-    "importing": "Importation…",
-    "stranded": "« {{name}} » a été créée, mais le fichier n'est pas arrivé. La partition et ses identifiants existent bien — seule la musique manque, comme pour toute partition avant sa première sauvegarde. Renvoie le fichier, ou envoie-le depuis l'app Gitarpro.",
-    "retry": "Renvoyer le fichier",
-    "submit": "Importer"
   },
   "clone": {
     "title": "Ajouter « {{name}} » à cet ordinateur",

@@ -34,7 +34,7 @@ function ConnectPage() {
           nativeButton={false}
           render={<Link to="/" />}
         >
-          {t('join.broken.goToScores')}
+          {t('join.broken.goToSongs')}
         </Button>
       </AuthLayout>
     );

@@ -157,7 +157,7 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
    *
    * Deliberately not `GET /:id`: that path is the score's page in the browser
    * and answering it with JSON serves a musician a wall of braces. See
-   * `SCORE_PAGE` in `app/plugins/web.ts`.
+   * `PAGE` in `app/plugins/web.ts`.
    */
   fastify.get('/:id/members', async (request, reply) => {
     const account = requireAccount(db, request, reply, cookieSecure);

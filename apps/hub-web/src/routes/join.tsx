@@ -54,7 +54,7 @@ function JoinPage() {
         footer={t('join.broken.footer')}
       >
         <Button variant="secondary" className="h-9 rounded-sm" render={<Link to="/" />}>
-          {t('join.broken.goToScores')}
+          {t('join.broken.goToSongs')}
         </Button>
       </AuthLayout>
     );
@@ -71,7 +71,7 @@ function JoinPage() {
           <>
             {t('join.signedInAs', { email: account.data.email })}{' '}
             <Link to="/" className={LINK}>
-              {t('common.yourScores')}
+              {t('common.yourSongs')}
             </Link>
           </>
         ) : (

@@ -6,8 +6,8 @@ import { connectRoute } from './routes/connect';
 import { credentialsRoute } from './routes/credentials';
 import { joinRoute } from './routes/join';
 import { rootRoute } from './routes/root';
-import { scoreRoute } from './routes/score';
-import { homeRoute, scoresRoute } from './routes/scores';
+import { scoreRoute, songRoute } from './routes/song';
+import { homeRoute, songsRoute } from './routes/songs';
 
 const routeTree = rootRoute.addChildren([
   loginRoute,
@@ -18,7 +18,7 @@ const routeTree = rootRoute.addChildren([
   joinRoute,
   // Outside it too: signed out, it sends people to sign in carrying its query.
   connectRoute,
-  authedRoute.addChildren([homeRoute, scoresRoute, scoreRoute, credentialsRoute]),
+  authedRoute.addChildren([homeRoute, songsRoute, songRoute, scoreRoute, credentialsRoute]),
 ]);
 
 export function createHubRouter(queryClient: QueryClient, history?: RouterHistory) {
