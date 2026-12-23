@@ -108,6 +108,19 @@ describe('request', () => {
     expect(fetchMock.mock.calls[1][1].headers).toBeUndefined();
   });
 
+  it('creates a score as a song first, then the score of that song', async () => {
+    fetchMock.mockResolvedValueOnce(respond(201, { id: 'song1' }));
+    fetchMock.mockResolvedValueOnce(respond(201, { id: 'abc', name: 'Riff' }));
+
+    await expect(api.createScore('band1', 'Riff')).resolves.toMatchObject({ id: 'abc' });
+
+    expect(fetchMock.mock.calls.map(([path]) => path)).toEqual([
+      '/bands/band1/songs',
+      '/songs/song1/score',
+    ]);
+    expect(fetchMock.mock.calls[0][1].body).toBe(JSON.stringify({ name: 'Riff' }));
+  });
+
   it('sends an imported file as bytes, not as json', async () => {
     fetchMock.mockResolvedValue(respond(201, { id: 'abc', name: 'Riff', version: 'c0ffee', message: 'Imported' }));
     const file = new Blob([new Uint8Array([0x50, 0x4b, 0x03, 0x04])]);

@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -61,12 +62,7 @@ afterEach(async () => {
 });
 
 async function createScore(name = 'Blackbird', cookie = session): Promise<{ id: string }> {
-  const created = await server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name },
-    cookies: { [SESSION_COOKIE]: cookie },
-  });
+  const created = await createSongWithScore(server, cookie, name);
   return created.json();
 }
 

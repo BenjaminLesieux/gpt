@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { migrateToLatest, openDatabase } from '../db/client';
 import type { HubDatabaseHandle } from '../db/client';
 import { addBandMember } from '../bands/bands';
-import { accounts, bandMembers, bands, scoreTokens, scores } from '../db/schema';
+import { accounts, bandMembers, bands, scoreTokens, scores, songs } from '../db/schema';
 import {
   listScoreTokens,
   mintScoreToken,
@@ -33,9 +33,13 @@ describe('score tokens', () => {
     // fixture has to say that they are — signup writes this row.
     handle.db.insert(bands).values({ id: 'band1', name: 'player', createdAt: new Date() }).run();
     addBandMember(handle.db, 'band1', 'acc1', 'owner');
+    handle.db.insert(songs).values([
+      { id: 'song1', bandId: 'band1', name: 'Bridge rewrite', createdAt: new Date() },
+      { id: 'song2', bandId: 'band1', name: 'Untitled riff', createdAt: new Date() },
+    ]).run();
     handle.db.insert(scores).values([
-      { id: 'sc1', bandId: 'band1', name: 'Bridge rewrite', createdAt: new Date() },
-      { id: 'sc2', bandId: 'band1', name: 'Untitled riff', createdAt: new Date() },
+      { id: 'sc1', bandId: 'band1', songId: 'song1', createdAt: new Date() },
+      { id: 'sc2', bandId: 'band1', songId: 'song2', createdAt: new Date() },
     ]).run();
   });
 
@@ -134,7 +138,8 @@ describe('score tokens', () => {
     // somebody who is not in it
     addDrummer();
     handle.db.insert(bands).values({ id: 'band2', name: 'other', createdAt: new Date() }).run();
-    handle.db.insert(scores).values({ id: 'sc3', bandId: 'band2', name: 'Theirs', createdAt: new Date() }).run();
+    handle.db.insert(songs).values({ id: 'song3', bandId: 'band2', name: 'Theirs', createdAt: new Date() }).run();
+    handle.db.insert(scores).values({ id: 'sc3', bandId: 'band2', songId: 'song3', createdAt: new Date() }).run();
     const { token } = mintScoreToken(handle.db, 'sc3', 'acc2', "Sam's ThinkPad");
 
     // When / Then — being in a band says nothing about any other band's scores.

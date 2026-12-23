@@ -11,7 +11,7 @@ import { app } from '../app/app';
 import { migrateToLatest, openDatabase } from '../db/client';
 import type { HubDatabaseHandle } from '../db/client';
 import { addBandMember } from '../bands/bands';
-import { accounts, bandMembers, bands, scorePushes, scoreTokens, scores } from '../db/schema';
+import { accounts, bandMembers, bands, scorePushes, scoreTokens, scores, songs } from '../db/schema';
 import { mintScoreToken } from '../scores/tokens';
 import { createRepository } from './repositories';
 
@@ -110,10 +110,15 @@ beforeEach(async () => {
   addBandMember(handle.db, BAND, ACCOUNT, 'owner');
   addBandMember(handle.db, BAND, DRUMMER, 'member');
   addBandMember(handle.db, OTHER_BAND, STRANGER, 'owner');
+  handle.db.insert(songs).values([
+    { id: 'song-a', bandId: BAND, name: 'Bridge rewrite', createdAt: new Date() },
+    { id: 'song-b', bandId: BAND, name: 'Untitled riff', createdAt: new Date() },
+    { id: 'song-c', bandId: OTHER_BAND, name: 'Their song', createdAt: new Date() },
+  ]).run();
   handle.db.insert(scores).values([
-    { id: SCORE_A, bandId: BAND, name: 'Bridge rewrite', createdAt: new Date() },
-    { id: SCORE_B, bandId: BAND, name: 'Untitled riff', createdAt: new Date() },
-    { id: SCORE_C, bandId: OTHER_BAND, name: 'Their song', createdAt: new Date() },
+    { id: SCORE_A, bandId: BAND, songId: 'song-a', createdAt: new Date() },
+    { id: SCORE_B, bandId: BAND, songId: 'song-b', createdAt: new Date() },
+    { id: SCORE_C, bandId: OTHER_BAND, songId: 'song-c', createdAt: new Date() },
   ]).run();
 
   await createRepository(gitRoot, BAND, SCORE_A);

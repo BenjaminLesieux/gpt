@@ -8,6 +8,7 @@ import type { Score } from '@gpt/gpt-core';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -78,12 +79,7 @@ async function mainScore(): Promise<Score> {
 }
 
 async function createScore(name = 'Nightswim') {
-  const created = await server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name },
-    cookies: { [SESSION_COOKIE]: session },
-  });
+  const created = await createSongWithScore(server, session, name);
   const { id, username, token } = created.json();
   return { id, owner: username as string, token: token as string };
 }

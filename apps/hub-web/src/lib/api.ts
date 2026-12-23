@@ -293,11 +293,14 @@ export const api = {
 
   listScores: () => request<Score[]>('/scores'),
 
-  createScore: (bandId: string, name: string) =>
-    request<CreatedScore>('/scores', {
+  /** A new song in the band, and a score for it. */
+  createScore: async (bandId: string, name: string) => {
+    const song = await request<{ id: string }>(`/bands/${encodeURIComponent(bandId)}/songs`, {
       method: 'POST',
-      body: JSON.stringify({ bandId, name }),
-    }),
+      body: JSON.stringify({ name }),
+    });
+    return request<CreatedScore>(`/songs/${encodeURIComponent(song.id)}/score`, { method: 'POST' });
+  },
 
   /**
    * Writes a score's first version from a file. The body is the bytes

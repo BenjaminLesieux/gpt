@@ -45,6 +45,7 @@ describe('the API under the same prefix', () => {
       '/auth/me',
       '/git/x/y.git/info/refs',
       '/health',
+      '/songs/abc/score',
       '/invites/abc',
       '/companion/me',
     ]) {

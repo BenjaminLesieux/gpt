@@ -20,7 +20,7 @@ import { and, eq, gt, isNotNull, isNull, lte, or } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { errorBody } from '../app/errors';
 import type { HubDatabase } from '../db/client';
-import { cloneClaims, scores } from '../db/schema';
+import { cloneClaims, scores, songs } from '../db/schema';
 import { newId } from '../ids';
 import { cloneUrl } from './clone-url';
 import { deviceName, mintScoreToken } from './tokens';
@@ -119,12 +119,13 @@ export function peekCloneClaim(
       expiresAt: cloneClaims.expiresAt,
       redeemedAt: cloneClaims.redeemedAt,
       scoreId: scores.id,
-      scoreName: scores.name,
+      scoreName: songs.name,
       bandId: scores.bandId,
       createdBy: cloneClaims.createdBy,
     })
     .from(cloneClaims)
     .innerJoin(scores, eq(cloneClaims.scoreId, scores.id))
+    .innerJoin(songs, eq(scores.songId, songs.id))
     .where(eq(cloneClaims.codeHash, hashCode(code)))
     .get();
 
@@ -190,12 +191,13 @@ function peekAfterSpending(db: HubDatabase, codeHash: string): ClaimLookup {
   const row = db
     .select({
       scoreId: scores.id,
-      scoreName: scores.name,
+      scoreName: songs.name,
       bandId: scores.bandId,
       createdBy: cloneClaims.createdBy,
     })
     .from(cloneClaims)
     .innerJoin(scores, eq(cloneClaims.scoreId, scores.id))
+    .innerJoin(songs, eq(scores.songId, songs.id))
     .where(eq(cloneClaims.codeHash, codeHash))
     .get();
 

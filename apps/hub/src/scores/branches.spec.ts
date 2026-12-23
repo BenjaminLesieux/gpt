@@ -7,6 +7,7 @@ import { exporter, importer, Settings } from '@coderline/alphatab';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -70,12 +71,7 @@ async function git(...args: string[]) {
 
 /** A score, plus a clone of it wired to push over HTTP with its own token. */
 async function createScore(name = 'Nightswim'): Promise<string> {
-  const created = await server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name },
-    cookies: { [SESSION_COOKIE]: session },
-  });
+  const created = await createSongWithScore(server, session, name);
 
   const { id, username, token } = created.json();
   const { host } = new URL(origin);
