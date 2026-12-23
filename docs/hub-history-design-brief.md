@@ -1,4 +1,4 @@
-# Gitarpro Hub — score history UI design brief
+# Orphée Hub — score history UI design brief
 
 A self-contained prompt for Claude Design. It assumes no access to this
 repository: product, data, screens, states, copy rules and brand tokens are all
@@ -19,7 +19,7 @@ below. Paste it whole.
 
 ### What this is
 
-**Gitarpro** is version control for Guitar Pro scores — git for musicians. A
+**Orphée** is version control for Guitar Pro scores — git for musicians. A
 musician works in Guitar Pro (a desktop notation app that is not extensible),
 and a resident **companion** app on their Mac watches the file: every save is a
 silent snapshot, a global hotkey opens a small panel where they type a message
@@ -111,7 +111,7 @@ music on this page. Hearing two versions means opening them in the companion,
 which has the score stage, the diff view and playback.
 
 So a version's detail is **facts and an exit**: message, who, when, which
-tracks, how many bars, and a control that opens that version in Gitarpro. Design
+tracks, how many bars, and a control that opens that version in Orphée. Design
 that exit as a first-class destination, not as a fallback apology. The same is
 true of a conflict: the screen names the bar and the track, and the button hands
 the decision to the app.

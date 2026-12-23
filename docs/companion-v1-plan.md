@@ -1,10 +1,10 @@
-# Gitarpro Companion — v1 Implementation Plan
+# Orphée Companion — v1 Implementation Plan
 
 Self-contained brief for an implementing agent. All product decisions below are FINAL (validated with the owner); do not relitigate them.
 
 ## Vision
 
-Gitarpro pivots from a full Electron desktop app to a **resident companion app** (macOS menu bar; Windows tray later). Guitar Pro is not extensible, so this app is the substitute for an "IDE git sidebar". The core gesture: user works in Guitar Pro → hits a global hotkey → a panel appears → types a message → Enter = named version committed → back to Guitar Pro. Two seconds, total.
+Orphée pivots from a full Electron desktop app to a **resident companion app** (macOS menu bar; Windows tray later). Guitar Pro is not extensible, so this app is the substitute for an "IDE git sidebar". The core gesture: user works in Guitar Pro → hits a global hotkey → a panel appears → types a message → Enter = named version committed → back to Guitar Pro. Two seconds, total.
 
 ## Locked decisions
 
@@ -18,7 +18,7 @@ Gitarpro pivots from a full Electron desktop app to a **resident companion app**
 6. **Keep the Nx workspace.** Keep `packages/gpt-core` and `packages/alphatab-react`. New app: `apps/companion`. Delete `apps/desktop`, `apps/desktop-e2e` and `apps/cli` once companion replaces them (M6) — the CLI's only unique feature is the `normalize-gp` git clean filter, which decision 4 and the constraints below forbid using anyway.
 7. **Optional git remote from v1.** Per-file (or global) remote URL + token/SSH auth. Push is async, background, best-effort (silent retry, discreet failure badge). **A local commit must never fail or block because of the network.**
 8. **No merge / no branches in v1.** gpt-core's merge code stays in the package (tested), zero UI on it. Extended window v1 scope: version timeline (+ access to auto-snapshots for recovery), visual diff between any two versions, restore a version (safety snapshot first), audio playback via alphaTab.
-9. **Hosting platform: deferred, contract sealed.** Later platform = vanilla unmodified git server (Forgejo/Gitea) + separate Gitarpro web app with its own DB (accounts, share links, comments, parsed-score cache). Git = source of truth for scores/history; DB = social/meta only. **No custom sync protocol, ever.** v1 only needs to push to a standard git URL. *Half superseded:* the hub serves git itself rather than fronting Forgejo — see [ADR 0006](adr/0006-the-hub-serves-git-itself.md). The sealed part held: the companion still only pushes to a standard git URL, which is why the change cost it nothing.
+9. **Hosting platform: deferred, contract sealed.** Later platform = vanilla unmodified git server (Forgejo/Gitea) + separate Orphée web app with its own DB (accounts, share links, comments, parsed-score cache). Git = source of truth for scores/history; DB = social/meta only. **No custom sync protocol, ever.** v1 only needs to push to a standard git URL. *Half superseded:* the hub serves git itself rather than fronting Forgejo — see [ADR 0006](adr/0006-the-hub-serves-git-itself.md). The sealed part held: the companion still only pushes to a standard git URL, which is why the change cost it nothing.
 10. **Transition.** Current WIP is committed as-is on `feat/this-is-the-beginning` (archive). Pivot work happens on a fresh branch off it (or main after merge — owner's call).
 
 ## Architecture
@@ -31,7 +31,7 @@ packages/gpt-core/         # unchanged — parse/serialize/diff/normalize .gp
 packages/alphatab-react/   # unchanged — score rendering
 ```
 
-- **App data** (`~/Library/Application Support/Gitarpro/`): `config.json` (tracked files: id, absolute path, remote URL, prefs) + `repos/<id>/` (bare git repos).
+- **App data** (`~/Library/Application Support/Orphée/`): `config.json` (tracked files: id, absolute path, remote URL, prefs) + `repos/<id>/` (bare git repos).
 - **Windows (Tauri):** panel = frameless, always-created-hidden webview toggled by hotkey/tray (show/hide, never recreate — must appear <100ms), hides on blur. Extended window = normal decorated window, lazily created.
 - **Commit pipeline (both tiers):** read `.gp` → normalize → write blob/tree/commit to the bare repo via git2. All of it in the Rust host: auto-snapshots fire from the watcher thread and must never depend on a live webview. Normalization is therefore a Rust port of `gpt-core/normalizeGp` (`src-tauri/src/normalize.rs`) — pure zip-container surgery, no score semantics. Git filters remain forbidden by design.
 - **IPC surface (Rust commands, roughly):** `listTrackedFiles`, `trackFile(path)`, `untrackFile(id)`, `getActiveFile`, `commitNamed(id, message)`, `listVersions(id)`, `listSnapshots(id)`, `getVersionBlob(id, ref)`, `restoreVersion(id, ref)`, `setRemote(id, url, auth)`, `pushStatus(id)`. Watcher emits `file-saved` events to the webview.

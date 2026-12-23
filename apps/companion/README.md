@@ -1,6 +1,6 @@
 # @gpt/companion
 
-Gitarpro's resident companion app (macOS menu bar; Windows tray later). Built
+Orphée's resident companion app (macOS menu bar; Windows tray later). Built
 with Tauri v2 — Rust host + React webview. See
 [`docs/companion-v1-plan.md`](../../docs/companion-v1-plan.md) for the product
 brief and milestones.
@@ -47,7 +47,7 @@ notarization skipped. Two consequences to know before handing the `.dmg` to
 anyone.
 
 *Gatekeeper rejects it.* `spctl -a` says so, and a first launch needs
-right-click → **Open**, or `xattr -dr com.apple.quarantine /Applications/Gitarpro.app`.
+right-click → **Open**, or `xattr -dr com.apple.quarantine /Applications/Orphée.app`.
 Nothing is wrong with the build; it simply has no Developer ID behind it.
 
 *The Accessibility grant does not survive a rebuild.* An ad-hoc signature has no
@@ -71,7 +71,7 @@ Tauri notarizes and staples when all three of the second group are present, and
 prints `skipping app notarization` when they are not.
 
 > If the DMG step fails with `error running bundle_dmg.sh`, look in `/Volumes`
-> for a leftover `Gitarpro <version>` mount from an interrupted run and
+> for a leftover `Orphée <version>` mount from an interrupted run and
 > `hdiutil detach` it. The script mounts under that name and does not reuse or
 > clean up one it did not create.
 
@@ -84,7 +84,7 @@ src/
   components/ # shadcn/ui primitives — install via `pnpm dlx shadcn@latest add`
   lib/ipc.ts  # the only place that calls `invoke`
   lib/time.ts # compact locale-aware relative times
-  styles/     # Gitarpro design tokens → Tailwind v4 theme (ported from apps/desktop)
+  styles/     # Orphée design tokens → Tailwind v4 theme (ported from apps/desktop)
 src-tauri/
   src/lib.rs       # app builder, state setup, window events
   src/commands.rs  # the IPC surface
@@ -250,7 +250,7 @@ Two styling notes worth knowing before touching `styles/app.css`:
 - Opening the bundle opens the extended window: from `setup` on a cold launch,
   and from `RunEvent::Reopen` when the app is already resident and the user
   clicks it in the dock, Spotlight or Finder. Without that second path, opening
-  a running Gitarpro would appear to do nothing.
+  a running Orphée would appear to do nothing.
 - `gitarpro://adopt?hub=…&claim=…` is how the hub hands a score to this
   machine — see [`src-tauri/src/deep_link.rs`](src-tauri/src/deep_link.rs).
   macOS registers the scheme from the bundle's `Info.plist` through
@@ -261,9 +261,9 @@ Two styling notes worth knowing before touching `styles/app.css`:
   and the bundler writes `CFBundleURLTypes` from it; the checked-in
   `Info.plist` only carries `LSUIElement` and is merged over the generated one.
 - The tray draws [`icons/tray.png`](src-tauri/icons/tray.png), a black-on-alpha
-  plectrum flagged as a template so macOS recolours it for the menu bar it lands
-  in. The brand has only a logotype and `gpt` is unreadable at 16pt, so the tray
-  carries a glyph the rest of the app does not use.
+  lyre flagged as a template so macOS recolours it for the menu bar it lands in.
+  Every other icon comes from [`icons/icon.svg`](src-tauri/icons/icon.svg) through
+  `pnpm tauri icon src-tauri/icons/icon.svg`; the hub's favicon is its `icon.ico`.
 - `Space Mono` (design-system mono face) is not vendored yet; the fallback
   stack (`Fira Code`, `Courier New`) carries it. The Bauhaus faces are local.
 - Verifying sync against a real server is a manual step — see

@@ -13,7 +13,7 @@ APPLE_SIGNING_IDENTITY="-" pnpm nx bundle @gpt/companion
 open apps/companion/src-tauri/target/release/bundle/macos/
 ```
 
-Drag `Gitarpro.app` to `/Applications`, then right-click → **Open** the first
+Drag `Orphée.app` to `/Applications`, then right-click → **Open** the first
 time — it is ad-hoc signed, so Gatekeeper refuses a double-click. See the
 companion README's *Bundling* section for why.
 
@@ -105,7 +105,7 @@ Step 10 is the one that fails for reasons unrelated to the code. The grant is
 tied to the code signature, and an ad-hoc signature changes on every build, so
 a rebuilt app inherits a dead entry:
 
-**System Settings → Privacy & Security → Accessibility** — remove `Gitarpro`,
+**System Settings → Privacy & Security → Accessibility** — remove `Orphée`,
 then let the app ask again. macOS will not replace the stale entry on its own,
 and a toggle that is already on but does not work is exactly what that looks
 like.

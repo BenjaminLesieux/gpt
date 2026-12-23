@@ -24,7 +24,7 @@
 
 ---
 
-# Gitarpro: Workspace Root
+# Orphée: Workspace Root
 
 ## What this is
 
@@ -170,7 +170,7 @@ Nx plugin for Tauri, so its `project.json` targets shell out to `tauri` and
      `apps/companion/`. The config is `apps/companion/components.json`; aliases
      use `@/...`.
   4. Theme via `apps/companion/src/styles/app.css` (Tailwind v4 `@theme inline`
-     maps Gitarpro tokens onto shadcn's slots). Never override component
+     maps Orphée tokens onto shadcn's slots). Never override component
      internals — adjust the theme variables instead.
   5. Use **shadcn variant names verbatim** (`default | destructive | outline |
      secondary | ghost | link`). Do not invent `primary`/`subtle`/`danger`.
