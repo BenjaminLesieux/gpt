@@ -107,10 +107,36 @@ function frets(from: Score, edit: Edit): number[] {
   ].voices[0].beats.flatMap((beat) => beat.notes.map((note) => note.fret));
 }
 
+function parsedSample(): Score {
+  return importer.ScoreLoader.loadScoreFromBytes(new Uint8Array(sample));
+}
+
+/** alphaTab restarts its ids for every file it reads and exports by id, so a
+ *  staff taken from another copy has to be renumbered or it overwrites one. */
+function renumber(from: Score): void {
+  let id = 0;
+  for (const track of from.tracks)
+    for (const staff of track.staves)
+      for (const bar of staff.bars) {
+        bar.id = id++;
+        for (const voice of bar.voices) {
+          voice.id = id++;
+          for (const beat of voice.beats) {
+            beat.id = id++;
+            for (const note of beat.notes) note.id = id++;
+          }
+        }
+      }
+}
+
+function exported(from: Score): Buffer {
+  renumber(from);
+  from.finish(new Settings());
+  return Buffer.from(new exporter.Gp7Exporter().export(from, null));
+}
+
 function edited(...edits: Edit[]): Buffer {
-  const parsed = importer.ScoreLoader.loadScoreFromBytes(
-    new Uint8Array(sample),
-  );
+  const parsed = parsedSample();
 
   for (const edit of edits) {
     for (const beat of parsed.tracks[edit.track].staves[0].bars[edit.bar]
@@ -120,8 +146,7 @@ function edited(...edits: Edit[]): Buffer {
     }
   }
 
-  parsed.finish(new Settings());
-  return Buffer.from(new exporter.Gp7Exporter().export(parsed, null));
+  return exported(parsed);
 }
 
 /** What a bar's frets read once `edit` has been applied to the fixture. */
@@ -344,7 +369,147 @@ describe('a conflict resolved on the branch', () => {
 
     expect((await landBranch('bass-a')).json().status).toBe('landed');
     const landed = await bare('cat-file', 'blob', `${MAIN_REF}:${SCORE_ENTRY}`);
-    expect(Buffer.compare(landed.stdout as unknown as Buffer, resolved)).toBe(0);
+    expect(Buffer.compare(landed.stdout as unknown as Buffer, resolved)).toBe(
+      0,
+    );
+  });
+});
+
+describe('a change the merge cannot carry', () => {
+  async function refused(name: string, before: string) {
+    const response = await landBranch(name);
+    expect(response.statusCode).toBe(200);
+    const outcome = response.json();
+    expect(outcome).toEqual({
+      status: 'conflicts',
+      cleanBars: 0,
+      conflicts: [
+        {
+          bar: null,
+          track: null,
+          description: expect.stringContaining('cannot be combined'),
+        },
+      ],
+    });
+    expect(await mainTip()).toBe(before);
+    expect((await listed(name)).landing).toMatchObject(outcome);
+  }
+
+  function withAddedTrack(): Buffer {
+    const parsed = parsedSample();
+    const added = parsedSample().tracks[BASS.track];
+    added.name = 'Second Bass';
+    parsed.addTrack(added);
+    return exported(parsed);
+  }
+
+  /** The bass on two staves, as a piano part is written. */
+  function twoStaves(shift = 0): Buffer {
+    const parsed = parsedSample();
+    const second = parsedSample().tracks[BASS.track].staves[0];
+    for (const beat of second.bars[BASS.bar].voices[0].beats) {
+      for (const note of beat.notes) note.fret = (note.fret + shift) % 20;
+    }
+    parsed.tracks[BASS.track].addStaff(second);
+    return exported(parsed);
+  }
+
+  it('refuses a track added on the branch once main has moved', async () => {
+    await branch('second-bass', withAddedTrack());
+    const before = await version('meanwhile on main', edited(GUITAR));
+    await git('push', '--quiet', 'origin', 'main');
+
+    await refused('second-bass', before);
+  });
+
+  it('refuses a change on a second staff once main has moved', async () => {
+    await version('the bass on two staves', twoStaves());
+    await git('push', '--quiet', 'origin', 'main');
+    await branch('left-hand', twoStaves(3));
+
+    const parsed = importer.ScoreLoader.loadScoreFromBytes(
+      new Uint8Array(twoStaves()),
+    );
+    for (const beat of parsed.tracks[GUITAR.track].staves[0].bars[GUITAR.bar]
+      .voices[0].beats) {
+      for (const note of beat.notes) note.fret = (note.fret + 3) % 20;
+    }
+    const before = await version('meanwhile on main', exported(parsed));
+    await git('push', '--quiet', 'origin', 'main');
+
+    await refused('left-hand', before);
+  });
+
+  /** Every note of every staff, so a bar lost or scrambled anywhere shows. */
+  function music(from: Score) {
+    return from.tracks.map((track) => ({
+      name: track.name,
+      staves: track.staves.map((staff) =>
+        staff.bars.map((bar) =>
+          bar.voices.map((voice) =>
+            voice.beats.map((beat) => [
+              beat.duration,
+              ...beat.notes.map((note) => [note.string, note.fret]),
+            ]),
+          ),
+        ),
+      ),
+    }));
+  }
+
+  /** Main's own music with the branch's guitar bar in it, and nothing else. */
+  async function landsOver(main: Buffer) {
+    const expected = music(
+      importer.ScoreLoader.loadScoreFromBytes(new Uint8Array(main)),
+    );
+    const theirs = music(
+      importer.ScoreLoader.loadScoreFromBytes(new Uint8Array(edited(GUITAR))),
+    );
+    expected[GUITAR.track].staves[0][GUITAR.bar] =
+      theirs[GUITAR.track].staves[0][GUITAR.bar];
+
+    expect((await landBranch('guitar-fix')).json().status).toBe('landed');
+    expect(music(await mainScore())).toEqual(expected);
+  }
+
+  it('lands a branch once main has gained a track, and keeps it', async () => {
+    await branch('guitar-fix', edited(GUITAR));
+    const main = withAddedTrack();
+    await version('a second bass on main', main);
+    await git('push', '--quiet', 'origin', 'main');
+
+    await landsOver(main);
+  });
+
+  it('lands a branch once main alone has changed a second staff', async () => {
+    await version('the bass on two staves', twoStaves());
+    await git('push', '--quiet', 'origin', 'main');
+
+    const parsed = importer.ScoreLoader.loadScoreFromBytes(
+      new Uint8Array(twoStaves()),
+    );
+    for (const beat of parsed.tracks[GUITAR.track].staves[0].bars[GUITAR.bar]
+      .voices[0].beats) {
+      for (const note of beat.notes) note.fret = (note.fret + 3) % 20;
+    }
+    await branch('guitar-fix', exported(parsed));
+    const main = twoStaves(3);
+    await version('the left hand on main', main);
+    await git('push', '--quiet', 'origin', 'main');
+
+    await landsOver(main);
+  });
+
+  it('lands an added track whole when main has not moved', async () => {
+    const tip = await branch('second-bass', withAddedTrack());
+
+    expect((await landBranch('second-bass')).json()).toMatchObject({
+      status: 'landed',
+      commit: tip,
+    });
+    expect((await mainScore()).tracks.map((track) => track.name)).toContain(
+      'Second Bass',
+    );
   });
 });
 
