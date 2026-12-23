@@ -9,14 +9,14 @@ import { createRepository, repositoryPath } from './repositories';
 const run = promisify(execFile);
 
 describe('repositoryPath', () => {
-  const root = '/srv/gitarpro';
+  const root = '/srv/orphee';
 
   it('should place a repository under its account when both ids are opaque', () => {
     // Given / When
     const resolved = repositoryPath(root, 'aaaabbbbccccdddd', 'sssseeeeaaaaoooo');
 
     // Then
-    expect(resolved).toBe('/srv/gitarpro/aaaabbbbccccdddd/sssseeeeaaaaoooo.git');
+    expect(resolved).toBe('/srv/orphee/aaaabbbbccccdddd/sssseeeeaaaaoooo.git');
   });
 
   it.each([
@@ -42,7 +42,7 @@ describe('createRepository', () => {
   let root: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'gpt-repo-'));
+    root = await mkdtemp(path.join(tmpdir(), 'orphee-repo-'));
   });
 
   afterEach(async () => {

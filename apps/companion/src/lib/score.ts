@@ -7,7 +7,7 @@ import {
   type Choices,
   type Decision,
   type Score,
-} from '@gpt/gpt-core';
+} from '@orphee/score-core';
 
 type Beat = model.Beat;
 

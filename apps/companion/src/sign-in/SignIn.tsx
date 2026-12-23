@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LogIn } from 'lucide-react';
-import { Button } from '@gpt/ui/button';
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@gpt/ui/empty';
-import { Field, FieldError, FieldLabel } from '@gpt/ui/field';
-import { Input } from '@gpt/ui/input';
-import { Spinner } from '@gpt/ui/spinner';
-import { cn } from '@gpt/ui/lib/utils';
+import { Button } from '@orphee/ui/button';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@orphee/ui/empty';
+import { Field, FieldError, FieldLabel } from '@orphee/ui/field';
+import { Input } from '@orphee/ui/input';
+import { Spinner } from '@orphee/ui/spinner';
+import { cn } from '@orphee/ui/lib/utils';
 import type { Auth } from './useAuth';
 
 /** `Hub::new`'s rule, so a typo is caught before the host is asked. */

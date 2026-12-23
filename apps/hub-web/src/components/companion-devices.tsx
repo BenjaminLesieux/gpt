@@ -10,11 +10,11 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@gpt/ui/alert-dialog';
-import { Button } from '@gpt/ui/button';
-import { dateLocale, since } from '@gpt/ui/lib/time';
-import { Spinner } from '@gpt/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@gpt/ui/table';
+} from '@orphee/ui/alert-dialog';
+import { Button } from '@orphee/ui/button';
+import { dateLocale, since } from '@orphee/ui/lib/time';
+import { Spinner } from '@orphee/ui/spinner';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@orphee/ui/table';
 import { HubError, type CompanionToken } from '@/lib/api';
 import { companionTokensQuery, useRevokeCompanionToken } from '@/lib/queries';
 
@@ -44,7 +44,7 @@ export function CompanionDevices() {
               <TableHead className={HEAD}>{t('devices.columns.device')}</TableHead>
               <TableHead className={`${HEAD} w-[190px]`}>{t('devices.columns.lastSeen')}</TableHead>
               <TableHead className={`${HEAD} w-[140px]`}>
-                <span className="sr-only">{t('scores.columns.actions')}</span>
+                <span className="sr-only">{t('songs.columns.actions')}</span>
               </TableHead>
             </TableRow>
           </TableHeader>

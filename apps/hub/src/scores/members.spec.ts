@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { addBandMember, createBand } from '../bands/bands';
 import { migrateToLatest, openDatabase } from '../db/client';
 import type { HubDatabase, HubDatabaseHandle } from '../db/client';
-import { accounts, bands, scores } from '../db/schema';
+import { accounts, bands, scores, songs } from '../db/schema';
 import { newId } from '../ids';
 import { listMemberScores, readMemberScore } from './members';
 
@@ -22,10 +22,12 @@ function anAccount(db: HubDatabase, email: string): string {
   return id;
 }
 
-/** A score row in a band, and nothing else. */
+/** A song and its score row in a band, and nothing else. */
 function aScoreRow(db: HubDatabase, bandId: string, name: string, createdAt = new Date()): string {
   const id = newId();
-  db.insert(scores).values({ id, bandId, name, createdAt }).run();
+  const songId = newId();
+  db.insert(songs).values({ id: songId, bandId, name, createdAt }).run();
+  db.insert(scores).values({ id, bandId, songId, createdAt }).run();
   return id;
 }
 

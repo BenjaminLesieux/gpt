@@ -1,7 +1,7 @@
 //! A branch and main that both changed the same bars.
 //!
 //! Nothing here understands a score: the window merges, and this hands it the
-//! versions to merge and commits what it made of them. See ADR 0015.
+//! versions to merge and commits what it made of them. See ADR 0016.
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -15,7 +15,7 @@ use crate::normalize::{is_intact, normalize_gp};
 use crate::remote::{self, remote_ref, SyncState};
 use crate::state::AppState;
 
-const SIDECAR: &str = "gitarpro-choices.json";
+const SIDECAR: &str = "orphee-choices.json";
 
 /// `ours` is main's side, as in the merge.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

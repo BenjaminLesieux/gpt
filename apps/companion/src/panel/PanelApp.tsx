@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/lib/theme';
 import { useTranslation } from 'react-i18next';
 import { CircleAlert, Maximize2, X } from 'lucide-react';
-import { cn } from '@gpt/ui/lib/utils';
-import { Button } from '@gpt/ui/button';
+import { cn } from '@orphee/ui/lib/utils';
+import { Button } from '@orphee/ui/button';
 import { hidePanel, openExtendedWindow } from '@/lib/ipc';
 import { isMac } from '@/lib/platform';
 import { SignIn } from '@/sign-in/SignIn';
@@ -74,12 +74,7 @@ export function PanelApp() {
   return (
     <PanelShell ref={card}>
       <PanelHeader>
-        <span className="flex items-center gap-2" data-tauri-drag-region>
-          <PanelMark />
-          <span className="text-xs font-bold tracking-widest text-muted-foreground uppercase" data-tauri-drag-region>
-            {t('panel.title')}
-          </span>
-        </span>
+        <PanelMark />
         {/* Nothing is watched while signed out. */}
         <WatchIndicator count={signedIn ? session.files.length : 0} />
       </PanelHeader>

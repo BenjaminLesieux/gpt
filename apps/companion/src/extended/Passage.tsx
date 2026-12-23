@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { AlphaTab, useAlphaTabApi, usePlayback, useScore } from '@gpt/alphatab-react';
-import { Skeleton } from '@gpt/ui/skeleton';
-import { useScorePalette } from '@gpt/ui/score/palette';
+import { AlphaTab, useAlphaTabApi, usePlayback, useScore } from '@orphee/alphatab-react';
+import { Skeleton } from '@orphee/ui/skeleton';
+import { useScorePalette } from '@orphee/ui/score/palette';
 import { cutLinksBefore } from '@/lib/score';
 
 interface PassageProps {

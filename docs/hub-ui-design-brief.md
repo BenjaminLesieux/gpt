@@ -1,4 +1,4 @@
-# Gitarpro Hub — UI design brief
+# Orphée Hub — UI design brief
 
 A self-contained prompt for Claude Design. It assumes no access to this
 repository: everything the designer needs — product, screens, states, copy
@@ -18,7 +18,7 @@ rules and brand tokens — is below. Paste it whole.
 
 ### What this is
 
-**Gitarpro** is version control for Guitar Pro scores — git for musicians. A
+**Orphée** is version control for Guitar Pro scores — git for musicians. A
 musician works in Guitar Pro (a desktop notation app that is not extensible),
 and a resident **companion** app on their Mac watches the file: every save is a
 silent snapshot, a global hotkey opens a small panel where they type a message
@@ -210,8 +210,8 @@ typeface, which you will not have. Substitute **Space Grotesk** (Google Fonts)
 monospace because the user has to read and compare them character by
 character.
 
-The wordmark is a text logotype: `gpt` in monospace, with the `t` in the
-accent.
+The wordmark is a text logotype: a lyre, then `Orphée` in monospace, with
+the `é` in the accent.
 
 ### Constraints from the build
 

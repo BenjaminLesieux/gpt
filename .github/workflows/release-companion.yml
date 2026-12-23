@@ -76,8 +76,8 @@ jobs:
             --target universal-apple-darwin
             --config src-tauri/tauri.release.conf.json
           tagName: ${{ github.ref_name }}
-          releaseName: Gitarpro companion ${{ github.ref_name }}
-          releaseBody: Install once (the .dmg on macOS, the -setup.exe on Windows); Gitarpro updates itself from then on.
+          releaseName: Orphée companion ${{ github.ref_name }}
+          releaseBody: Install once (the .dmg on macOS, the -setup.exe on Windows); Orphée updates itself from then on.
           releaseDraft: false
 
   # After macOS, not beside it: tauri-action merges its platform into the
@@ -118,8 +118,8 @@ jobs:
           tauriScript: pnpm tauri
           args: --config src-tauri/tauri.release.conf.json
           tagName: ${{ github.ref_name }}
-          releaseName: Gitarpro companion ${{ github.ref_name }}
-          releaseBody: Install once (the .dmg on macOS, the -setup.exe on Windows); Gitarpro updates itself from then on.
+          releaseName: Orphée companion ${{ github.ref_name }}
+          releaseBody: Install once (the .dmg on macOS, the -setup.exe on Windows); Orphée updates itself from then on.
           releaseDraft: false
 
   # Last, and only once every platform is in: a feed missing one would leave

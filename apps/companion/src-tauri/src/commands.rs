@@ -435,7 +435,7 @@ pub async fn pick_and_adopt_remote(
     adopt_remote(app, path, url, auth, token).await.map(Some)
 }
 
-/// What a `gitarpro://` link is about, before anything is spent.
+/// What a `orphee://` link is about, before anything is spent.
 ///
 /// The name comes back from the hub rather than out of the link, so a crafted
 /// link cannot say *Blackbird* and deliver something else — which is the
@@ -508,7 +508,7 @@ fn on_hub(state: &AppState, id: &str) -> Result<(TrackedFile, hub::Hub, String, 
 
 /// From the panel to the extended window, with main as the hub has it now: the
 /// landing that found the conflicts was judged against a main this machine may
-/// not have fetched. Arrives the way a `gitarpro://open` link does.
+/// not have fetched. Arrives the way a `orphee://open` link does.
 #[tauri::command]
 pub async fn show_conflicts(app: AppHandle, id: String) -> Result<()> {
     fetch_remote(app.clone(), id.clone()).await?;
@@ -519,7 +519,7 @@ pub async fn show_conflicts(app: AppHandle, id: String) -> Result<()> {
     let opener = app.clone();
     app.run_on_main_thread(move || {
         if let Err(err) = crate::window::open_extended(&opener) {
-            eprintln!("[gitarpro] could not open the window for a conflict: {err}");
+            eprintln!("[orphee] could not open the window for a conflict: {err}");
         }
     })?;
     events::branch_opened(&app, id, file.branch);
@@ -720,7 +720,7 @@ mod tests {
         let score = dir.path().join("riff.gp");
         let fixture = std::fs::read(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../../packages/gpt-core/src/__fixtures__/sample.gp"
+            "/../../../packages/score-core/src/__fixtures__/sample.gp"
         ))
         .unwrap();
         std::fs::write(&score, &fixture).unwrap();

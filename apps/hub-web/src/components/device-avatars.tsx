@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@gpt/ui/avatar';
-import { dateLocale, since } from '@gpt/ui/lib/time';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@gpt/ui/tooltip';
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@orphee/ui/avatar';
+import { dateLocale, since } from '@orphee/ui/lib/time';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@orphee/ui/tooltip';
 import type { ScoreToken } from '@/lib/api';
 
 /**
  * The machines a score is actually on, as one square each.
  *
  * The distinction this component exists to hold: a `ScoreToken` is a
- * credential that was *issued*, and `POST /scores` issues one inline with the
+ * credential that was *issued*, and `POST /songs/:id/score` issues one inline with the
  * score row. Rendering the token list straight out therefore claimed every
  * score was on a computer from the moment it was named. Only `lastUsedAt`
  * says a machine ever answered, so only that is drawn.

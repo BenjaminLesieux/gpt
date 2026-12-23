@@ -5,7 +5,7 @@
 //! signing in — spending a sign-in code, and asking whose token this is; and,
 //! signed in, listing the account's scores and minting a token for one.
 //!
-//! The origin is not ours. It arrives in a `gitarpro://` link, which is to
+//! The origin is not ours. It arrives in a `orphee://` link, which is to
 //! say it arrives from whatever put that link in front of the user — so it is
 //! checked here rather than trusted, and the confirmation dialog shows it
 //! before anything is fetched. The blast radius of a lie is "you adopted a
@@ -338,7 +338,7 @@ impl Hub {
     }
 
     /// Spends a sign-in code. The verifier is what makes a code lifted off the
-    /// `gitarpro://` link worthless to whoever lifted it.
+    /// `orphee://` link worthless to whoever lifted it.
     pub async fn redeem_code(
         &self,
         code: &str,
@@ -450,7 +450,7 @@ async fn read<T: serde::de::DeserializeOwned>(response: reqwest::Response) -> Re
     serde_json::from_slice(&body).map_err(|_| {
         Error::Hub(
             "unexpected_response".to_owned(),
-            "That address answered, but not like a Gitarpro hub.".to_owned(),
+            "That address answered, but not like an Orphée hub.".to_owned(),
         )
     })
 }

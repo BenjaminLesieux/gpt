@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -9,9 +9,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@gpt/ui/dialog';
-import { Input } from '@gpt/ui/input';
-import { dateLocale, until } from '@gpt/ui/lib/time';
+} from '@orphee/ui/dialog';
+import { Input } from '@orphee/ui/input';
+import { dateLocale, until } from '@orphee/ui/lib/time';
 import { CopyButton } from '@/components/copy-button';
 import { HubError, type BandInvite } from '@/lib/api';
 import { inviteLink } from '@/lib/invite-link';

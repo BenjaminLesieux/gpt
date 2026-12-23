@@ -56,7 +56,7 @@ pub fn push_status_changed(app: &AppHandle, id: &str, status: PushStatus) {
     );
 }
 
-/// A `gitarpro://` link reached this machine. Carries no credential: the
+/// A `orphee://` link reached this machine. Carries no credential: the
 /// window shows a confirmation and the redemption happens back in Rust.
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -80,7 +80,7 @@ pub fn update_ready(app: &AppHandle, version: &str) {
     let _ = app.emit(UPDATE_READY, version);
 }
 
-/// What a `gitarpro://open` link came to: `id` is the tracked file now on
+/// What a `orphee://open` link came to: `id` is the tracked file now on
 /// `branch`, `None` with no `error` means this machine does not have the score.
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]

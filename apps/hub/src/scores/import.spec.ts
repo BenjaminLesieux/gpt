@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -23,7 +24,7 @@ const FIXTURE = path.join(
   '..',
   '..',
   'packages',
-  'gpt-core',
+  'score-core',
   'src',
   '__fixtures__',
   'sample.gp'
@@ -38,12 +39,7 @@ let session: string;
 let sample: Buffer;
 
 async function createScore(name = 'Bridge rewrite'): Promise<LightMyRequestResponse> {
-  return server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name },
-    cookies: { [SESSION_COOKIE]: session },
-  });
+  return createSongWithScore(server, session, name);
 }
 
 function importScore(
@@ -64,7 +60,7 @@ function importScore(
 
 beforeEach(async () => {
   sample = await readFile(FIXTURE);
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-import-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-import-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);

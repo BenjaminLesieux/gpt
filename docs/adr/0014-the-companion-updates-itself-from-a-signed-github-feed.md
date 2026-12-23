@@ -51,14 +51,14 @@ knows whether now is a good moment, so nothing restarts on its own.
 - **First install fights Gatekeeper.** An ad-hoc signature is not a Developer
   ID, so macOS refuses the first launch of a downloaded copy. Bandmates open it
   once through *System Settings → Privacy & Security → Open Anyway* (or
-  `xattr -dr com.apple.quarantine /Applications/Gitarpro.app`). Updates are
+  `xattr -dr com.apple.quarantine /Applications/Orphée.app`). Updates are
   downloaded by the app, not a browser, so they carry no quarantine and do not
   ask again.
 - **Accessibility is re-asked after every update.** macOS ties the grant to the
   code signature's designated requirement, and an ad-hoc signature's
   requirement is the binary's own hash (`codesign -d -r-` prints
   `cdhash H"…"`). Every update has a new hash, so Guitar Pro binding goes blind
-  until the user allows Gitarpro again. Everything else keeps working.
+  until the user allows Orphée again. Everything else keeps working.
 - **First install on Windows meets SmartScreen.** An unsigned installer
   downloaded by a browser gets *Windows protected your PC*; *More info → Run
   anyway* gets past it once. Updates are downloaded by the app, carry no

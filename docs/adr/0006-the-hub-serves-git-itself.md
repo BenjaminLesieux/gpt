@@ -45,7 +45,7 @@ and refuses anything the presented token does not own.
 
 ## Why still git
 
-The versioning model is not what earns it — `gpt-core` diffs AlphaTab models,
+The versioning model is not what earns it — `score-core` diffs AlphaTab models,
 never git objects, and `companion` touches a deliberately tiny slice of libgit2:
 blobs, a one-entry tree, a commit per version, two ref namespaces, an
 ahead/behind check, and push/fetch.

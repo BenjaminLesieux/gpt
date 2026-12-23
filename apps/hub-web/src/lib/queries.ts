@@ -3,22 +3,25 @@ import {
   queryOptions,
   useMutation,
   useQueryClient,
+  type QueryClient,
 } from '@tanstack/react-query';
-import { api, HubError, type CreatedScore } from './api';
+import { api, HubError, type CreatedScore, type Song } from './api';
+import i18n from './i18n';
 
 /**
- * The import leg failed after the score was already made. It carries the
- * score so a retry can go to the one that exists rather than making a second,
- * and so the credentials it minted are not lost with the error — they were
- * shown nowhere yet, and the server keeps no copy.
+ * Saving stopped partway. It carries what was already made so a retry goes on
+ * from there rather than making a second one, and so the credentials the score
+ * minted are not lost with the error — they were shown nowhere yet, and the
+ * server keeps no copy.
  */
-export class ImportFailed extends Error {
+export class HalfMade extends Error {
   constructor(
-    readonly score: CreatedScore,
+    readonly song: Song,
+    readonly score: CreatedScore | null,
     cause: unknown
   ) {
-    super(cause instanceof Error ? cause.message : 'The file could not be imported.', { cause });
-    this.name = 'ImportFailed';
+    super(cause instanceof HubError ? cause.message : i18n.t('common.genericError'), { cause });
+    this.name = 'HalfMade';
   }
 }
 
@@ -87,57 +90,80 @@ export function useLogout() {
   });
 }
 
-export function useCreateScore(bandId: string, onCreated: (score: CreatedScore) => void) {
+/** A song's name is on its row, on its page and on its score. */
+function refreshSongs(queryClient: QueryClient) {
+  return Promise.all(
+    [['songs'], scoresQuery.queryKey, ['score']].map((queryKey) =>
+      queryClient.invalidateQueries({ queryKey })
+    )
+  );
+}
+
+/** Under `songs`, so one invalidation reaches the lists and the pages. */
+export function bandSongsQuery(bandId: string) {
+  return queryOptions({
+    queryKey: ['songs', 'band', bandId],
+    queryFn: () => api.listSongs(bandId),
+    retry: (attempt, error) => !(error instanceof HubError && error.isSignedOut) && attempt < 2,
+  });
+}
+
+export function songQuery(id: string) {
+  return queryOptions({
+    queryKey: ['songs', 'song', id],
+    queryFn: () => api.readSong(id),
+    retry: (attempt, error) => !(error instanceof HubError && error.isSignedOut) && attempt < 2,
+  });
+}
+
+export function useRenameSong() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (name: string) => api.createScore(bandId, name),
-    onSuccess: async (score) => {
-      await queryClient.invalidateQueries({ queryKey: scoresQuery.queryKey });
-      onCreated(score);
-    },
+    mutationFn: ({ id, name }: { id: string; name: string }) => api.renameSong(id, name),
+    onSuccess: () => refreshSongs(queryClient),
   });
+}
+
+export interface SongToSave {
+  bandId: string;
+  name: string;
+  file: File | null;
+  /** The song, once there is one: from its own page, or from a failed attempt. */
+  song?: Song;
+  /** The score, once there is one: only its file is missing. */
+  score?: CreatedScore;
 }
 
 /**
- * Importing is two calls, and the seam between them is real: the score can
- * exist with no version in it. That is not a broken state — it is exactly
- * what `Create score` produces on its own — so the recovery is to send the
- * file again at the score already made, never to make another.
+ * Up to three calls — song, score, import — and the seams between them are
+ * real: a song can have no score, and a score can have no version. Neither is
+ * broken, so the recovery is to go on from what is there, never to start over.
+ *
+ * A new song gets a score only if it came with a file. A song that is already
+ * there is being given one, with a file or without.
  */
-export function useImportScore(bandId: string, onImported: (score: CreatedScore) => void) {
+export function useSaveSong(onSaved: (score: CreatedScore | null) => void | Promise<void>) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ name, file }: { name: string; file: File }) => {
-      const created = await api.createScore(bandId, name);
-      try {
-        await api.importScore(created.id, file);
-      } catch (cause) {
-        throw new ImportFailed(created, cause);
-      }
-      return created;
-    },
-    onSuccess: async (score) => {
-      await queryClient.invalidateQueries({ queryKey: scoresQuery.queryKey });
-      onImported(score);
-    },
-    // A failed import still left a score behind, so the list is stale either
-    // way — the row is there whether or not the music reached it.
-    onError: () => queryClient.invalidateQueries({ queryKey: scoresQuery.queryKey }),
-  });
-}
+    mutationFn: async ({ bandId, name, file, ...made }: SongToSave) => {
+      const song = made.song ?? (await api.createSong(bandId, name));
+      if (!made.song && !file) return null;
 
-/** The retry, once a score exists and only its file is missing. */
-export function useRetryImport(onImported: (score: CreatedScore) => void) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ score, file }: { score: CreatedScore; file: File }) => {
-      await api.importScore(score.id, file);
-      return score;
+      let score = made.score ?? null;
+      try {
+        score ??= await api.addScore(song.id);
+        if (file) await api.importScore(score.id, file);
+        return score;
+      } catch (cause) {
+        throw new HalfMade(song, score, cause);
+      }
     },
     onSuccess: async (score) => {
-      await queryClient.invalidateQueries({ queryKey: scoresQuery.queryKey });
-      onImported(score);
+      await refreshSongs(queryClient);
+      await onSaved(score);
     },
+    // A failure may still have left a song or a score behind.
+    onError: () => refreshSongs(queryClient),
   });
 }
 
@@ -153,7 +179,7 @@ export function useCloneClaim() {
 /**
  * Mints a token for a score that already exists, and shows it. Two buttons
  * call this — *Finish setup* on a score whose creation half-failed, and
- * *Show the values instead* when the `gitarpro://` link reached nothing —
+ * *Show the values instead* when the `orphee://` link reached nothing —
  * which is why the page holds two instances of it: one pending spinner each.
  */
 export function useMintToken(onMinted: (score: CreatedScore) => void) {

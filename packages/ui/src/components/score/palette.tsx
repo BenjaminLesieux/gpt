@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react';
-import type { ScorePalette } from '@gpt/alphatab-react';
-import { instrumentOf } from '@gpt/gpt-core';
+import type { ScorePalette } from '@orphee/alphatab-react';
+import { instrumentOf } from '@orphee/score-core';
 
 /**
  * The theme on <html data-theme>, as a store: alphaTab paints into SVG and

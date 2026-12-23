@@ -101,7 +101,7 @@ pub fn start(app: AppHandle) {
         std::thread::sleep(TICK);
         for path in app.state::<AppState>().watcher.take_due() {
             if let Err(err) = snapshot(&app, &path) {
-                eprintln!("[gitarpro] snapshot of {} failed: {err}", path.display());
+                eprintln!("[orphee] snapshot of {} failed: {err}", path.display());
             }
         }
     });

@@ -105,7 +105,7 @@ export async function readHistory(
 
   const refs = await readBranches(repository);
 
-  // An unborn ref is the ordinary state of a score between `POST /scores` and
+  // An unborn ref is the ordinary state of a score between `POST /songs/:id/score` and
   // the first push, not a fault. `git log` exits non-zero on it, so asking
   // for-each-ref first means the empty history costs one call and no throw.
   if (refs.length === 0) {
@@ -301,6 +301,7 @@ async function mergeBase(repository: string, name: string): Promise<string | nul
     .catch(() => null);
 }
 
+// The product's old name, kept: it is matched against commits already written.
 const PLACEHOLDER_EMAIL = 'companion@gitarpro.app';
 
 function parseLog(out: string): Version[] {

@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -22,7 +23,7 @@ let gitRoot: string;
 let session: string;
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-claims-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-claims-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);
@@ -53,12 +54,7 @@ afterEach(async () => {
 });
 
 async function createScore(name = 'Blackbird'): Promise<{ id: string; token: string }> {
-  const created = await server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name },
-    cookies: { [SESSION_COOKIE]: session },
-  });
+  const created = await createSongWithScore(server, session, name);
   return created.json();
 }
 
@@ -104,7 +100,7 @@ describe('POST /scores/:id/clone-claims', () => {
     const body = response.json();
     expect(body.code).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(body.scoreName).toBe('Blackbird');
-    // The value that ends up in a gitarpro:// URL is a claim and nothing else.
+    // The value that ends up in a orphee:// URL is a claim and nothing else.
     expect(body).not.toHaveProperty('token');
     expect(body).not.toHaveProperty('url');
     expect(new Date(body.expiresAt).getTime() - Date.now()).toBeLessThanOrEqual(CLAIM_TTL_MS);

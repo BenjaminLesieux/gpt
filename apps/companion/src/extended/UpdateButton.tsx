@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RotateCw } from 'lucide-react';
-import { Button } from '@gpt/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@gpt/ui/tooltip';
+import { Button } from '@orphee/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@orphee/ui/tooltip';
 import { onUpdateReady, restartToUpdate, updateReady } from '@/lib/ipc';
 
 /** Shown only once a new version is downloaded. Never restarts on its own. */

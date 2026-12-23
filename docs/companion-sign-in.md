@@ -10,9 +10,9 @@ companion                     browser                         hub
 ─────────                     ───────                         ───
 verifier, challenge, state
 open /connect?challenge&state&device ──►  signed in? (session cookie)
-                              "Connect Gitarpro on <device>?"
+                              "Connect Orphée on <device>?"
                               [Connect] ── POST /companion/codes ──►  mint code
-                              ◄── gitarpro://signed-in?hub&code&state
+                              ◄── orphee://signed-in?hub&code&state
 state matches?
 POST /companion/tokens {code, verifier, device} ───────────────────►  spend code,
 ◄────────────────────────────────────── {token, email} ─────────────  check PKCE,
@@ -53,7 +53,7 @@ history shows nothing rather than *CO* for versions made before this.
 - **`/connect`** — a page, not an API route. Signed out, it goes through the
   existing sign-in and comes back. Signed in, it names the device from the
   query and asks once. **Connect** posts for a code and navigates to the
-  `gitarpro://` link; the page then says *you can close this tab*.
+  `orphee://` link; the page then says *you can close this tab*.
 - **Devices** — a signed-in companion appears with the machines already listed
   on a score, with a revoke action.
 
@@ -102,12 +102,12 @@ versions to fix their author — the hub has seen those ids.
 
 ## Order
 
-1. **[#30](https://github.com/BenjaminLesieux/gpt/issues/30) `feat(hub): a companion can sign in`** — tables, migration, routes,
+1. **[#30](https://github.com/BenjaminLesieux/orphee/issues/30) `feat(hub): a companion can sign in`** — tables, migration, routes,
    PKCE. Race test on the code, like `claims.spec.ts`.
-2. **[#31](https://github.com/BenjaminLesieux/gpt/issues/31) `feat(hub-web): connect a companion`** — `/connect`, devices, revoke.
-3. **[#32](https://github.com/BenjaminLesieux/gpt/issues/32) `feat(companion): sign in through the browser`** — Rust flow, deep link,
+2. **[#31](https://github.com/BenjaminLesieux/orphee/issues/31) `feat(hub-web): connect a companion`** — `/connect`, devices, revoke.
+3. **[#32](https://github.com/BenjaminLesieux/orphee/issues/32) `feat(companion): sign in through the browser`** — Rust flow, deep link,
    keychain, the sign-in screen, the watcher gated.
-4. **[#33](https://github.com/BenjaminLesieux/gpt/issues/33) `feat(companion): sign versions as you`** — commit signature from the
+4. **[#33](https://github.com/BenjaminLesieux/orphee/issues/33) `feat(companion): sign versions as you`** — commit signature from the
    account; the hub stops showing *CO*.
-5. **[#34](https://github.com/BenjaminLesieux/gpt/issues/34) `feat(companion): pick a score instead of pasting it`** — list and adopt
+5. **[#34](https://github.com/BenjaminLesieux/orphee/issues/34) `feat(companion): pick a score instead of pasting it`** — list and adopt
    through the companion token.

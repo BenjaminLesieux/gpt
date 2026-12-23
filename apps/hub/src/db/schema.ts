@@ -72,6 +72,32 @@ export const bandMembers = sqliteTable(
   ]
 );
 
+/**
+ * A piece of music the band is working on, whether or not anyone has tabbed
+ * it: a phone recording from rehearsal is already a song (ADR 0012). It never
+ * changes band.
+ */
+export const songs = sqliteTable(
+  'songs',
+  {
+    id: text('id').primaryKey(),
+    bandId: text('band_id')
+      .notNull()
+      .references(() => bands.id, { onDelete: 'cascade' }),
+    /** What the musician typed, and what its score is called too. It never
+     * reaches a URL or a path. */
+    name: text('name').notNull(),
+    /** How far along it is. Set by the band, never inferred. */
+    stage: text('stage', { enum: ['idea', 'writing', 'arranging', 'rehearsing', 'finished'] })
+      .notNull()
+      .default('idea'),
+    /** Null unless the band has given up on it altogether. */
+    shelvedAt: integer('shelved_at', { mode: 'timestamp_ms' }),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+  },
+  (table) => [index('songs_band_id_idx').on(table.bandId)]
+);
+
 export const scores = sqliteTable(
   'scores',
   {
@@ -80,12 +106,16 @@ export const scores = sqliteTable(
     /**
      * The band that owns it, and the repository's first path segment —
      * `<band>/<score>.git`. A score never changes band, so the path never moves.
+     * Derivable from the song, and kept here because every git request reads it.
      */
     bandId: text('band_id')
       .notNull()
       .references(() => bands.id, { onDelete: 'cascade' }),
-    /** What the musician typed. It never reaches a URL or a path. */
-    name: text('name').notNull(),
+    /** The song this is the score of. Unique: a song has at most one. */
+    songId: text('song_id')
+      .notNull()
+      .unique()
+      .references(() => songs.id, { onDelete: 'cascade' }),
     createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
   },
   (table) => [index('scores_band_id_idx').on(table.bandId)]
@@ -119,7 +149,7 @@ export const scoreTokens = sqliteTable(
     /**
      * When this credential last authenticated anything at all — a fetch, a
      * push, a probe. Null means minted and never used, which is the state a
-     * score sits in between `POST /scores` and the app first running: issuing
+     * score sits in between `POST /songs/:id/score` and the app first running: issuing
      * a token says nothing about whether a machine has it.
      */
     lastUsedAt: integer('last_used_at', { mode: 'timestamp_ms' }),
@@ -159,7 +189,7 @@ export const cloneClaims = sqliteTable(
       .references(() => scores.id, { onDelete: 'cascade' }),
     /**
      * The member who pressed Clone. Redemption carries no session — the app
-     * on the far end of the `gitarpro://` link has no account of its own — so
+     * on the far end of the `orphee://` link has no account of its own — so
      * without this the token it mints could only ever be attributed to the
      * owner, which for a shared score is the wrong person.
      */
@@ -378,6 +408,7 @@ export const companionTokens = sqliteTable(
 export type Account = typeof accounts.$inferSelect;
 export type Session = typeof sessions.$inferSelect;
 export type Score = typeof scores.$inferSelect;
+export type Song = typeof songs.$inferSelect;
 export type Band = typeof bands.$inferSelect;
 export type BandMember = typeof bandMembers.$inferSelect;
 export type ScoreToken = typeof scoreTokens.$inferSelect;

@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeftRight, ChevronDown, CloudDownload, FilePlus2, GitMerge, RotateCcw, X } from 'lucide-react';
-import { undecided } from '@gpt/gpt-core';
-import { Button } from '@gpt/ui/button';
-import { Logotype } from '@gpt/ui/score/logotype';
+import { undecided } from '@orphee/score-core';
+import { Button } from '@orphee/ui/button';
+import { Logotype } from '@orphee/ui/score/logotype';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@gpt/ui/dropdown-menu';
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@gpt/ui/empty';
-import { TooltipProvider } from '@gpt/ui/tooltip';
+} from '@orphee/ui/dropdown-menu';
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@orphee/ui/empty';
+import { TooltipProvider } from '@orphee/ui/tooltip';
 import {
   onClaimArrived,
   onScoreLinkOpened,
@@ -20,8 +20,8 @@ import {
   type TrackedFile,
   type Version,
 } from '@/lib/ipc';
-import { dateLocale, formatRelative } from '@gpt/ui/lib/time';
-import { cn } from '@gpt/ui/lib/utils';
+import { dateLocale, formatRelative } from '@orphee/ui/lib/time';
+import { cn } from '@orphee/ui/lib/utils';
 import { isMac } from '@/lib/platform';
 import { SignIn } from '@/sign-in/SignIn';
 import { useAuth } from '@/sign-in/useAuth';
@@ -61,7 +61,7 @@ export function ExtendedApp() {
   const [restoring, setRestoring] = useState<Version | null>(null);
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [adoptOpen, setAdoptOpen] = useState(false);
-  // A score the hub is offering. Set by a `gitarpro://` link, which can arrive
+  // A score the hub is offering. Set by a `orphee://` link, which can arrive
   // at any moment — including the one that launched the window.
   const [claim, setClaim] = useState<ClaimArrivedEvent | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -98,7 +98,7 @@ export function ExtendedApp() {
     return () => void unlisten.then((stop) => stop());
   }, []);
 
-  // A `gitarpro://open` link the host has already acted on: the score is on
+  // A `orphee://open` link the host has already acted on: the score is on
   // its branch, or is not on this machine.
   const { select: selectFile } = library;
   const { reload } = history;

@@ -242,7 +242,7 @@ does not fork them.
 
 # 4. What this costs, in order
 
-One issue per commit, milestone [**Band lifecycle**](https://github.com/BenjaminLesieux/gpt/milestone/7). Each hub commit ships with
+One issue per commit, milestone [**Band lifecycle**](https://github.com/BenjaminLesieux/orphee/milestone/7). Each hub commit ships with
 its tests; each web commit with its en and fr strings.
 
 1. #39 `feat(hub): a band owns its scores` — decisions 1–3. `bands`,

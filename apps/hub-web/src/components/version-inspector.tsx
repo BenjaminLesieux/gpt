@@ -1,11 +1,11 @@
 import { Suspense, lazy } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
-import { Separator } from '@gpt/ui/separator';
+import { Button } from '@orphee/ui/button';
+import { Separator } from '@orphee/ui/separator';
 import { versionScoreUrl, type Version } from '@/lib/api';
-import { clock, dateLocale, dayLabel } from '@gpt/ui/lib/time';
-import { initials, shortId } from '@gpt/ui/score/history';
+import { clock, dateLocale, dayLabel } from '@orphee/ui/lib/time';
+import { initials, shortId } from '@orphee/ui/score/history';
 
 /**
  * alphaTab is most of a megabyte gzipped and nothing needs it until someone
@@ -14,7 +14,7 @@ import { initials, shortId } from '@gpt/ui/score/history';
  * glance and leave.
  */
 const ScorePlayer = lazy(() =>
-  import('@gpt/ui/score/player').then((module) => ({
+  import('@orphee/ui/score/player').then((module) => ({
     default: module.ScorePlayer,
   })),
 );

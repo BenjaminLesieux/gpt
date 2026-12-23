@@ -1,21 +1,21 @@
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Outlet, createRoute, redirect, useParams } from '@tanstack/react-router';
-import { TooltipProvider } from '@gpt/ui/tooltip';
+import { TooltipProvider } from '@orphee/ui/tooltip';
 import { Header } from '@/components/header';
 import type { Band } from '@/lib/api';
 import { pickBand, rememberBand } from '@/lib/current-band';
-import { accountQuery, bandsQuery, scoreQuery, useLogout } from '@/lib/queries';
+import { accountQuery, bandsQuery, songQuery, useLogout } from '@/lib/queries';
 import { rootRoute, type RouterContext } from './root';
 
 /**
- * The band on screen: the one in the URL, the one that owns the score in the
+ * The band on screen: the one in the URL, the one that owns the song in the
  * URL, or — on a page that belongs to neither — the last one looked at.
  */
 function useCurrentBand(bands: Band[]): Band | undefined {
-  const { bandId, scoreId } = useParams({ strict: false });
-  const score = useQuery({ ...scoreQuery(scoreId ?? ''), enabled: scoreId !== undefined });
-  const shown = bandId ?? score.data?.band.id;
+  const { bandId, songId } = useParams({ strict: false });
+  const song = useQuery({ ...songQuery(songId ?? ''), enabled: songId !== undefined });
+  const shown = bandId ?? song.data?.bandId;
   const band = bands.find(({ id }) => id === shown) ?? pickBand(bands);
 
   useEffect(() => {

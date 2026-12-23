@@ -21,7 +21,7 @@ pub fn open_extended(app: &AppHandle) -> tauri::Result<()> {
         crate::EXTENDED_LABEL,
         WebviewUrl::App("extended.html".into()),
     )
-    .title("Gitarpro")
+    .title("Orphée")
     .inner_size(1100.0, 760.0)
     .min_inner_size(720.0, 480.0)
     .resizable(true)
@@ -62,7 +62,7 @@ fn show_in_dock(app: &AppHandle, visible: bool) {
     };
 
     if let Err(err) = app.set_activation_policy(policy) {
-        eprintln!("[gitarpro] could not change the activation policy: {err}");
+        eprintln!("[orphee] could not change the activation policy: {err}");
     }
 }
 

@@ -2,10 +2,10 @@
 
 [ADR 0006](0006-the-hub-serves-git-itself.md) made the hub a git server that
 knows nothing about music: one route proxying `git-http-backend`, a token
-check, and bytes in and out. `gpt-core` diffs AlphaTab models and lives
+check, and bytes in and out. `score-core` diffs AlphaTab models and lives
 entirely on the companion side.
 
-That stops. The hub takes a dependency on `@gpt/gpt-core` and, through it,
+That stops. The hub takes a dependency on `@orphee/score-core` and, through it,
 `@coderline/alphatab`, and it reads the `.gp` blobs in the repositories it
 serves — to say what a branch changed, and to merge one into another.
 
@@ -15,7 +15,7 @@ Because a merge has to happen *somewhere*, and every other somewhere is worse.
 
 A `.gp` is a single binary blob at the tree root (`score.gp`, see
 `git/versions.ts`). Git can never merge it — there is no text to three-way. The
-only merge that exists is `mergeScores` in `gpt-core`, which is note-level, and
+only merge that exists is `mergeScores` in `score-core`, which is note-level, and
 which needs a parsed AlphaTab model on both sides plus their common ancestor.
 
 So either the hub can do that, or accepting a branch on the web is a button
@@ -24,7 +24,7 @@ That is not a feature, it is a to-do list.
 
 ## The fact that made it cheap
 
-`packages/gpt-core/vite.config.mts` sets `environment: 'node'`, and
+`packages/score-core/vite.config.mts` sets `environment: 'node'`, and
 `diff.integration.spec.ts` parses a real four-track, 36-bar `.gp` through
 `importer.ScoreLoader.loadScoreFromBytes` — under Node, in CI, today.
 
@@ -62,7 +62,7 @@ imports.
 
 ## Why not in the browser
 
-`hub-web` depends on neither `gpt-core` nor AlphaTab and stays a small app that
+`hub-web` depends on neither `score-core` nor AlphaTab and stays a small app that
 renders lists. Pulling a notation engine into it to compute a merge would put
 the decision on whichever laptop happened to open the page, over a score it
 would first have to download in full.

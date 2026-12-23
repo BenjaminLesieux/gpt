@@ -6,11 +6,11 @@
     "copied": "Copié",
     "genericError": "Un problème est survenu. Réessaie.",
     "unreachable": "Impossible de joindre le hub. Vérifie ta connexion.",
-    "yourScores": "Tes partitions",
+    "yourSongs": "Tes morceaux",
     "unnamedVersion": "Version sans nom",
     "name": "Nom",
     "namePlaceholder": "Riff sans titre",
-    "nameRequired": "Donne un nom à la partition."
+    "nameRequired": "Donne un nom au morceau."
   },
   "time": {
     "dayAtTime": "{{day}} à {{time}}"
@@ -44,7 +44,7 @@
       "title": "Ce lien ne fonctionne pas",
       "unknown": "Ce lien ne mène nulle part. Demande-en un nouveau.",
       "footer": "Demande à la personne qui t'a invité de t'en envoyer un nouveau.",
-      "goToScores": "Aller à tes partitions"
+      "goToSongs": "Aller à tes morceaux"
     },
     "title": "Rejoindre « {{band}} »",
     "blurb": "{{invitedBy}} t'a invité. Tu pourras ouvrir toutes les partitions du groupe, lire chacune de leurs versions et enregistrer les tiennes.",
@@ -59,7 +59,7 @@
   "credentials": {
     "eyebrow": "Partition créée",
     "title": "« {{name}} » est prête à être synchronisée.",
-    "instruction": "Ouvre l'app Gitarpro, choisis Configurer la synchro et colle ces trois valeurs.",
+    "instruction": "Ouvre l'app Orphée, choisis Configurer la synchro et colle ces trois valeurs.",
     "detail": "Sa fenêtre a les trois mêmes champs, dans le même ordre. Ensuite, tu peux oublier tout ça : chaque sauvegarde est enregistrée toute seule.",
     "url": "URL",
     "username": "Nom d'utilisateur",
@@ -73,26 +73,61 @@
     "copyAllLabel": "Copier les trois valeurs",
     "done": "Je les ai collées — terminé"
   },
-  "scores": {
-    "title": "Partitions",
-    "upstreamDown": "Le serveur de synchro est injoignable pour le moment. Tes partitions et tout ce que tu as enregistré sont en sécurité — tu ne peux simplement pas en ajouter de nouvelle avant son retour.",
-    "tryAgain": "Réessayer",
-    "unavailable": "Indisponible tant que le serveur est hors ligne",
-    "import": "Importer une partition",
-    "create": "Créer une partition",
-    "loading": "Chargement de tes partitions.",
-    "loadFailed": "Impossible de charger tes partitions.",
-    "empty": "Une partition, c'est un morceau, versionné. Crées-en une et chaque sauvegarde dans Guitar Pro arrive ici.",
-    "importExisting": "Importer un fichier que tu as déjà",
-    "caption": "Un carré, c'est un ordinateur que cette partition a atteint. Les jetons ne sont plus jamais affichés après la création d'une partition — chaque machine a le sien.",
+  "songs": {
+    "title": "Morceaux",
+    "new": "Nouveau morceau",
+    "loading": "Chargement de tes morceaux.",
+    "loadFailed": "Impossible de charger tes morceaux.",
+    "empty": "Un morceau, c'est tout ce sur quoi le groupe travaille, avec ou sans partition. Ajoutes-en un, puis donne-lui une partition quand il y a quelque chose à écrire.",
+    "caption": "Un carré, c'est un ordinateur que la partition du morceau a atteint. Les jetons ne sont plus jamais affichés après la création d'une partition — chaque machine a le sien.",
     "columns": {
-      "name": "Nom",
-      "url": "URL de clonage",
-      "created": "Créée",
-      "synced": "Synchronisée sur",
+      "name": "Morceau",
+      "score": "Partition",
+      "created": "Créé",
+      "synced": "Synchronisé sur",
       "actions": "Actions"
     },
     "createdToday": "Aujourd'hui, {{time}}",
+    "hasScore": "Oui",
+    "noScore": "Pas encore"
+  },
+  "song": {
+    "new": {
+      "title": "Nouveau morceau",
+      "description": "Un nom suffit. La partition peut venir plus tard.",
+      "submit": "Ajouter le morceau"
+    },
+    "addScore": {
+      "open": "Ajouter une partition",
+      "title": "Ajouter une partition à « {{name}} »",
+      "description": "Importe un fichier que tu as déjà, ou n'en mets pas pour partir d'une partition vide.",
+      "submit": "Ajouter la partition"
+    },
+    "file": {
+      "label": "Fichier Guitar Pro (facultatif)",
+      "description": "{{extensions}}. Il devient la première version de la partition, exactement comme si tu l'avais enregistré depuis l'app Orphée.",
+      "tooLarge": "Ce fichier dépasse 32 Mo, c'est plus que ce que le hub accepte."
+    },
+    "saving": "Enregistrement…",
+    "importing": "Importation…",
+    "retry": "Réessayer",
+    "stranded": {
+      "score": "« {{name}} » est enregistré, mais pas sa partition. Réessayer ajoute la partition au même morceau.",
+      "file": "« {{name}} » a sa partition, mais le fichier n'est pas arrivé. Renvoie-le, ou enregistre depuis l'app Orphée."
+    },
+    "rename": {
+      "open": "Renommer « {{name}} »",
+      "submit": "Renommer",
+      "saving": "Changement du nom…"
+    },
+    "noScore": {
+      "title": "Pas encore de partition.",
+      "body": "Ajoutes-en une pour garder toutes ses versions ici et la partager avec le groupe."
+    }
+  },
+  "scores": {
+    "upstreamDown": "Le serveur de synchro est injoignable pour le moment. Tes partitions et tout ce que tu as enregistré sont en sécurité — tu ne peux simplement pas en ajouter de nouvelle avant son retour.",
+    "tryAgain": "Réessayer",
     "setupUnfinished": "Configuration inachevée",
     "finishing": "Finalisation…",
     "finishSetup": "Terminer la configuration",
@@ -106,28 +141,11 @@
       "noVersions": "{{name}} — a la partition, aucune version enregistrée depuis"
     }
   },
-  "create": {
-    "title": "Créer une partition",
-    "description": "Donne-lui le nom du morceau. Ça prend quelques secondes — on lui prépare un espace de stockage sur le serveur.",
-    "settingUp": "Préparation de « {{name}} »…",
-    "submit": "Créer"
-  },
-  "import": {
-    "title": "Importer une partition",
-    "file": "Fichier",
-    "description": "Un fichier Guitar Pro — {{extensions}}. Il devient la première version de la partition, exactement comme si tu l'avais enregistré depuis l'app Gitarpro.",
-    "tooLarge": "Ce fichier dépasse 32 Mo, c'est plus que ce que le hub accepte.",
-    "resending": "Nouvel envoi du fichier…",
-    "importing": "Importation…",
-    "stranded": "« {{name}} » a été créée, mais le fichier n'est pas arrivé. La partition et ses identifiants existent bien — seule la musique manque, comme pour toute partition avant sa première sauvegarde. Renvoie le fichier, ou envoie-le depuis l'app Gitarpro.",
-    "retry": "Renvoyer le fichier",
-    "submit": "Importer"
-  },
   "clone": {
     "title": "Ajouter « {{name}} » à cet ordinateur",
-    "description": "Gitarpro devrait te demander où l'enregistrer. Cette machine reçoit ses propres identifiants — rien n'est partagé avec l'ordinateur sur lequel tu as configuré la partition.",
+    "description": "Orphée devrait te demander où l'enregistrer. Cette machine reçoit ses propres identifiants — rien n'est partagé avec l'ordinateur sur lequel tu as configuré la partition.",
     "nothingHappened": "Il ne s'est rien passé ?",
-    "download": "Télécharger Gitarpro",
+    "download": "Télécharger Orphée",
     "gettingValues": "Récupération…",
     "showValues": "Afficher les valeurs à la place"
   },
@@ -223,7 +241,7 @@
     "loadingScore": "Chargement de la partition."
   },
   "player": {
-    "unreadable": "Cette version ne peut pas s'afficher ici — le fichier est dans un format Guitar Pro que le lecteur web ne lit pas. Ouvre-la plutôt dans Gitarpro.",
+    "unreadable": "Cette version ne peut pas s'afficher ici — le fichier est dans un format Guitar Pro que le lecteur web ne lit pas. Ouvre-la plutôt dans Orphée.",
     "play": "Lecture",
     "pause": "Pause",
     "stop": "Stop",
@@ -254,7 +272,7 @@
     "needsYou_other": "{{count}} mesures ont besoin de toi :",
     "bar": "mesure {{bar}}",
     "everyTrack": "toutes les pistes",
-    "open": "Ouvrir dans Gitarpro",
+    "open": "Ouvrir dans Orphée",
     "waiting": "Fusionne proprement — en attente du groupe.",
     "land": "La fusionner",
     "landing": "Fusion…",
@@ -263,7 +281,7 @@
     "mainMoved": "Quelqu’un a fusionné quelque chose au même moment — réessaie."
   },
   "connect": {
-    "title": "Connecter Gitarpro sur {{device}} ?",
+    "title": "Connecter Orphée sur {{device}} ?",
     "thisComputer": "cet ordinateur",
     "blurb": "L'app signera chaque version que tu enregistres à ton nom, et listera tes partitions.",
     "connect": "Connecter",
@@ -271,11 +289,11 @@
     "failed": "Impossible de connecter l'app. Réessaie.",
     "sent": {
       "title": "Tu peux fermer cet onglet",
-      "blurb": "Gitarpro termine la connexion."
+      "blurb": "Orphée termine la connexion."
     },
     "broken": {
       "title": "Ce lien ne fonctionne pas",
-      "blurb": "Il manque ce dont Gitarpro a besoin pour se connecter.",
+      "blurb": "Il manque ce dont Orphée a besoin pour se connecter.",
       "footer": "Recommence depuis l'app."
     }
   },
@@ -289,7 +307,7 @@
     "revoke": "Déconnecter",
     "confirm": {
       "title": "Déconnecter {{device}} ?",
-      "description": "Gitarpro sur cet ordinateur sera déconnecté la prochaine fois qu'il joindra le hub. Les partitions déjà dessus y restent.",
+      "description": "Orphée sur cet ordinateur sera déconnecté la prochaine fois qu'il joindra le hub. Les partitions déjà dessus y restent.",
       "revoke": "Déconnecter"
     }
   }

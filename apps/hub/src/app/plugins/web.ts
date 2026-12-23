@@ -3,20 +3,29 @@ import staticFiles from '@fastify/static';
 import type { FastifyInstance } from 'fastify';
 
 /** Prefixes the JSON API and git own; the SPA never answers for these. */
-const API_PREFIXES = ['/auth/', '/scores', '/git/', '/health', '/invites', '/bands', '/companion/'];
+const API_PREFIXES = [
+  '/auth/',
+  '/scores',
+  '/songs/',
+  '/git/',
+  '/health',
+  '/invites',
+  '/bands',
+  '/companion/',
+];
 
 /**
- * The one client route that lives inside an API prefix: a score's own page,
- * `/scores/<id>`. It is the URL a musician links their band to, so it has to
- * be the readable one rather than something parked out of the way.
+ * The client routes that live inside an API prefix: a song's own page,
+ * `/songs/<id>`, and the `/scores/<id>` that redirects to it. They are the
+ * URLs a musician links their band to, so they have to be the readable ones.
  *
- * The cost is a rule the API has to keep: **there is no bare
- * `GET /scores/:id`**. Everything score-scoped hangs one segment deeper —
- * `/scores/:id/history`, `/scores/:id/members` — which is why this pattern
- * is a single segment and nothing below it. Adding `GET /scores/:id` later
- * would not 404; it would quietly serve JSON to somebody's browser tab.
+ * The cost is a rule the API has to keep: **there is no bare `GET /songs/:id`
+ * or `GET /scores/:id`**. Every read hangs one segment deeper —
+ * `/songs/:id/band`, `/scores/:id/history` — which is why this pattern is a
+ * single segment and nothing below it. Adding a bare one later would not 404;
+ * it would quietly serve JSON to somebody's browser tab.
  */
-const SCORE_PAGE = /^\/scores\/[^/]+$/;
+const PAGE = /^\/(scores|songs)\/[^/]+$/;
 
 /**
  * Whether a miss should be answered with the SPA shell rather than a JSON
@@ -27,7 +36,7 @@ const SCORE_PAGE = /^\/scores\/[^/]+$/;
 export function servesShell(method: string, url: string): boolean {
   if (method !== 'GET' && method !== 'HEAD') return false;
   const path = url.split('?')[0];
-  if (SCORE_PAGE.test(path)) return true;
+  if (PAGE.test(path)) return true;
   return !API_PREFIXES.some((prefix) => path === prefix || path.startsWith(prefix));
 }
 

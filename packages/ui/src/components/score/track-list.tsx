@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { usePlayback, useScore, useTrackControl } from '@gpt/alphatab-react';
-import { instrumentOf, type Instrument, type Track } from '@gpt/gpt-core';
+import { usePlayback, useScore, useTrackControl } from '@orphee/alphatab-react';
+import { instrumentOf, type Instrument, type Track } from '@orphee/score-core';
 import { Toggle } from '../ui/toggle';
 import { cn } from '../../lib/utils';
 import { trackClass } from './track';

@@ -38,7 +38,7 @@
       "path": "../alphatab-react/tsconfig.lib.json"
     },
     {
-      "path": "../gpt-core/tsconfig.lib.json"
+      "path": "../score-core/tsconfig.lib.json"
     }
   ]
 }

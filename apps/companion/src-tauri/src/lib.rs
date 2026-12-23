@@ -1,8 +1,8 @@
-//! Gitarpro companion — resident menu-bar app.
+//! Orphée companion — resident menu-bar app.
 //!
 //! The Rust layer stays deliberately thin: windows, tray, global shortcut,
 //! storage and file watching. Every bit of Guitar Pro domain logic lives in
-//! TypeScript (`packages/gpt-core`).
+//! TypeScript (`packages/score-core`).
 
 mod adopt;
 mod auth;
@@ -15,6 +15,7 @@ mod events;
 mod git;
 mod guitar_pro;
 mod hub;
+mod migrate;
 mod normalize;
 mod panel;
 mod pull;
@@ -51,7 +52,7 @@ pub fn run() {
     #[cfg(windows)]
     let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
         if let Err(err) = window::open_extended(app) {
-            eprintln!("[gitarpro] could not reopen the window: {err}");
+            eprintln!("[orphee] could not reopen the window: {err}");
         }
     }));
 
@@ -114,6 +115,7 @@ pub fn run() {
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
 
             let data_dir = app.path().app_data_dir()?;
+            migrate::run(&data_dir)?;
             std::fs::create_dir_all(&data_dir)?;
 
             let state = AppState::load(data_dir)?;
@@ -158,15 +160,15 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("error while building the Gitarpro companion")
+        .expect("error while building the Orphée companion")
         .run(|app, event| {
             // Opening an app that is already running does not start a second
-            // copy — AppKit sends this instead. Without it, clicking Gitarpro
+            // copy — AppKit sends this instead. Without it, clicking Orphée
             // in the dock or Spotlight would do nothing at all.
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { .. } = event {
                 if let Err(err) = window::open_extended(app) {
-                    eprintln!("[gitarpro] could not reopen the window: {err}");
+                    eprintln!("[orphee] could not reopen the window: {err}");
                 }
             }
 

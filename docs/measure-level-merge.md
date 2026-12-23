@@ -181,23 +181,23 @@ band's common case, two people on two tracks — resolves identically, because
 
 Each line is a commit.
 
-1. **`refactor(gpt-core): merge measures, not notes`** — the engine above,
+1. **`refactor(score-core): merge measures, not notes`** — the engine above,
    reusing `align.ts` and the diff's track pairing. `merge.ts` 587 → ~120;
    `types/merge.ts` 252 → ~50 (every `*FieldsMerge`, `MergeCell`,
    `StructuralNoteConflict` and `StructuralBeatConflict` goes). Meta keeps
    `cell()`.
-2. **`refactor(gpt-core): apply a merge by splicing bars`** — `applyMerge` drops
+2. **`refactor(score-core): apply a merge by splicing bars`** — `applyMerge` drops
    its field walk. The AlphaTab `model.*` construction goes with it; only meta
    still writes fields.
-3. **`test(gpt-core): merge the cases a band actually hits`** — rewrite
+3. **`test(score-core): merge the cases a band actually hits`** — rewrite
    `merge.spec.ts` (784 lines, most of it asserting the internal tree) around
    outcomes: two tracks in parallel, insertion on one side, track reorder, the
    same bar twice, meter vs content. The insertion and reorder cases fail on
    `main` today; write them first.
-4. **`refactor(gpt-core): a conflict is a measure`** — `path` becomes
+4. **`refactor(score-core): a conflict is a measure`** — `path` becomes
    `track[2].measure[18]`, `kind` collapses to one case. The hub lands with
    `mergeScores` and `applyMerge`, and the companion resolves with
-   `decisionsOf` and `applyDecisions` ([ADR 0015](adr/0015-a-resolved-conflict-is-a-merge-commit-on-the-branch.md)),
+   `decisionsOf` and `applyDecisions` ([ADR 0016](adr/0016-a-resolved-conflict-is-a-merge-commit-on-the-branch.md)),
    so all four move together.
 
 Then ADR 0008's dry run stands unchanged, and it gets easier: *what it would do*

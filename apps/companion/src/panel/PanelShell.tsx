@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { Kbd } from '@gpt/ui/kbd';
-import { Logotype } from '@gpt/ui/score/logotype';
-import { cn } from '@gpt/ui/lib/utils';
+import { Kbd } from '@orphee/ui/kbd';
+import { Logotype } from '@orphee/ui/score/logotype';
+import { cn } from '@orphee/ui/lib/utils';
 
 /**
  * The panel's chrome: a floating card in a transparent, frameless window.
@@ -43,7 +43,7 @@ export function PanelHeader({ children }: { children: ReactNode }) {
   );
 }
 
-/** The gpt wordmark at its UI size, 18px in a surface pill. */
+/** The Orphée wordmark at its UI size, 18px in a surface pill. */
 export function PanelMark() {
   return (
     <span

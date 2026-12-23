@@ -8,10 +8,10 @@ import {
   EyeOff,
   FileQuestion,
 } from 'lucide-react';
-import { Button } from '@gpt/ui/button';
-import { Input } from '@gpt/ui/input';
-import { Kbd } from '@gpt/ui/kbd';
-import { Spinner } from '@gpt/ui/spinner';
+import { Button } from '@orphee/ui/button';
+import { Input } from '@orphee/ui/input';
+import { Kbd } from '@orphee/ui/kbd';
+import { Spinner } from '@orphee/ui/spinner';
 import {
   hidePanel,
   requestAccessibility,
@@ -20,9 +20,9 @@ import {
   type TrackedFile,
   type Version,
 } from '@/lib/ipc';
-import { dateLocale, formatRelative } from '@gpt/ui/lib/time';
-import { cn } from '@gpt/ui/lib/utils';
-import { BranchDot } from '@gpt/ui/score/branch-tag';
+import { dateLocale, formatRelative } from '@orphee/ui/lib/time';
+import { cn } from '@orphee/ui/lib/utils';
+import { BranchDot } from '@orphee/ui/score/branch-tag';
 import { canLand, LandRow } from './LandRow';
 import { PanelBody } from './PanelShell';
 import { VersionLedger } from './VersionLedger';

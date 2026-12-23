@@ -42,7 +42,7 @@
   "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"],
   "references": [
     {
-      "path": "../gpt-core/tsconfig.lib.json"
+      "path": "../score-core/tsconfig.lib.json"
     }
   ]
 }

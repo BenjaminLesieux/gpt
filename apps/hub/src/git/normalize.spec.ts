@@ -7,7 +7,7 @@ import { normalizeGp } from './normalize';
 const SCORE = Buffer.from('<GPIF><Score><Title>Riff</Title></Score></GPIF>');
 const VERSION = Buffer.from('7.0');
 
-const FIXTURES = path.join(import.meta.dirname, '../../../../packages/gpt-core/src/__fixtures__');
+const FIXTURES = path.join(import.meta.dirname, '../../../../packages/score-core/src/__fixtures__');
 
 /**
  * A zip whose entries carry the given order, timestamp and compression — i.e.

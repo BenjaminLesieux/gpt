@@ -9,6 +9,7 @@ import { claimRoutes } from '../scores/claims';
 import { importRoutes } from '../scores/import';
 import { inviteRoutes } from '../bands/invites';
 import { scoreRoutes } from '../scores/routes';
+import { songRoutes } from '../songs/routes';
 import errorHandler from './plugins/error-handler';
 import health from './routes/health';
 import { webRoutes } from './plugins/web';
@@ -45,6 +46,8 @@ export async function app(fastify: FastifyInstance, opts: AppOptions) {
   await fastify.register(health);
   await fastify.register(authRoutes, { ...opts, prefix: '/auth' });
   await fastify.register(bandRoutes, { ...opts, prefix: '/bands' });
+  // No prefix: songs are listed under their band and named on their own.
+  await fastify.register(songRoutes, opts);
   await fastify.register(scoreRoutes, { ...opts, prefix: '/scores' });
 
   // Same prefix, separate scope: importing a score sends a file, and the

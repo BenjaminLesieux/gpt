@@ -2,7 +2,7 @@
 //!
 //! ADR 0011 and `docs/companion-sign-in.md` carry the why. The shape is the
 //! clone claim's with two additions: PKCE, because any installed app may
-//! register `gitarpro://` and a code lifted off the link is useless without a
+//! register `orphee://` and a code lifted off the link is useless without a
 //! verifier that never left this process; and a nonce, because a link this
 //! process did not ask for must not sign it in as someone else.
 
@@ -280,7 +280,7 @@ pub fn arrived(app: &AppHandle, link: SignedInLink) {
 
         changed(&app);
         if let Err(err) = window::open_extended(&app) {
-            eprintln!("[gitarpro] could not open the window after signing in: {err}");
+            eprintln!("[orphee] could not open the window after signing in: {err}");
         }
     });
 }
@@ -291,7 +291,7 @@ pub fn start(app: AppHandle) {
         match tauri::async_runtime::block_on(verify(&app.state::<AppState>())) {
             Ok(true) => changed(&app),
             Ok(false) => {}
-            Err(err) => eprintln!("[gitarpro] could not check the account token: {err}"),
+            Err(err) => eprintln!("[orphee] could not check the account token: {err}"),
         }
         std::thread::sleep(RECHECK);
     });

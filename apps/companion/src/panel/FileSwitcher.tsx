@@ -8,7 +8,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@gpt/ui/command';
+} from '@orphee/ui/command';
 import type { TrackedFile } from '@/lib/ipc';
 import { PanelBody } from './PanelShell';
 

@@ -9,20 +9,20 @@ Do this before the first release. The public key goes into every build, so it
 cannot change later without everyone reinstalling.
 
 ```bash
-pnpm --dir apps/companion tauri signer generate -w ~/.tauri/gitarpro-updater.key
+pnpm --dir apps/companion tauri signer generate -w ~/.tauri/orphee-updater.key
 ```
 
 It asks for a password. Then store both halves of the secret:
 
 ```bash
-gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/gitarpro-updater.key
+gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/orphee-updater.key
 ```
 
 ```bash
 gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD
 ```
 
-Put the contents of `~/.tauri/gitarpro-updater.key.pub` into
+Put the contents of `~/.tauri/orphee-updater.key.pub` into
 `apps/companion/src-tauri/tauri.conf.json` as `plugins.updater.pubkey` and
 commit it. Keep the private key and password in a password manager too: GitHub
 will not give them back.
@@ -56,10 +56,10 @@ restart waits while a named version is still being pushed.
 ## First install, for bandmates on a Mac
 
 1. Download the `.dmg` from the newest `companion-v*` release and drag
-   Gitarpro to Applications.
+   Orphée to Applications.
 2. The first launch is refused because the build is not notarized. Open
-   *System Settings → Privacy & Security*, find Gitarpro, press *Open Anyway*.
-3. Allow Accessibility when asked, so Gitarpro can see which score Guitar Pro
+   *System Settings → Privacy & Security*, find Orphée, press *Open Anyway*.
+3. Allow Accessibility when asked, so Orphée can see which score Guitar Pro
    has open.
 
 After each update, macOS asks for Accessibility again: the grant is tied to an
@@ -68,18 +68,18 @@ takes.
 
 ## First install, for bandmates on Windows
 
-1. Download `Gitarpro_<version>_x64-setup.exe` from the newest `companion-v*`
+1. Download `Orphee_<version>_x64-setup.exe` from the newest `companion-v*`
    release and run it. It installs for you alone, so it asks for no
    administrator password.
 2. Windows shows *Windows protected your PC*, because the installer is not
    code-signed. Press *More info*, then *Run anyway*. Some browsers also hold
    the download back first (Edge: *Keep* → *Show more* → *Keep anyway*).
-3. Gitarpro opens and sits in the notification area. The panel is
-   Ctrl+Shift+G. There is nothing to allow: Windows lets Gitarpro read Guitar
+3. Orphée opens and sits in the notification area. The panel is
+   Ctrl+Shift+G. There is nothing to allow: Windows lets Orphée read Guitar
    Pro's window title without asking.
 
 Updates install themselves after *Restart to update*: a progress bar shows
-briefly, then Gitarpro starts again. SmartScreen does not come back.
+briefly, then Orphée starts again. SmartScreen does not come back.
 
 ## Testing an update locally
 

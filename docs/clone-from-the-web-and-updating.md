@@ -37,7 +37,7 @@ first. The schema already allowed it — `score_tokens` has no unique on
 
 ## Decision 1 — the deep link carries a claim, never the token
 
-`gitarpro://adopt?hub=<origin>&claim=<code>`
+`orphee://adopt?hub=<origin>&claim=<code>`
 
 Not `?url=&username=&token=`. A custom-scheme URL is handed to LaunchServices,
 which is not an access log but is not nothing either: any installed app may
@@ -124,7 +124,7 @@ Clone ──POST /scores/:id/clone-claims (session)
                      ├ insert claim (hash, score, +5min)
                      └ { code, expiresAt, scoreName }
    │
-   └─ location = gitarpro://adopt?hub=…&claim=…
+   └─ location = orphee://adopt?hub=…&claim=…
                                             on_open_url / get_current
                                             ├ window raised
                                             ├ GET /claims/:code ─────► { scoreName, hubName }
@@ -136,9 +136,9 @@ Clone ──POST /scores/:id/clone-claims (session)
 
 ## When nothing happens
 
-A `gitarpro://` link with no app behind it fails silently in every browser. So
+A `orphee://` link with no app behind it fails silently in every browser. So
 Clone is a dialog, not a bare link: it fires the scheme, and under it offers
-*Download Gitarpro* and *Show the values instead*. The second is the flow that
+*Download Orphée* and *Show the values instead*. The second is the flow that
 existed before — mint a token and go to `/credentials` — so the fallback is
 not new code, only a second entry point into it.
 
@@ -167,7 +167,7 @@ not new code, only a second entry point into it.
    startup, dead claims collected as the next one is made, rate limits.
 3. `feat(hub-web): clone a score into the app` — the Clone button, the dialog,
    the two fallbacks.
-4. `feat(companion): open on a gitarpro:// link` — the plugin, the scheme in
+4. `feat(companion): open on a orphee:// link` — the plugin, the scheme in
    `tauri.conf.json`, `on_open_url` and `get_current` → event to the extended
    window, window raised.
 5. `feat(companion): adopt a score from a claim` — `hub.rs` (reqwest, rustls),
@@ -275,7 +275,7 @@ key only CI holds:
 "plugins": {
   "updater": {
     "pubkey": "…",
-    "endpoints": ["https://github.com/<owner>/gpt/releases/latest/download/latest.json"]
+    "endpoints": ["https://github.com/<owner>/orphee/releases/latest/download/latest.json"]
   }
 }
 ```

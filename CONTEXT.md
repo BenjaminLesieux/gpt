@@ -1,4 +1,4 @@
-# Gitarpro
+# Orphée
 
 Version control for Guitar Pro scores, and the place a band keeps track of its
 songs. Git handles the bytes; this context is about what a band is working on

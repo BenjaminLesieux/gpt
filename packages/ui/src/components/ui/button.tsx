@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
 
-// Gitarpro "Buttons": pills that lift 1px on hover and squeeze to 96% when
+// Orphée "Buttons": pills that lift 1px on hover and squeeze to 96% when
 // pressed, on --ease-swing over a sixteenth. Colours fade over the same
 // sixteenth on --ease-out, so only the movement overshoots. Icon-only sizes
 // are discs; `icon-lg` with the default variant is the 44px play button.

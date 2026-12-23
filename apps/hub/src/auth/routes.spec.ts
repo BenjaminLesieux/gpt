@@ -24,7 +24,7 @@ async function buildApp(cookieSecure = false) {
   await server.register(app, {
     db: handle.db,
     cookieSecure,
-    gitRoot: '/tmp/gpt-unused',
+    gitRoot: '/tmp/orphee-unused',
     publicUrl: 'http://localhost',
   });
   await server.ready();

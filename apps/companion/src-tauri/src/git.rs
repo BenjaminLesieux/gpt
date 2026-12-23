@@ -21,6 +21,7 @@ pub const SNAPSHOT_REF: &str = "refs/snapshots";
 
 /// What every version was signed with before the companion had an account.
 /// It names nobody, so it reads back as no author.
+// The product's old name, kept: it is matched against commits already written.
 const PLACEHOLDER_EMAIL: &str = "companion@gitarpro.app";
 const BLOB_MODE: i32 = 0o100644;
 const SECONDS_PER_DAY: i64 = 86_400;

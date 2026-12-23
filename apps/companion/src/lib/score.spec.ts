@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { rendering, Settings } from '@coderline/alphatab';
-import type { Score } from '@gpt/gpt-core';
+import type { Score } from '@orphee/score-core';
 import { describe, expect, it } from 'vitest';
 import { cutLinksBefore, parseScore } from './score';
 
 const SAMPLE = readFileSync(
-  join(import.meta.dirname, '../../../../packages/gpt-core/src/__fixtures__/sample.gp'),
+  join(import.meta.dirname, '../../../../packages/score-core/src/__fixtures__/sample.gp'),
 );
 
 /** Whether alphaTab can draw the three bars of a track that start at `first`. */

@@ -15,7 +15,7 @@ import {
   type ChangedBar,
   type ContentMark,
   type ScoreDiff,
-} from "@gpt/gpt-core";
+} from "@orphee/score-core";
 import { Root } from "./Root";
 import type { ScorePalette } from "../lib/palette";
 import { Viewport } from "./Viewport";
@@ -254,7 +254,7 @@ function BarOverlays({
 
 // ─── Locating a mark on the page ─────────────────────────────────────────────
 //
-// gpt-core addresses a mark by model position — measure, track, staff, voice,
+// score-core addresses a mark by model position — measure, track, staff, voice,
 // beat, note — because that is what survives being serialized and what a second
 // pane can be addressed by. Turning that into pixels is this function's job.
 //

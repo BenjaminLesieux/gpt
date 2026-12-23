@@ -9,7 +9,6 @@
     "invalidHub": "Saisis l'adresse du hub, en commençant par https://."
   },
   "panel": {
-    "title": "Gitarpro",
     "close": "fermer",
     "extendedWindow": "Fenêtre complète",
     "watching_one": "{{count}} fichier suivi",
@@ -33,7 +32,7 @@
     "binding": {
       "unmatched": "Guitar Pro a « {{name}} » ouvert — non suivi",
       "track": "Suivre…",
-      "blind": "Gitarpro ne voit pas ce qui est ouvert dans Guitar Pro",
+      "blind": "Orphée ne voit pas ce qui est ouvert dans Guitar Pro",
       "allow": "Autoriser…"
     },
     "recentVersions": "Versions récentes",
@@ -69,7 +68,7 @@
     }
   },
   "extended": {
-    "title": "Gitarpro",
+    "title": "Orphée",
     "windowTitle": "Fenêtre étendue",
     "account": {
       "signOut": "Se déconnecter",
@@ -157,7 +156,7 @@
       "token": "Jeton d'accès",
       "tokenPlaceholder": "Colle un jeton d'accès personnel",
       "tokenStored": "Enregistré — laisse vide pour le garder",
-      "tokenHint": "Conservé dans le trousseau du système, jamais dans le fichier de réglages de Gitarpro.",
+      "tokenHint": "Conservé dans le trousseau du système, jamais dans le fichier de réglages d’Orphée.",
       "insecure": "Cette URL n'est pas en https : le jeton circulerait en clair.",
       "remove": "Supprimer le dépôt distant",
       "cancel": "Annuler",
@@ -181,7 +180,7 @@
     },
     "claim": {
       "title": "Ajouter « {{score}} » à cet ordinateur ?",
-      "description": "Gitarpro va le récupérer depuis {{hub}} et te demander où l’enregistrer. Cette machine aura ses propres identifiants.",
+      "description": "Orphée va le récupérer depuis {{hub}} et te demander où l’enregistrer. Cette machine aura ses propres identifiants.",
       "from": "Depuis",
       "reading": "Lecture du lien…",
       "action": "Choisir où enregistrer…",
@@ -197,7 +196,7 @@
       "behind_one": "{{count}} version en attente",
       "behind_other": "{{count}} versions en attente",
       "diverged": "modifiée des deux côtés",
-      "divergedHelp": "Cette partition a gagné {{ahead}} version(s) ici et {{behind}} sur le dépôt distant. Gitarpro ne peut pas les combiner — restaure celle que tu veux garder, enregistre-la dans Guitar Pro, puis nomme-la.",
+      "divergedHelp": "Cette partition a gagné {{ahead}} version(s) ici et {{behind}} sur le dépôt distant. Orphée ne peut pas les combiner — restaure celle que tu veux garder, enregistre-la dans Guitar Pro, puis nomme-la.",
       "check": "Interroger le dépôt distant",
       "bringIn": "Les récupérer",
       "broughtIn": "« {{version}} » est maintenant la partition sur le disque.",
@@ -205,7 +204,7 @@
     },
     "update": {
       "restart": "Redémarrer pour mettre à jour",
-      "ready": "Gitarpro {{version}} est prêt. Le redémarrage prend une seconde ; Guitar Pro n’est pas touché.",
+      "ready": "Orphée {{version}} est prêt. Le redémarrage prend une seconde ; Guitar Pro n’est pas touché.",
       "waitForSync": "Une version est encore en route vers le hub. Réessaie dans un instant."
     },
     "link": {
@@ -221,7 +220,7 @@
     "resolve": {
       "waiting_one": "{{count}} choix à faire avant que « {{branch}} » rejoigne le morceau.",
       "waiting_other": "{{count}} choix à faire avant que « {{branch}} » rejoigne le morceau.",
-      "cannot": "Le morceau et « {{branch}} » ont changé tous les deux, et Gitarpro ne peut pas les combiner : des pistes ont été ajoutées, supprimées ou déplacées, des mesures supprimées, ou une deuxième portée modifiée.",
+      "cannot": "Le morceau et « {{branch}} » ont changé tous les deux, et Orphée ne peut pas les combiner : des pistes ont été ajoutées, supprimées ou déplacées, des mesures supprimées, ou une deuxième portée modifiée.",
       "open": "Choisir…",
       "close": "Retour aux versions",
       "list": "Choix à faire",

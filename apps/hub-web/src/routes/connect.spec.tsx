@@ -68,7 +68,7 @@ describe('/connect', () => {
     mount(QUERY);
 
     expect(
-      await screen.findByRole('heading', { name: `Connect Gitarpro on ${DEVICE}?` })
+      await screen.findByRole('heading', { name: `Connect Orphée on ${DEVICE}?` })
     ).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Connect' })).toHaveLength(1);
   });
@@ -88,7 +88,7 @@ describe('/connect', () => {
 
     const link = vi.mocked(openCloneLink).mock.calls[0][0];
     expect(link).toBe(
-      `gitarpro://signed-in?hub=${encodeURIComponent(window.location.origin)}` +
+      `orphee://signed-in?hub=${encodeURIComponent(window.location.origin)}` +
         `&code=${encodeURIComponent(CODE)}&state=${STATE}`
     );
     const parsed = new URL(link);
@@ -106,7 +106,7 @@ describe('/connect', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Log in' }));
 
     expect(
-      await screen.findByRole('heading', { name: `Connect Gitarpro on ${DEVICE}?` })
+      await screen.findByRole('heading', { name: `Connect Orphée on ${DEVICE}?` })
     ).toBeTruthy();
     expect(router.state.location.pathname).toBe('/connect');
     expect(router.state.location.search).toEqual({

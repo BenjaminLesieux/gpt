@@ -24,7 +24,7 @@
 
 ---
 
-# Gitarpro: Workspace Root
+# Orphée: Workspace Root
 
 ## What this is
 
@@ -39,7 +39,7 @@ that count. Git stores the bytes and the user never sees a git concept.
 apps/
   companion/    — The app. Tauri v2: Rust host (src-tauri/) + React webview (src/).
 packages/
-  gpt-core/     — Diff and merge over AlphaTab's model. Knows what a score is.
+  score-core/     — Diff and merge over AlphaTab's model. Knows what a score is.
   alphatab-react/ — React bindings for AlphaTab: rendering, playback, diff overlays.
 ```
 
@@ -65,7 +65,7 @@ packages/
 
 1. **The Rust host stores; TypeScript understands.** `src-tauri/` reads and
    writes bytes, watches files, talks to remotes and owns the windows. Anything
-   that knows what a *note* is lives in `gpt-core`. Keep the Rust layer thin —
+   that knows what a *note* is lives in `score-core`. Keep the Rust layer thin —
    this is the constraint most easily broken by adding a feature in the nearest
    place.
 2. **One `.gp` file is one project.** No multi-file repos. One bare git repo per
@@ -89,14 +89,14 @@ packages/
 Always use Nx — never invoke compilers or test runners directly.
 
 ```bash
-pnpm nx dev @gpt/companion            # tauri dev: Vite on :4210 + the Rust host
-pnpm nx bundle @gpt/companion         # tauri build: the .app / .dmg
-pnpm nx test @gpt/gpt-core            # test one project
+pnpm nx dev @orphee/companion            # tauri dev: Vite on :4210 + the Rust host
+pnpm nx bundle @orphee/companion         # tauri build: the .app / .dmg
+pnpm nx test @orphee/score-core            # test one project
 pnpm nx run-many -t test              # test everything (vitest)
 pnpm nx run-many -t typecheck         # tsc --build, everywhere
 pnpm nx affected -t test              # only what changed
-pnpm nx cargo-test @gpt/companion     # the Rust suite
-pnpm nx cargo-clippy @gpt/companion   # clippy, warnings are errors
+pnpm nx cargo-test @orphee/companion     # the Rust suite
+pnpm nx cargo-clippy @orphee/companion   # clippy, warnings are errors
 pnpm lint                             # eslint; only over registered paths
 ```
 
@@ -123,7 +123,7 @@ Nx plugin for Tauri, so its `project.json` targets shell out to `tauri` and
   that would surprise a reader. Never describe WHAT the code does. Never
   reference milestone numbers or sprint context in source — those belong in
   commit messages.
-- **Workspace imports.** Import internal packages as `@gpt/gpt-core`, never via
+- **Workspace imports.** Import internal packages as `@orphee/score-core`, never via
   relative paths that cross package boundaries.
 - **No `.js` import extensions.** `tsconfig.base.json` sets `nodenext`, and
   every project overrides it with `moduleResolution: bundler`. Relative imports
@@ -170,7 +170,7 @@ Nx plugin for Tauri, so its `project.json` targets shell out to `tauri` and
      `apps/companion/`. The config is `apps/companion/components.json`; aliases
      use `@/...`.
   4. Theme via `apps/companion/src/styles/app.css` (Tailwind v4 `@theme inline`
-     maps Gitarpro tokens onto shadcn's slots). Never override component
+     maps Orphée tokens onto shadcn's slots). Never override component
      internals — adjust the theme variables instead.
   5. Use **shadcn variant names verbatim** (`default | destructive | outline |
      secondary | ghost | link`). Do not invent `primary`/`subtle`/`danger`.
@@ -303,12 +303,12 @@ When imperatively setting `scrollTop` from a click handler, also set
 
 ---
 
-## `@gpt/alphatab-react` package rules
+## `@orphee/alphatab-react` package rules
 
 - Always update `packages/alphatab-react/src/index.ts` when adding an export.
   Forgetting breaks consumers silently — tree-shaking hides a missing export
   until runtime.
-- The `@gpt/source` export condition lets Vite resolve TypeScript source
+- The `@orphee/source` export condition lets Vite resolve TypeScript source
   directly, and `apps/companion/vite.config.mts` honours it. This is what keeps
   `tauri dev` on source: the fallback is each package's `dist`, which nothing
   rebuilds during a dev session, so edits to the diff engine would show up in
@@ -318,7 +318,7 @@ When imperatively setting `scrollTop` from a click handler, also set
 
 ## Merge algorithm rules
 
-`gpt-core` still owns merge and it is still tested. There is no UI on it —
+`score-core` still owns merge and it is still tested. There is no UI on it —
 locked decision 8 keeps merge out of v1, and pull fast-forwards or stops.
 
 - **`MergeCell<T>` is the core abstraction.** Every mergeable scalar at every

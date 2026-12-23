@@ -1,4 +1,4 @@
-import type { VersionScope } from '@gpt/ui/score/history';
+import type { VersionScope } from '@orphee/ui/score/history';
 import i18n from './i18n';
 
 /**
@@ -17,6 +17,19 @@ export interface Band {
   id: string;
   name: string;
   role: 'owner' | 'member';
+}
+
+/** The hub's own cap. */
+export const MAX_SONG_NAME = 200;
+
+/** What a band works on. `scoreId` is null until somebody tabs it. */
+export interface Song {
+  id: string;
+  bandId: string;
+  name: string;
+  createdAt: string;
+  hasScore: boolean;
+  scoreId: string | null;
 }
 
 /** The one response that ever carries a token value. */
@@ -62,7 +75,7 @@ export interface ScoreToken {
 
 /**
  * A capability to take one score onto one more machine. The code goes in a
- * `gitarpro://` link and nothing else does — see `clone-link.ts`.
+ * `orphee://` link and nothing else does — see `clone-link.ts`.
  */
 export interface CloneClaim {
   code: string;
@@ -195,9 +208,10 @@ export interface CompanionToken {
   lastUsedAt: string | null;
 }
 
-/** One score and its band, which the list route does not carry. */
+/** One score, its song and its band, which the list route does not carry. */
 export interface ScoreDetail {
   id: string;
+  songId: string;
   name: string;
   url: string;
   createdAt: string;
@@ -293,11 +307,29 @@ export const api = {
 
   listScores: () => request<Score[]>('/scores'),
 
-  createScore: (bandId: string, name: string) =>
-    request<CreatedScore>('/scores', {
+  /** Newest first, with a score or without. */
+  listSongs: (bandId: string) =>
+    request<Song[]>(`/bands/${encodeURIComponent(bandId)}/songs`),
+
+  /** Not `GET /songs/:id`, for the reason `readScore` gives. */
+  readSong: (id: string) =>
+    request<Song & { band: Band }>(`/songs/${encodeURIComponent(id)}/band`),
+
+  createSong: (bandId: string, name: string) =>
+    request<Song>(`/bands/${encodeURIComponent(bandId)}/songs`, {
       method: 'POST',
-      body: JSON.stringify({ bandId, name }),
+      body: JSON.stringify({ name }),
     }),
+
+  renameSong: (id: string, name: string) =>
+    request<Song>(`/songs/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ name }),
+    }),
+
+  /** Refused for a song that already has one. */
+  addScore: (songId: string) =>
+    request<CreatedScore>(`/songs/${encodeURIComponent(songId)}/score`, { method: 'POST' }),
 
   /**
    * Writes a score's first version from a file. The body is the bytes
@@ -315,8 +347,8 @@ export const api = {
     ),
 
   /**
-   * The score and its band. Not `GET /scores/:id` — that path is the score's
-   * own page in the browser, and the hub serves the app shell there.
+   * The score and its band. Not `GET /scores/:id` — that path is a page
+   * in the browser, and the hub serves the app shell there.
    */
   readScore: (id: string) =>
     request<ScoreDetail>(`/scores/${encodeURIComponent(id)}/members`),

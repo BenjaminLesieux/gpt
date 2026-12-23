@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { dateLocale, until } from '@gpt/ui/lib/time';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@gpt/ui/tooltip';
+import { dateLocale, until } from '@orphee/ui/lib/time';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@orphee/ui/tooltip';
 import type { Member } from '@/lib/api';
-import { initials } from '@gpt/ui/score/history';
+import { initials } from '@orphee/ui/score/history';
 
 /**
  * Who a score is shared with, as one square each.

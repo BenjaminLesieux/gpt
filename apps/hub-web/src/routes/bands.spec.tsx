@@ -23,6 +23,10 @@ function score(id: string, name: string, bandId: string) {
   };
 }
 
+function song(id: string, name: string, bandId: string, scoreId: string) {
+  return { id, bandId, name, createdAt: new Date().toISOString(), hasScore: true, scoreId };
+}
+
 function stubHub() {
   let bands = [SOLO];
   const join = () => (bands = [SOLO, NIGHT]);
@@ -39,6 +43,10 @@ function stubHub() {
           score('s1', 'Bedroom riff', SOLO.id),
           ...(bands.length > 1 ? [score('s2', 'Blackbird', NIGHT.id)] : []),
         ]);
+      case 'GET /bands/solo/songs':
+        return reply(200, [song('so1', 'Bedroom riff', SOLO.id, 's1')]);
+      case 'GET /bands/night/songs':
+        return reply(200, [song('so2', 'Blackbird', NIGHT.id, 's2')]);
       case 'GET /bands/solo/members':
         return reply(200, { ...bands[0], members: [] });
       case 'GET /bands/night/members':
@@ -80,7 +88,7 @@ beforeEach(() => localStorage.clear());
 afterEach(() => vi.unstubAllGlobals());
 
 describe('switching bands', () => {
-  it('should show only the open band’s scores, and come back to the last one', async () => {
+  it('should show only the open band’s songs, and come back to the last one', async () => {
     // Given someone in two bands, on the first
     stubHub().join();
     const user = userEvent.setup();
@@ -104,7 +112,7 @@ describe('switching bands', () => {
   it('should open the first band when the remembered one is not theirs', async () => {
     // Given what another account left in this browser
     stubHub();
-    localStorage.setItem('gpt.band', 'someone-elses');
+    localStorage.setItem('orphee.band', 'someone-elses');
 
     // When
     const router = mount('/');

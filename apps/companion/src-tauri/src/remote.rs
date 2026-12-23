@@ -31,7 +31,7 @@ pub fn remote_ref(branch: &str) -> String {
 
 /// Sent when a token carries no username of its own. GitHub and Gitea-family
 /// servers all ignore the username on a personal access token, but libgit2
-/// still has to put something in the header. The Gitarpro hub is the
+/// still has to put something in the header. The Orphée hub is the
 /// exception: it reads the username as the account id and checks that the
 /// token belongs to it, so a score's own credentials always carry one.
 const DEFAULT_USERNAME: &str = "git";
@@ -505,19 +505,19 @@ mod tests {
 
     /// The tests above cover the refspecs; this covers the hub speaking them.
     /// Needs a running hub and a score's credentials (see
-    /// `docs/https-sync-check.md`) in `GPT_HUB_URL`, `GPT_HUB_USER` and
-    /// `GPT_HUB_TOKEN`.
+    /// `docs/https-sync-check.md`) in `ORPHEE_HUB_URL`, `ORPHEE_HUB_USER` and
+    /// `ORPHEE_HUB_TOKEN`.
     #[test]
     #[ignore = "needs a running hub"]
     fn a_branch_round_trips_through_the_hub() {
         let var = |name: &str| std::env::var(name).unwrap_or_else(|_| panic!("{name} is not set"));
         let remote = Remote {
-            url: var("GPT_HUB_URL"),
+            url: var("ORPHEE_HUB_URL"),
             auth: RemoteAuth::Token {
-                username: var("GPT_HUB_USER"),
+                username: var("ORPHEE_HUB_USER"),
             },
         };
-        let token = var("GPT_HUB_TOKEN");
+        let token = var("ORPHEE_HUB_TOKEN");
         let branch = format!("round-trip-{}", std::process::id());
         let dir = tempfile::tempdir().unwrap();
 

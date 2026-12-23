@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -32,7 +33,7 @@ const FIXTURE = path.join(
   '..',
   '..',
   'packages',
-  'gpt-core',
+  'score-core',
   'src',
   '__fixtures__',
   'sample.gp'
@@ -49,12 +50,7 @@ let work: string;
 let sample: Buffer;
 
 async function createScore(name = 'Nightswim'): Promise<string> {
-  const response = await server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name },
-    cookies: { [SESSION_COOKIE]: session },
-  });
+  const response = await createSongWithScore(server, session, name);
   return response.json().id;
 }
 
@@ -108,8 +104,8 @@ async function push(...refs: string[]): Promise<void> {
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-history-'));
-  work = path.join(await mkdtemp(path.join(tmpdir(), 'gpt-work-')), 'clone');
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-history-'));
+  work = path.join(await mkdtemp(path.join(tmpdir(), 'orphee-work-')), 'clone');
   sample = await readFile(FIXTURE);
 
   handle = openDatabase(':memory:');

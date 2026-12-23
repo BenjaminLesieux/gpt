@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { ChevronsUpDownIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +13,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@gpt/ui/dropdown-menu';
+} from '@orphee/ui/dropdown-menu';
 import type { Band } from '@/lib/api';
 import { RenameBandDialog } from './rename-band-dialog';
 
@@ -45,7 +45,7 @@ export function BandSwitcher({ bands, current }: { bands: Band[]; current: Band 
             <DropdownMenuRadioGroup value={current.id}>
               {bands.map((band) => (
                 // On the item and not the group's onValueChange, which stays
-                // silent for the band already open — and from a score, that
+                // silent for the band already open — and from a song, that
                 // band is the way back to its list.
                 <DropdownMenuRadioItem
                   key={band.id}

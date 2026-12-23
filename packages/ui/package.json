@@ -1,5 +1,5 @@
 {
-  "name": "@gpt/ui",
+  "name": "@orphee/ui",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -12,25 +12,25 @@
     "./theme.css": "./src/styles/theme.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./lib/utils": {
-      "@gpt/source": "./src/lib/utils.ts",
+      "@orphee/source": "./src/lib/utils.ts",
       "types": "./dist/lib/utils.d.ts",
       "import": "./dist/lib/utils.js",
       "default": "./dist/lib/utils.js"
     },
     "./lib/time": {
-      "@gpt/source": "./src/lib/time.ts",
+      "@orphee/source": "./src/lib/time.ts",
       "types": "./dist/lib/time.d.ts",
       "import": "./dist/lib/time.js",
       "default": "./dist/lib/time.js"
     },
     "./score/*": {
-      "@gpt/source": "./src/components/score/*.tsx",
+      "@orphee/source": "./src/components/score/*.tsx",
       "types": "./dist/components/score/*.d.ts",
       "import": "./dist/components/score/*.js",
       "default": "./dist/components/score/*.js"
     },
     "./*": {
-      "@gpt/source": "./src/components/ui/*.tsx",
+      "@orphee/source": "./src/components/ui/*.tsx",
       "types": "./dist/components/ui/*.d.ts",
       "import": "./dist/components/ui/*.js",
       "default": "./dist/components/ui/*.js"
@@ -39,8 +39,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
-    "@gpt/alphatab-react": "workspace:^",
-    "@gpt/gpt-core": "workspace:^",
+    "@orphee/alphatab-react": "workspace:^",
+    "@orphee/score-core": "workspace:^",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.3.0",

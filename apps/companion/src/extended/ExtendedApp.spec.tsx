@@ -526,11 +526,11 @@ describe('ExtendedApp', () => {
   });
 
   /**
-   * The clone path. A `gitarpro://` link reaches the host, which raises this
+   * The clone path. A `orphee://` link reaches the host, which raises this
    * window and emits what arrived; everything the dialog says about it is
    * read back from the hub rather than taken from the link.
    */
-  describe('a score arriving on a gitarpro:// link', () => {
+  describe('a score arriving on a orphee:// link', () => {
     const LINK = { hub: 'https://hub.example.com', claim: 'abc123' };
 
     /** Fires the event the host emits when a link lands. */
@@ -628,10 +628,10 @@ describe('ExtendedApp', () => {
   });
 
   /**
-   * `gitarpro://open` — the host has already found the score and switched it
+   * `orphee://open` — the host has already found the score and switched it
    * by the time this window hears about it. Nothing here adopts or redeems.
    */
-  describe('a score opened from a gitarpro://open link', () => {
+  describe('a score opened from a orphee://open link', () => {
     function opened(event: { id: string | null; error: string | null }) {
       const [handler] = ipc.onScoreLinkOpened.mock.lastCall!;
       act(() =>
@@ -758,7 +758,7 @@ describe('ExtendedApp signed out', () => {
 
 describe('a branch and a song that changed the same bars', () => {
   const SAMPLE = new Uint8Array(
-    readFileSync(join(import.meta.dirname, '../../../../packages/gpt-core/src/__fixtures__/sample.gp')),
+    readFileSync(join(import.meta.dirname, '../../../../packages/score-core/src/__fixtures__/sample.gp')),
   );
 
   /** The sample with the first note of bars 5 and 9 of the bass moved to `fret`. */

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Choices, Decision, Side } from '@gpt/gpt-core';
+import type { Choices, Decision, Side } from '@orphee/score-core';
 import { conflictSides, saveChoices, type ConflictSides } from '@/lib/ipc';
 import { readDecisions, type MergeBytes } from '@/lib/score';
 import { loadBlob } from './useVersionBytes';

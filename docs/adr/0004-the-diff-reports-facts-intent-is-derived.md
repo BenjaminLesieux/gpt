@@ -3,7 +3,7 @@
 `ScoreDiff` contains only **changes** — precise, verifiable facts ("this note's
 fret went 14 → 12"). Legible readings such as "a chord was modified" or "this
 passage moved up a semitone" are **intent**, computed *from* the changes by a
-separate layer in `gpt-core`. Intent is never stored in place of the facts it
+separate layer in `score-core`. Intent is never stored in place of the facts it
 summarises.
 
 ## Why derived, not stored
@@ -21,7 +21,7 @@ is a breaking type change, and tests for "did the diff see the right note?"
 become entangled with tests for "how do we phrase it?". Derived, the two are
 tested separately and the phrasing can change without touching the algorithm.
 
-Intent lives in `gpt-core`, not in each consumer: the CLI and the UI need the
+Intent lives in `score-core`, not in each consumer: the CLI and the UI need the
 same sentences, it is testable without a DOM, and duplicating it guarantees
 divergence.
 

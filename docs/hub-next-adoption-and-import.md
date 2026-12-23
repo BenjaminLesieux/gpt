@@ -141,8 +141,8 @@ are pinned to each other by checked-in goldens that both suites assert against.
 including why a second, deliberately unsorted fixture was needed on top of the
 real `.gp` one.
 
-It lives in `apps/hub/src/git/normalize.ts` rather than in `gpt-core`. The hub is
-its only TypeScript consumer, and `gpt-core` builds as one bundled entry, so
+It lives in `apps/hub/src/git/normalize.ts` rather than in `score-core`. The hub is
+its only TypeScript consumer, and `score-core` builds as one bundled entry, so
 importing it would have made the hub take its first workspace dependency and
 carry alphaTab into the Docker image for the sake of a zip utility.
 

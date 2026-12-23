@@ -28,7 +28,7 @@ export async function gitRoutes(fastify: FastifyInstance, opts: GitRoutesOptions
     if (!password) {
       // Without the challenge git gives up instead of asking for credentials.
       reply
-        .header('WWW-Authenticate', 'Basic realm="gitarpro"')
+        .header('WWW-Authenticate', 'Basic realm="orphee"')
         .code(401)
         .send(errorBody('no_credentials', 'This repository needs a username and token.'));
       return;

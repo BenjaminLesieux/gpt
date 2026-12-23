@@ -22,9 +22,9 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "Debug @gpt/hub with Nx",
+      "name": "Debug @orphee/hub with Nx",
       "runtimeExecutable": "pnpm exec",
-      "runtimeArgs": ["nx", "serve", "@gpt/hub"],
+      "runtimeArgs": ["nx", "serve", "@orphee/hub"],
       "env": {
         "NODE_OPTIONS": "--inspect=9230"
       },

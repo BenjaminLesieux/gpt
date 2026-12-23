@@ -5,7 +5,7 @@ export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/apps/hub',
   test: {
-    name: '@gpt/hub',
+    name: '@orphee/hub',
     watch: false,
     globals: true,
     environment: 'node',

@@ -6,7 +6,7 @@
 //!
 //! It fast-forwards or it stops. Locked decision 8 keeps merge out of v1, so a
 //! score that changed in both places is a situation this app reports rather
-//! than resolves — `gpt-core` can merge scores, but nothing here may decide on
+//! than resolves — `score-core` can merge scores, but nothing here may decide on
 //! the user's behalf which bridge was the real one.
 //!
 //! And whatever is on disk is snapshotted before it is replaced, exactly as a

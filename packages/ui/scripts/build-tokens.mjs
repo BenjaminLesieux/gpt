@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Generates src/styles/tokens.css from src/styles/tokens.json, the token file
- * of the Gitarpro design system. tokens.json is the source of truth: edit it,
- * then run `pnpm nx run @gpt/ui:tokens`. `--check` exits non-zero when the
+ * of the Orphée design system. tokens.json is the source of truth: edit it,
+ * then run `pnpm nx run @orphee/ui:tokens`. `--check` exits non-zero when the
  * committed stylesheet has drifted from the JSON instead of writing it.
  *
  * Layout of the output:
@@ -63,7 +63,7 @@ export function buildTokensCss(tokens) {
 
   return [
     `/* ${tokens.name} — generated from tokens.json by scripts/build-tokens.mjs.`,
-    `   Do not edit: change tokens.json and run \`pnpm nx run @gpt/ui:tokens\`. */`,
+    `   Do not edit: change tokens.json and run \`pnpm nx run @orphee/ui:tokens\`. */`,
     '',
     blocks.join('\n\n'),
     '',
@@ -76,7 +76,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const css = buildTokensCss(JSON.parse(readFileSync(SOURCE, 'utf8')));
   if (process.argv.includes('--check')) {
     if (readFileSync(TARGET, 'utf8') !== css) {
-      console.error('tokens.css is out of date with tokens.json — run `pnpm nx run @gpt/ui:tokens`.');
+      console.error('tokens.css is out of date with tokens.json — run `pnpm nx run @orphee/ui:tokens`.');
       process.exit(1);
     }
   } else {

@@ -20,6 +20,14 @@ describe('a score page', () => {
   });
 });
 
+describe('a song page', () => {
+  it('is the app, and a rename to the same path is not', () => {
+    expect(servesShell('GET', '/songs/siion5dajszc6fxoogk6igq6ri')).toBe(true);
+    expect(servesShell('PATCH', '/songs/siion5dajszc6fxoogk6igq6ri')).toBe(false);
+    expect(servesShell('GET', '/songs/siion5dajszc6fxoogk6igq6ri/band')).toBe(false);
+  });
+});
+
 describe('the API under the same prefix', () => {
   it('keeps every path that hangs below a score', () => {
     // The rule this pins: score-scoped data lives one segment deeper than
@@ -45,6 +53,7 @@ describe('the API under the same prefix', () => {
       '/auth/me',
       '/git/x/y.git/info/refs',
       '/health',
+      '/songs/abc/score',
       '/invites/abc',
       '/companion/me',
     ]) {

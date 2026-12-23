@@ -188,13 +188,13 @@ importers:
       '@coderline/alphatab':
         specifier: ^1.8.2
         version: 1.8.2
-      '@gpt/alphatab-react':
+      '@orphee/alphatab-react':
         specifier: workspace:^
         version: link:../../packages/alphatab-react
-      '@gpt/gpt-core':
+      '@orphee/score-core':
         specifier: workspace:^
-        version: link:../../packages/gpt-core
-      '@gpt/ui':
+        version: link:../../packages/score-core
+      '@orphee/ui':
         specifier: workspace:^
         version: link:../../packages/ui
       '@tauri-apps/api':
@@ -237,12 +237,12 @@ importers:
       '@fastify/static':
         specifier: ^10.1.3
         version: 10.1.3
-      '@gpt/gpt-core':
-        specifier: workspace:^
-        version: link:../../packages/gpt-core
       '@node-rs/argon2':
         specifier: ^2.2.0
         version: 2.2.0
+      '@orphee/score-core':
+        specifier: workspace:^
+        version: link:../../packages/score-core
       better-sqlite3:
         specifier: ^13.0.3
         version: 13.0.3
@@ -277,10 +277,10 @@ importers:
       '@coderline/alphatab-vite':
         specifier: 1.9.0-alpha.1785
         version: 1.9.0-alpha.1785(patch_hash=11a6d58e4ef4c4e21d379934253545ae5e5722b7c1396302717e34ccee761a91)(@types/node@24.12.2)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.46.1)(tsx@4.23.13)(yaml@2.8.3)
-      '@gpt/alphatab-react':
+      '@orphee/alphatab-react':
         specifier: workspace:^
         version: link:../../packages/alphatab-react
-      '@gpt/ui':
+      '@orphee/ui':
         specifier: workspace:^
         version: link:../../packages/ui
       '@tanstack/react-form':
@@ -307,11 +307,11 @@ importers:
       '@coderline/alphatab':
         specifier: ^1.8.2
         version: 1.8.2
-      '@gpt/gpt-core':
+      '@orphee/score-core':
         specifier: workspace:^
-        version: link:../gpt-core
+        version: link:../score-core
 
-  packages/gpt-core:
+  packages/score-core:
     dependencies:
       '@coderline/alphatab':
         specifier: ^1.8.2
@@ -322,12 +322,12 @@ importers:
       '@base-ui/react':
         specifier: ^1.4.1
         version: 1.4.1(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
-      '@gpt/alphatab-react':
+      '@orphee/alphatab-react':
         specifier: workspace:^
         version: link:../alphatab-react
-      '@gpt/gpt-core':
+      '@orphee/score-core':
         specifier: workspace:^
-        version: link:../gpt-core
+        version: link:../score-core
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1

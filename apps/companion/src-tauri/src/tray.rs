@@ -9,7 +9,7 @@ use tauri::{
 pub fn init(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let panel_item = MenuItem::with_id(app, "panel", "Panneau rapide", true, None::<&str>)?;
     let extended_item = MenuItem::with_id(app, "extended", "Fenêtre complète", true, None::<&str>)?;
-    let quit_item = MenuItem::with_id(app, "quit", "Quitter Gitarpro", true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "quit", "Quitter Orphée", true, None::<&str>)?;
 
     let menu = Menu::with_items(
         app,
@@ -21,13 +21,13 @@ pub fn init(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
         ],
     )?;
 
-    TrayIconBuilder::with_id("gitarpro")
+    TrayIconBuilder::with_id("orphee")
         .icon(tauri::include_image!("icons/tray.png"))
         // The icon is black-on-alpha; as a template macOS recolours it to match
         // the menu bar, including the inversion under a dark or tinted one. The
-        // app icon cannot do that — it is a colour logotype on an opaque square.
+        // app icon cannot do that — it is a two-colour lyre on an opaque square.
         .icon_as_template(true)
-        .tooltip("Gitarpro")
+        .tooltip("Orphée")
         .menu(&menu)
         // Left click toggles the panel; the menu is right-click only.
         .show_menu_on_left_click(false)

@@ -17,7 +17,7 @@ let root: string;
 let repository: string;
 
 beforeEach(async () => {
-  root = await mkdtemp(path.join(tmpdir(), 'gpt-versions-'));
+  root = await mkdtemp(path.join(tmpdir(), 'orphee-versions-'));
   repository = await createRepository(root, ACCOUNT, SCORE);
 });
 

@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
-import type { Choices } from '@gpt/gpt-core';
+import type { Choices } from '@orphee/score-core';
 
 /**
  * Typed wrappers over the Rust commands — the only place that calls `invoke`.
@@ -460,7 +460,7 @@ export function onPushStatusChanged(
 }
 
 /**
- * A `gitarpro://adopt` link reached this machine. Carries the claim and the
+ * A `orphee://adopt` link reached this machine. Carries the claim and the
  * origin to redeem it at, and no credential — what the claim buys is minted
  * on redemption, which happens back in Rust.
  *
@@ -481,7 +481,7 @@ export function onClaimArrived(
 }
 
 /**
- * What a `gitarpro://open` link came to. `id` is the tracked file, now on
+ * What a `orphee://open` link came to. `id` is the tracked file, now on
  * `branch`; neither `id` nor `error` means this machine does not have the score.
  */
 export interface ScoreLinkOpenedEvent {

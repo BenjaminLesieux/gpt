@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import * as path from 'node:path';
 import { promisify } from 'node:util';
@@ -7,6 +7,7 @@ import { eq } from 'drizzle-orm';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -29,12 +30,7 @@ async function createScore(
   name = 'Bridge rewrite',
   { bandId, cookie = session }: { bandId?: string; cookie?: string } = {}
 ): Promise<LightMyRequestResponse> {
-  return server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name, bandId },
-    cookies: { [SESSION_COOKIE]: cookie },
-  });
+  return createSongWithScore(server, cookie, name, bandId);
 }
 
 /** The band signup made for whoever holds this session. */
@@ -60,7 +56,7 @@ async function signUp(email: string): Promise<{ id: string; session: string; ban
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-scores-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-scores-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);
@@ -91,7 +87,7 @@ afterEach(async () => {
   await rm(gitRoot, { recursive: true, force: true });
 });
 
-describe('POST /scores', () => {
+describe('POST /songs/:id/score', () => {
   it('should hand back the three values companion asks for', async () => {
     // Given / When
     const response = await createScore();
@@ -136,39 +132,7 @@ describe('POST /scores', () => {
     expect(body.url).not.toContain('take');
   });
 
-  it('should trim the name before storing it', async () => {
-    // Given / When
-    const body = (await createScore('   Untitled riff   ')).json();
-
-    // Then
-    expect(body.name).toBe('Untitled riff');
-  });
-
-  it('should refuse a name that is empty once trimmed', async () => {
-    // Given / When
-    const response = await createScore('    ');
-
-    // Then
-    expect(response.statusCode).toBe(400);
-    expect(response.json().error.code).toBe('invalid_request');
-  });
-
-  it('should refuse the request when there is no session', async () => {
-    // Given / When
-    const response = await server.inject({
-      method: 'POST',
-      url: '/scores',
-      payload: { name: 'Bridge rewrite' },
-    });
-
-    // Then
-    expect(response.statusCode).toBe(401);
-    expect(response.json().error.code).toBe('no_session');
-    // And nothing was provisioned on the way to refusing it.
-    expect(await readdir(gitRoot)).toEqual([]);
-  });
-
-  it('should put the score in its creator’s band when none is named', async () => {
+  it('should put the repository under the song’s band', async () => {
     // Given / When
     const created = (await createScore()).json();
 
@@ -179,7 +143,7 @@ describe('POST /scores', () => {
     expect(created.url).toBe(`${PUBLIC_URL}/git/${bandId}/${created.id}.git`);
   });
 
-  it('should put the score in the band it names, when the caller is in it', async () => {
+  it('should put the score in the song’s band, whichever of theirs that is', async () => {
     // Given a player who has joined a drummer's band
     const drummer = await signUp('drummer@example.com');
     addBandMember(handle.db, drummer.bandId, playerId, 'member');
@@ -195,22 +159,6 @@ describe('POST /scores', () => {
       cookies: { [SESSION_COOKIE]: drummer.session },
     });
     expect(theirs.json().map((s: { id: string }) => s.id)).toEqual([created.id]);
-  });
-
-  it('should refuse a band the caller is not in, as if it did not exist', async () => {
-    // Given somebody else's band
-    const stranger = await signUp('stranger@example.com');
-
-    // When
-    const theirs = await createScore('Not mine', { bandId: stranger.bandId });
-    const missing = await createScore('Not mine', { bandId: 'nosuchbandid' });
-
-    // Then
-    expect(theirs.statusCode).toBe(404);
-    expect(theirs.json().error.code).toBe('no_such_band');
-    expect(theirs.json()).toEqual(missing.json());
-    // And nothing was provisioned on the way to refusing it.
-    expect(await readdir(gitRoot)).toEqual([]);
   });
 
   it('should give each score its own repository and its own token', async () => {
@@ -317,7 +265,7 @@ describe('GET /scores', () => {
 });
 
 describe('the handoff', () => {
-  it('should accept a push authenticated only by what POST /scores returned', async () => {
+  it('should accept a push authenticated only by what creating the score returned', async () => {
     // Given a hub whose public origin really is where it listens, so the url
     // it hands back is usable exactly as printed
     await server.close();
@@ -340,12 +288,7 @@ describe('the handoff', () => {
     if (!cookie) throw new Error('signup issued no session cookie');
 
     const created = (
-      await server.inject({
-        method: 'POST',
-        url: '/scores',
-        payload: { name: 'Bridge rewrite' },
-        cookies: { [SESSION_COOKIE]: cookie.value },
-      })
+      await createSongWithScore(server, cookie.value, 'Bridge rewrite')
     ).json();
 
     // When the three values are used the way companion uses them: the url as
@@ -354,7 +297,7 @@ describe('the handoff', () => {
     remote.username = created.username;
     remote.password = created.token;
 
-    const workspace = await mkdtemp(path.join(tmpdir(), 'gpt-handoff-'));
+    const workspace = await mkdtemp(path.join(tmpdir(), 'orphee-handoff-'));
     const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
     await run('git', ['clone', '--quiet', remote.toString(), 'score'], { cwd: workspace, env });
 

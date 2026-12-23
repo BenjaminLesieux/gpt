@@ -1,7 +1,7 @@
 import { Link, createRoute, redirect } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { Logotype } from '@orphee/ui/score/logotype';
 import { AuthForm } from '@/components/auth-form';
-import { Wordmark } from '@/components/wordmark';
 import { connectSearch, type ConnectSearch } from '@/lib/clone-link';
 import { accountQuery, useLogin, useSignup } from '@/lib/queries';
 import { rootRoute, type RouterContext } from './root';
@@ -54,7 +54,7 @@ export function AuthLayout({
   return (
     <main className="flex min-h-dvh items-center justify-center px-6 py-12">
       <div className="flex w-full max-w-[360px] flex-col gap-8">
-        <Wordmark className="text-xl" />
+        <Logotype className="text-xl" />
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-medium leading-tight tracking-tight">{title}</h1>
           {blurb && <p className="text-base leading-normal text-muted-foreground">{blurb}</p>}
