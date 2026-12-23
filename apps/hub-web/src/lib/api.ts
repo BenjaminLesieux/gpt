@@ -19,6 +19,19 @@ export interface Band {
   role: 'owner' | 'member';
 }
 
+/** The hub's own cap. */
+export const MAX_SONG_NAME = 200;
+
+/** What a band works on. `scoreId` is null until somebody tabs it. */
+export interface Song {
+  id: string;
+  bandId: string;
+  name: string;
+  createdAt: string;
+  hasScore: boolean;
+  scoreId: string | null;
+}
+
 /** The one response that ever carries a token value. */
 export interface CreatedScore {
   id: string;
@@ -195,9 +208,10 @@ export interface CompanionToken {
   lastUsedAt: string | null;
 }
 
-/** One score and its band, which the list route does not carry. */
+/** One score, its song and its band, which the list route does not carry. */
 export interface ScoreDetail {
   id: string;
+  songId: string;
   name: string;
   url: string;
   createdAt: string;
@@ -293,14 +307,29 @@ export const api = {
 
   listScores: () => request<Score[]>('/scores'),
 
-  /** A new song in the band, and a score for it. */
-  createScore: async (bandId: string, name: string) => {
-    const song = await request<{ id: string }>(`/bands/${encodeURIComponent(bandId)}/songs`, {
+  /** Newest first, with a score or without. */
+  listSongs: (bandId: string) =>
+    request<Song[]>(`/bands/${encodeURIComponent(bandId)}/songs`),
+
+  /** Not `GET /songs/:id`, for the reason `readScore` gives. */
+  readSong: (id: string) =>
+    request<Song & { band: Band }>(`/songs/${encodeURIComponent(id)}/band`),
+
+  createSong: (bandId: string, name: string) =>
+    request<Song>(`/bands/${encodeURIComponent(bandId)}/songs`, {
       method: 'POST',
       body: JSON.stringify({ name }),
-    });
-    return request<CreatedScore>(`/songs/${encodeURIComponent(song.id)}/score`, { method: 'POST' });
-  },
+    }),
+
+  renameSong: (id: string, name: string) =>
+    request<Song>(`/songs/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ name }),
+    }),
+
+  /** Refused for a song that already has one. */
+  addScore: (songId: string) =>
+    request<CreatedScore>(`/songs/${encodeURIComponent(songId)}/score`, { method: 'POST' }),
 
   /**
    * Writes a score's first version from a file. The body is the bytes
@@ -318,8 +347,8 @@ export const api = {
     ),
 
   /**
-   * The score and its band. Not `GET /scores/:id` — that path is the score's
-   * own page in the browser, and the hub serves the app shell there.
+   * The score and its band. Not `GET /scores/:id` — that path is a page
+   * in the browser, and the hub serves the app shell there.
    */
   readScore: (id: string) =>
     request<ScoreDetail>(`/scores/${encodeURIComponent(id)}/members`),

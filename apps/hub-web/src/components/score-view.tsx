@@ -1,6 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { Link, createRoute } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
 import { Trans, useTranslation } from 'react-i18next';
 import { Kbd } from '@gpt/ui/kbd';
@@ -15,18 +14,16 @@ import { Branches } from '@/components/branches';
 import { VersionInspector } from '@/components/version-inspector';
 import { HubError, type Branch, type Version } from '@/lib/api';
 import { historyQuery, scoreQuery } from '@/lib/queries';
-import { authedRoute } from './authed';
 
 /**
  * One score, and the thing that makes a history worth having: a way to look
  * at it.
  *
  * The history is the page's body, not a tab inside it. Everything above it —
- * the name, the band, the branches in flight — is context for the list, and
+ * the song's heading, the branches in flight — is context for the list, and
  * the list is what the page is for.
  */
-
-function ScorePage() {
+export function ScoreView({ scoreId, children }: { scoreId: string; children: ReactNode }) {
   const { t, i18n } = useTranslation();
   const locale = dateLocale(i18n.language);
   const labels: HistoryLabels = {
@@ -40,7 +37,6 @@ function ScorePage() {
       tracks: (count) => t('history.tracks', { count }),
     },
   };
-  const { scoreId } = scoreRoute.useParams();
   const score = useQuery(scoreQuery(scoreId));
   const history = useInfiniteQuery(historyQuery(scoreId));
 
@@ -89,39 +85,17 @@ function ScorePage() {
   return (
     <div className="flex min-h-0 flex-1">
       <main className="@container flex min-w-0 flex-1 flex-col">
-        <nav className="flex h-10 flex-none items-center gap-3 px-4 text-sm wide:px-6">
-          {score.data && (
-            <Link
-              to="/b/$bandId"
-              params={{ bandId: score.data.band.id }}
-              className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              {t('scores.title')}
-            </Link>
-          )}
-          <span aria-hidden className="text-muted-foreground">
-            /
-          </span>
-          <span className="truncate text-foreground">{score.data?.name ?? '…'}</span>
-        </nav>
+        {children}
 
-        <header className="flex flex-none flex-wrap items-start justify-between gap-6 px-4 pt-4 pb-4 wide:px-6">
-          <div className="flex min-w-0 flex-col gap-2.5">
-            <h1 className="truncate text-2xl leading-tight font-semibold tracking-tight">
-              {score.data?.name ?? ' '}
-            </h1>
-            <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              {/* The clone URL is monospace because it is read character by
-                  character and pasted, not skimmed. Same treatment as the
-                  scores list gives it. */}
-              <span className="truncate font-mono">{score.data?.url}</span>
-              <Rule />
-              <span>{t('score.created', { date: created(score.data?.createdAt, locale) })}</span>
-              <Rule />
-              <span>{state(total, versions, branches, locale, t)}</span>
-            </p>
-          </div>
-        </header>
+        <p className="flex flex-none flex-wrap items-center gap-3 px-4 pt-2.5 pb-4 text-sm text-muted-foreground wide:px-6">
+          {/* The clone URL is monospace because it is read character by
+              character and pasted, not skimmed. */}
+          <span className="truncate font-mono">{score.data?.url}</span>
+          <Rule />
+          <span>{t('score.created', { date: created(score.data?.createdAt, locale) })}</span>
+          <Rule />
+          <span>{state(total, versions, branches, locale, t)}</span>
+        </p>
 
         <Branches scoreId={scoreId} />
 
@@ -253,13 +227,3 @@ function Empty() {
     </div>
   );
 }
-
-export const scoreRoute = createRoute({
-  getParentRoute: () => authedRoute,
-  path: '/scores/$scoreId',
-  loader: ({ context, params }) =>
-    // The score's own row, not the history: the name and the band render
-    // immediately, and only the rows wait on the round-trip over git.
-    context.queryClient.ensureQueryData(scoreQuery(params.scoreId)),
-  component: ScorePage,
-});

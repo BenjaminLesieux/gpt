@@ -182,6 +182,21 @@ describe('renaming a song', () => {
     expect(redeemed.json().name).toBe('Blackbird (live)');
   });
 
+  it('should say which band it is in, to the band only', async () => {
+    // Given
+    const id = await createSong();
+    const stranger = await signUp('stranger@example.com');
+
+    // Then
+    expect((await as(player, 'GET', `/songs/${id}/band`)).json()).toMatchObject({
+      id,
+      name: 'Blackbird',
+      scoreId: null,
+      band: { id: player.bandId, role: 'owner' },
+    });
+    expect((await as(stranger, 'GET', `/songs/${id}/band`)).statusCode).toBe(404);
+  });
+
   it('should be open to any member of the band', async () => {
     // Given
     const id = await createSong();

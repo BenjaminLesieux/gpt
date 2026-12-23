@@ -1,4 +1,5 @@
 /// <reference types='vitest' />
+import type { IncomingMessage } from 'node:http';
 import { resolve } from 'node:path';
 import { alphaTab } from '@coderline/alphatab-vite';
 import tailwindcss from '@tailwindcss/vite';
@@ -10,19 +11,27 @@ import { defaultClientConditions, defineConfig } from 'vite';
  * owns has to reach Fastify in development too — otherwise the dev server
  * answers `/auth/login` with index.html and the session cookie is never set.
  */
-const API_PREFIXES = ['/auth', '/git', '/health', '/invites', '/bands', '/songs/', '/companion/'];
+const API_PREFIXES = [
+  '/auth',
+  '/git',
+  '/health',
+  '/invites',
+  '/bands',
+  '/songs/',
+  '/scores',
+  '/companion/',
+];
 const API_ORIGIN = process.env.HUB_API_ORIGIN ?? 'http://localhost:3000';
 
 /**
- * `/scores` is shared: the list and everything score-scoped are the API, but
- * `/scores/<id>` on its own is a page this dev server has to serve itself.
- * Proxying it sends the browser the hub's built index.html, which points at
- * asset hashes the dev server does not have — a blank screen and a 404.
+ * `/songs/<id>` and `/scores/<id>` are pages this dev server has to serve
+ * itself, inside prefixes that are otherwise the API's. Proxying them sends
+ * the browser the hub's built index.html, which points at asset hashes the dev
+ * server does not have — a blank screen and a 404.
  *
- * The same split the hub makes in `app/plugins/web.ts`; a regex key is how
- * Vite expresses it. Keep the two in step.
+ * The same split the hub makes in `app/plugins/web.ts`. Keep the two in step.
  */
-const SCORE_API = ['^/scores$', '^/scores\\?', '^/scores/[^/]+/'];
+const PAGE = /^\/(scores|songs)\/[^/?]+(\?|$)/;
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
@@ -40,9 +49,14 @@ export default defineConfig(() => ({
     port: 4220,
     host: 'localhost',
     proxy: Object.fromEntries(
-      [...API_PREFIXES, ...SCORE_API].map((prefix) => [
+      API_PREFIXES.map((prefix) => [
         prefix,
-        { target: API_ORIGIN, changeOrigin: false },
+        {
+          target: API_ORIGIN,
+          changeOrigin: false,
+          bypass: (req: IncomingMessage) =>
+            req.method === 'GET' && PAGE.test(req.url ?? '') ? req.url : undefined,
+        },
       ])
     ),
   },

@@ -45,7 +45,7 @@ export function BandSwitcher({ bands, current }: { bands: Band[]; current: Band 
             <DropdownMenuRadioGroup value={current.id}>
               {bands.map((band) => (
                 // On the item and not the group's onValueChange, which stays
-                // silent for the band already open — and from a score, that
+                // silent for the band already open — and from a song, that
                 // band is the way back to its list.
                 <DropdownMenuRadioItem
                   key={band.id}

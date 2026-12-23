@@ -6,11 +6,11 @@
     "copied": "Copied",
     "genericError": "Something went wrong. Try again.",
     "unreachable": "Could not reach the hub. Check your connection.",
-    "yourScores": "Your scores",
+    "yourSongs": "Your songs",
     "unnamedVersion": "Unnamed version",
     "name": "Name",
     "namePlaceholder": "Untitled riff",
-    "nameRequired": "Give the score a name."
+    "nameRequired": "Give the song a name."
   },
   "time": {
     "dayAtTime": "{{day}} at {{time}}"
@@ -44,7 +44,7 @@
       "title": "This link doesn’t work",
       "unknown": "That link does not name anything. Ask for a new one.",
       "footer": "Ask whoever invited you to send you a new one.",
-      "goToScores": "Go to your scores"
+      "goToSongs": "Go to your songs"
     },
     "title": "Join “{{band}}”",
     "blurb": "{{invitedBy}} invited you. You’ll be able to open every score in the band, read every version and save your own.",
@@ -73,26 +73,61 @@
     "copyAllLabel": "Copy all three values",
     "done": "I've pasted them — done"
   },
-  "scores": {
-    "title": "Scores",
-    "upstreamDown": "Can't reach the sync server right now. Your scores and everything you've saved are safe — you just can't add a new score until it's back.",
-    "tryAgain": "Try again",
-    "unavailable": "Unavailable while the server is down",
-    "import": "Import a score",
-    "create": "Create score",
-    "loading": "Loading your scores.",
-    "loadFailed": "Could not load your scores.",
-    "empty": "A score is one song, versioned. Create one and every save in Guitar Pro lands here.",
-    "importExisting": "Import a file you already have",
-    "caption": "A square is a computer this score has reached. Token values are never shown again after a score is created — each machine gets its own.",
+  "songs": {
+    "title": "Songs",
+    "new": "New song",
+    "loading": "Loading your songs.",
+    "loadFailed": "Could not load your songs.",
+    "empty": "A song is anything the band is working on, tabbed or not. Add one, then give it a score when there is something to write down.",
+    "caption": "A square is a computer the song's score has reached. Token values are never shown again after a score is created — each machine gets its own.",
     "columns": {
-      "name": "Name",
-      "url": "Clone URL",
+      "name": "Song",
+      "score": "Score",
       "created": "Created",
       "synced": "Synced on",
       "actions": "Actions"
     },
     "createdToday": "Today, {{time}}",
+    "hasScore": "Yes",
+    "noScore": "Not yet"
+  },
+  "song": {
+    "new": {
+      "title": "New song",
+      "description": "A name is enough. The score can come later.",
+      "submit": "Add song"
+    },
+    "addScore": {
+      "open": "Add a score",
+      "title": "Add a score to “{{name}}”",
+      "description": "Import a file you already have, or leave it out to start from an empty score.",
+      "submit": "Add score"
+    },
+    "file": {
+      "label": "Guitar Pro file (optional)",
+      "description": "{{extensions}}. It becomes the score's first version, exactly as if you had saved it from the companion.",
+      "tooLarge": "That file is over 32 MB, which is more than the hub takes."
+    },
+    "saving": "Saving…",
+    "importing": "Importing…",
+    "retry": "Try again",
+    "stranded": {
+      "score": "“{{name}}” is saved, but its score is not. Trying again adds the score to the same song.",
+      "file": "“{{name}}” has its score, but the file did not make it. Send it again, or save to it from the companion."
+    },
+    "rename": {
+      "open": "Rename “{{name}}”",
+      "submit": "Rename",
+      "saving": "Renaming…"
+    },
+    "noScore": {
+      "title": "No score yet.",
+      "body": "Add one to keep every version of it here and share it with the band."
+    }
+  },
+  "scores": {
+    "upstreamDown": "Can't reach the sync server right now. Your scores and everything you've saved are safe — you just can't add a new score until it's back.",
+    "tryAgain": "Try again",
     "setupUnfinished": "Setup unfinished",
     "finishing": "Finishing…",
     "finishSetup": "Finish setup",
@@ -105,23 +140,6 @@
       "lastVersion": "{{name}} — last version {{when}}",
       "noVersions": "{{name}} — has the score, no versions saved from it yet"
     }
-  },
-  "create": {
-    "title": "Create score",
-    "description": "Give it the song's name. This takes a few seconds — we're setting up storage for it on the server.",
-    "settingUp": "Setting up “{{name}}”…",
-    "submit": "Create"
-  },
-  "import": {
-    "title": "Import a score",
-    "file": "File",
-    "description": "A Guitar Pro file — {{extensions}}. It becomes the score's first version, exactly as if you had saved it from the companion.",
-    "tooLarge": "That file is over 32 MB, which is more than the hub takes.",
-    "resending": "Sending the file again…",
-    "importing": "Importing…",
-    "stranded": "“{{name}}” was created, but the file did not make it. The score and its sign-in details are real — only the music is missing, which is the same state a score is in before its first save. Send the file again, or push to it from the companion.",
-    "retry": "Try the file again",
-    "submit": "Import"
   },
   "clone": {
     "title": "Add “{{name}}” to this computer",

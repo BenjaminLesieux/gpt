@@ -89,6 +89,26 @@ export async function songRoutes(fastify: FastifyInstance, opts: SongRoutesOptio
     }
   );
 
+  /**
+   * One song and the band it belongs to. Not a bare `GET /songs/:id`: that
+   * path is the song's page. See `PAGE` in `app/plugins/web.ts`.
+   */
+  fastify.get('/songs/:id/band', async (request, reply) => {
+    const account = requireAccount(db, request, reply, cookieSecure);
+    if (!account) return reply;
+
+    const { id } = request.params as { id: string };
+    const song = readMemberSong(db, id, account.id);
+    if (!song) {
+      return reply.code(404).send(errorBody('no_such_song', 'No song with that id.'));
+    }
+
+    return reply.send({
+      ...serializeSong(song),
+      band: readMemberBand(db, song.bandId, account.id),
+    });
+  });
+
   /** Any member may: a band decides together, and only its own name is the owner's. */
   fastify.patch('/songs/:id', async (request, reply) => {
     const account = requireAccount(db, request, reply, cookieSecure);

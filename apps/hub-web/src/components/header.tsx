@@ -37,7 +37,7 @@ export function Header({
             hasn't been. */}
         <Link
           to="/"
-          aria-label={t('common.yourScores')}
+          aria-label={t('common.yourSongs')}
           className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           <Wordmark className="text-md" />

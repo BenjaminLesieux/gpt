@@ -44,7 +44,7 @@ export function CompanionDevices() {
               <TableHead className={HEAD}>{t('devices.columns.device')}</TableHead>
               <TableHead className={`${HEAD} w-[190px]`}>{t('devices.columns.lastSeen')}</TableHead>
               <TableHead className={`${HEAD} w-[140px]`}>
-                <span className="sr-only">{t('scores.columns.actions')}</span>
+                <span className="sr-only">{t('songs.columns.actions')}</span>
               </TableHead>
             </TableRow>
           </TableHeader>
