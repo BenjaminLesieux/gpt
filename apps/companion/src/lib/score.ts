@@ -31,8 +31,7 @@ export interface MergeBytes {
 /** What has to be chosen, or `null` where the two cannot be combined here. */
 export function readDecisions(bytes: MergeBytes): Decision[] | null {
   const [base, song, branch] = [bytes.base, bytes.song, bytes.branch].map(parseScore);
-  const decisions = decisionsOf(mergeScores(base, song, branch));
-  return decisions.length > 0 && !canCombine(base, song, branch) ? null : decisions;
+  return canCombine(base, song, branch) ? decisionsOf(mergeScores(base, song, branch)) : null;
 }
 
 /** The merged score as a `.gp`. Throws rather than return one that won't open. */

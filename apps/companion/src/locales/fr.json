@@ -59,12 +59,14 @@
       "landed": "Intégrée dans main",
       "clean": "S’intégrerait sans conflit — ce hub est en essai à blanc",
       "waiting": "En attente — le groupe est consulté d'abord",
+      "conflicts_zero": "Rien n'a été intégré — à toi de voir",
       "conflicts_one": "{{count}} mesure demande une décision",
       "conflicts_other": "{{count}} mesures demandent une décision",
       "unreadable": "Le hub n'a pas pu lire cette branche — rien n'a été intégré",
       "upToDate": "Rien à intégrer — main l'a déjà",
       "mainMoved": "Quelqu'un a intégré en même temps — réessaie",
-      "decide": "Choisir…"
+      "decide": "Choisir…",
+      "why": "Voir pourquoi…"
     }
   },
   "extended": {
@@ -220,7 +222,7 @@
     "resolve": {
       "waiting_one": "{{count}} choix à faire avant que « {{branch}} » rejoigne le morceau.",
       "waiting_other": "{{count}} choix à faire avant que « {{branch}} » rejoigne le morceau.",
-      "cannot": "Le morceau et « {{branch}} » ont changé tous les deux, et Orphée ne peut pas les combiner : des pistes ont été ajoutées, supprimées ou déplacées, des mesures supprimées, ou une deuxième portée modifiée.",
+      "cannot": "Le morceau et « {{branch}} » ont changé tous les deux, et Orphée ne peut pas les combiner : la branche a ajouté une piste ou modifié une deuxième portée, ou des pistes ou des mesures ont été déplacées ou supprimées.",
       "open": "Choisir…",
       "close": "Retour aux versions",
       "list": "Choix à faire",

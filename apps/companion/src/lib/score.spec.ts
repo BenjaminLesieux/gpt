@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { rendering, Settings } from '@coderline/alphatab';
+import { exporter, rendering, Settings } from '@coderline/alphatab';
 import type { Score } from '@orphee/score-core';
 import { describe, expect, it } from 'vitest';
-import { cutLinksBefore, parseScore } from './score';
+import { cutLinksBefore, parseScore, readDecisions } from './score';
 
 const SAMPLE = readFileSync(
   join(import.meta.dirname, '../../../../packages/score-core/src/__fixtures__/sample.gp'),
@@ -26,6 +26,21 @@ function draws(score: Score, track: number, first: number): boolean {
   }
   return !failed;
 }
+
+describe('readDecisions', () => {
+  // The hub refuses this landing, so the window has to have something to say.
+  it('says two versions cannot be combined even when nothing conflicts', () => {
+    const base = new Uint8Array(SAMPLE);
+    const score = parseScore(base);
+    const added = parseScore(base).tracks[0];
+    added.name = 'Keys';
+    score.addTrack(added);
+    const longer = new exporter.Gp7Exporter().export(score, null);
+
+    expect(readDecisions({ base, song: base, branch: longer })).toBeNull();
+    expect(readDecisions({ base, song: longer, branch: base })).toEqual([]);
+  });
+});
 
 describe('cutLinksBefore', () => {
   it('lets alphaTab draw a passage that a tie or slur enters from before', () => {

@@ -354,6 +354,14 @@ describe('PanelApp', () => {
         },
         /2 bars need a decision/,
       ],
+      [
+        {
+          status: 'conflicts',
+          cleanBars: 0,
+          conflicts: [{ bar: null, track: null, description: 'cannot be combined' }],
+        },
+        /Nothing landed — this one needs you/,
+      ],
       [{ status: 'unreadable' }, /couldn't read/],
       [{ status: 'up_to_date' }, /Nothing to land/],
       [{ status: 'main_moved' }, /Someone landed at the same time — try again/],
