@@ -7,7 +7,7 @@ describe('cloneLink', () => {
   it('carries the origin and the claim, and nothing else', () => {
     const link = new URL(cloneLink('https://hub.example.com', CODE));
 
-    expect(link.protocol).toBe('gitarpro:');
+    expect(link.protocol).toBe('orphee:');
     expect(link.host).toBe('adopt');
     expect([...link.searchParams.keys()].sort()).toEqual(['claim', 'hub']);
     expect(link.searchParams.get('hub')).toBe('https://hub.example.com');
@@ -39,7 +39,7 @@ describe('openLink', () => {
   it('names the hub, the score and the branch, and nothing else', () => {
     const link = new URL(openLink('https://hub.example.com', 's9q3v1', 'new chorus/sam'));
 
-    expect(link.protocol).toBe('gitarpro:');
+    expect(link.protocol).toBe('orphee:');
     expect(link.host).toBe('open');
     expect([...link.searchParams.keys()].sort()).toEqual(['branch', 'hub', 'score']);
     expect(link.searchParams.get('hub')).toBe('https://hub.example.com');

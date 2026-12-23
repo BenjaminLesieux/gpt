@@ -1,5 +1,5 @@
 {
-  "name": "@gpt/alphatab-react",
+  "name": "@orphee/alphatab-react",
   "version": "0.0.1",
   "type": "module",
   "main": "./dist/index.js",
@@ -8,7 +8,7 @@
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "@gpt/source": "./src/index.ts",
+      "@orphee/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "@coderline/alphatab": "^1.8.2",
-    "@gpt/gpt-core": "workspace:^"
+    "@orphee/score-core": "workspace:^"
   }
 }

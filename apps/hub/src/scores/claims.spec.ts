@@ -23,7 +23,7 @@ let gitRoot: string;
 let session: string;
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-claims-'));
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-claims-'));
 
   handle = openDatabase(':memory:');
   migrateToLatest(handle.db, MIGRATIONS);
@@ -100,7 +100,7 @@ describe('POST /scores/:id/clone-claims', () => {
     const body = response.json();
     expect(body.code).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(body.scoreName).toBe('Blackbird');
-    // The value that ends up in a gitarpro:// URL is a claim and nothing else.
+    // The value that ends up in a orphee:// URL is a claim and nothing else.
     expect(body).not.toHaveProperty('token');
     expect(body).not.toHaveProperty('url');
     expect(new Date(body.expiresAt).getTime() - Date.now()).toBeLessThanOrEqual(CLAIM_TTL_MS);

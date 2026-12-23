@@ -301,6 +301,7 @@ async function mergeBase(repository: string, name: string): Promise<string | nul
     .catch(() => null);
 }
 
+// The product's old name, kept: it is matched against commits already written.
 const PLACEHOLDER_EMAIL = 'companion@gitarpro.app';
 
 function parseLog(out: string): Version[] {

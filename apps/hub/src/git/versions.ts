@@ -23,10 +23,10 @@ const BLOB_MODE = '100644';
 /**
  * commit-tree refuses to run without an identity, and a bare repository on a
  * server has no user to borrow one from. Naming the hub rather than reusing
- * companion's `companion@gitarpro.app` keeps the two sides' commits legible
- * to whoever later reads the history wondering where a version came from.
+ * a member's address keeps the two sides' commits legible to
+ * whoever later reads the history wondering where a version came from.
  */
-const AUTHOR = { name: 'Orphée', email: 'hub@gitarpro.app' };
+const AUTHOR = { name: 'Orphée', email: 'hub@orphee.app' };
 
 export type FirstVersion =
   | { status: 'written'; commit: string }

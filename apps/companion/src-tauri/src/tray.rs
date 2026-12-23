@@ -21,7 +21,7 @@ pub fn init(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
         ],
     )?;
 
-    TrayIconBuilder::with_id("gitarpro")
+    TrayIconBuilder::with_id("orphee")
         .icon(tauri::include_image!("icons/tray.png"))
         // The icon is black-on-alpha; as a template macOS recolours it to match
         // the menu bar, including the inversion under a dark or tinted one. The

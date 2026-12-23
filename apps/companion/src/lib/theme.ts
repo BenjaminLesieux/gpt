@@ -12,7 +12,7 @@ export type ThemePreference = Theme | 'system';
  * paint. Both windows load from the same origin, so they share this key and
  * the `storage` event keeps them in step.
  */
-export const THEME_STORAGE_KEY = 'gitarpro.theme';
+export const THEME_STORAGE_KEY = 'orphee.theme';
 
 const LIGHT_QUERY = '(prefers-color-scheme: light)';
 

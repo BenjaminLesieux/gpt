@@ -5,7 +5,7 @@
 (function () {
   var theme;
   try {
-    var stored = localStorage.getItem('gitarpro.theme');
+    var stored = localStorage.getItem('orphee.theme');
     if (stored === 'dark' || stored === 'light') theme = stored;
   } catch (e) {}
   if (!theme) {

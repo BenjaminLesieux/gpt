@@ -25,7 +25,7 @@ pub fn start(app: AppHandle) {
     app.manage(Ready::default());
     std::thread::spawn(move || loop {
         if let Err(err) = tauri::async_runtime::block_on(fetch(&app)) {
-            eprintln!("[gitarpro] update check failed: {err}");
+            eprintln!("[orphee] update check failed: {err}");
         }
         std::thread::sleep(EVERY);
     });

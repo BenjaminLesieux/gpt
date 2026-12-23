@@ -15,7 +15,7 @@ const MIGRATIONS = path.join(import.meta.dirname, 'migrations');
  * journal is what the migrator walks, so truncating it is the whole trick.
  */
 async function migrationsBefore(tag: string): Promise<string> {
-  const folder = await mkdtemp(path.join(tmpdir(), 'gpt-migrations-'));
+  const folder = await mkdtemp(path.join(tmpdir(), 'orphee-migrations-'));
   await cp(MIGRATIONS, folder, { recursive: true });
 
   const journalPath = path.join(folder, 'meta', '_journal.json');

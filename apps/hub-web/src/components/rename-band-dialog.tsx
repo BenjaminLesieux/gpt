@@ -1,6 +1,6 @@
 import { useForm } from '@tanstack/react-form';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -9,9 +9,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@gpt/ui/dialog';
-import { Field, FieldError, FieldLabel } from '@gpt/ui/field';
-import { Input } from '@gpt/ui/input';
+} from '@orphee/ui/dialog';
+import { Field, FieldError, FieldLabel } from '@orphee/ui/field';
+import { Input } from '@orphee/ui/input';
 import { HubError, type Band } from '@/lib/api';
 import { useRenameBand } from '@/lib/queries';
 

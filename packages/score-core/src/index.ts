@@ -1,7 +1,7 @@
 // AlphaTab model type aliases — use model.X for instance-type annotations.
 export type { Score, Track, Staff, Bar, Voice, Beat, Note, MasterBar } from "./types/score";
 
-// GPT-specific diff/version control types
+// Score-specific diff/version control types
 export type {
   ScoreDiff,
   MeasureDiff,

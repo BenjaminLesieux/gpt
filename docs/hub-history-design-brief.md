@@ -11,7 +11,7 @@ below. Paste it whole.
 > where the data below comes from. This brief deliberately asks only for what a
 > `git log --all` plus `score_members` and `score_pushes` can answer. Anything
 > needing notation rendering stays out: Decision 7 says the hub reports and the
-> companion resolves, and `hub-web` depends on neither alphaTab nor `gpt-core`.
+> companion resolves, and `hub-web` depends on neither alphaTab nor `score-core`.
 
 ---
 

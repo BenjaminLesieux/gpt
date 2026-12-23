@@ -223,7 +223,7 @@ workspace runs vitest. Add `.env` to `.gitignore`
 `eslint.config.mjs` — the root config is per-path opt-in, so an unregistered
 project is linted by nothing. Env validation, health route, and
 `src/forgejo/` implementing M1's three calls against mocked HTTP.
-*Gate: `pnpm nx serve @gpt/hub` responds; `pnpm nx test @gpt/hub` passes;
+*Gate: `pnpm nx serve @orphee/hub` responds; `pnpm nx test @orphee/hub` passes;
 `pnpm lint` covers the new files (verify by breaking one deliberately).*
 
 The Drizzle schema does **not** land here as an empty file: `AGENTS.md` bans

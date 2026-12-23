@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, GitCompareArrows, History as HistoryIcon } from 'lucide-react';
-import { Button } from '@gpt/ui/button';
-import { ScrollArea } from '@gpt/ui/scroll-area';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@gpt/ui/tooltip';
+import { Button } from '@orphee/ui/button';
+import { ScrollArea } from '@orphee/ui/scroll-area';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@orphee/ui/tooltip';
 import type { Version } from '@/lib/ipc';
-import { dateLocale } from '@gpt/ui/lib/time';
-import { cn } from '@gpt/ui/lib/utils';
-import { HistoryList, HistorySkeleton, type HistoryLabels } from '@gpt/ui/score/history';
+import { dateLocale } from '@orphee/ui/lib/time';
+import { cn } from '@orphee/ui/lib/utils';
+import { HistoryList, HistorySkeleton, type HistoryLabels } from '@orphee/ui/score/history';
 import type { History } from './useHistory';
 
 interface TimelineProps {

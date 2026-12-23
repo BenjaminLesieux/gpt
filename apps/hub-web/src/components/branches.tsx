@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
-import { Toggle } from '@gpt/ui/toggle';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@gpt/ui/tooltip';
-import { dateLocale, since } from '@gpt/ui/lib/time';
+import { Button } from '@orphee/ui/button';
+import { Toggle } from '@orphee/ui/toggle';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@orphee/ui/tooltip';
+import { dateLocale, since } from '@orphee/ui/lib/time';
 import { HubError, type BranchDetail, type Landing } from '@/lib/api';
 import { conflictBars, conflictPlace, sharedTracks } from '@/lib/branches';
 import { DOWNLOAD_URL, openLink } from '@/lib/clone-link';
@@ -118,7 +118,7 @@ function Decision({
 }) {
   const { t } = useTranslation();
   const land = useLandBranch(scoreId);
-  // A gitarpro:// link with nothing behind it fails silently, so once it has
+  // A orphee:// link with nothing behind it fails silently, so once it has
   // been pressed the way to get the app sits under it.
   const [opened, setOpened] = useState(false);
 

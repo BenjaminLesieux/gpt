@@ -1,4 +1,4 @@
-# @gpt/alphatab-react — Implementation Plan
+# @orphee/alphatab-react — Implementation Plan
 
 ## Status
 
@@ -88,7 +88,7 @@ case of "just show me the score." It accepts the union of `RootProps` and
 ### 2.1 Simple rendering
 
 ```tsx
-import { TabScore, darkTheme } from "@gpt/alphatab-react";
+import { TabScore, darkTheme } from "@orphee/alphatab-react";
 
 function Sheet({ url }: { url: string }) {
   return (
@@ -108,7 +108,7 @@ function Sheet({ url }: { url: string }) {
 ### 2.2 Custom layout with controls
 
 ```tsx
-import { AlphaTab, usePlayback, useScore, usePlayerPosition } from "@gpt/alphatab-react";
+import { AlphaTab, usePlayback, useScore, usePlayerPosition } from "@orphee/alphatab-react";
 
 function Player({ src }: { src: string }) {
   return (

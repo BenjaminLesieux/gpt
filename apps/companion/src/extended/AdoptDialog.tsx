@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TriangleAlert } from 'lucide-react';
-import { Badge } from '@gpt/ui/badge';
-import { Button } from '@gpt/ui/button';
+import { Badge } from '@orphee/ui/badge';
+import { Button } from '@orphee/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -10,13 +10,13 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@gpt/ui/dialog';
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@gpt/ui/empty';
-import { Input } from '@gpt/ui/input';
-import { Label } from '@gpt/ui/label';
-import { ScrollArea } from '@gpt/ui/scroll-area';
-import { Skeleton } from '@gpt/ui/skeleton';
-import { Spinner } from '@gpt/ui/spinner';
+} from '@orphee/ui/dialog';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@orphee/ui/empty';
+import { Input } from '@orphee/ui/input';
+import { Label } from '@orphee/ui/label';
+import { ScrollArea } from '@orphee/ui/scroll-area';
+import { Skeleton } from '@orphee/ui/skeleton';
+import { Spinner } from '@orphee/ui/spinner';
 import {
   adoptScore,
   listScores,

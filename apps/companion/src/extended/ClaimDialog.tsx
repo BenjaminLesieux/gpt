@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CircleAlert } from 'lucide-react';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -9,8 +9,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@gpt/ui/dialog';
-import { Spinner } from '@gpt/ui/spinner';
+} from '@orphee/ui/dialog';
+import { Spinner } from '@orphee/ui/spinner';
 import {
   adoptClaim,
   peekClaim,

@@ -15,7 +15,7 @@ The hub serves git itself — see [ADR 0006](adr/0006-the-hub-serves-git-itself.
 One process, one port:
 
 ```bash
-pnpm nx serve @gpt/hub
+pnpm nx serve @orphee/hub
 ```
 
 That listens on <http://localhost:3000>, creates `apps/hub/hub.sqlite` on
@@ -56,7 +56,7 @@ why the check below also covers a real HTTPS host.
 
 ## The walkthrough
 
-Start the app with `pnpm nx dev @gpt/companion`.
+Start the app with `pnpm nx dev @orphee/companion`.
 
 **Push**
 
@@ -119,6 +119,6 @@ rm -rf apps/hub/hub.sqlite apps/hub/git-repos
 That is the hub's entire state: the database holds the account, the score row
 and the token's hash, and the directory holds the scores themselves.
 
-The token stays in your login keychain under service `com.gitarpro.companion`.
+The token stays in your login keychain under service `com.orphee.companion`.
 Clearing the remote in the settings dialog deletes it; Keychain Access will
 show any that survive.

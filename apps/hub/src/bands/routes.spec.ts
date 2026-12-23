@@ -47,7 +47,7 @@ beforeEach(async () => {
   await server.register(app, {
     db: handle.db,
     cookieSecure: false,
-    gitRoot: '/tmp/gpt-unused',
+    gitRoot: '/tmp/orphee-unused',
     publicUrl: 'http://localhost',
   });
   await server.ready();

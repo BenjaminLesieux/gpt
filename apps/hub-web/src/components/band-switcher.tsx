@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { ChevronsUpDownIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +13,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@gpt/ui/dropdown-menu';
+} from '@orphee/ui/dropdown-menu';
 import type { Band } from '@/lib/api';
 import { RenameBandDialog } from './rename-band-dialog';
 

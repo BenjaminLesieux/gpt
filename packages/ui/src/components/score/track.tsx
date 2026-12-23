@@ -1,4 +1,4 @@
-import type { Instrument } from '@gpt/gpt-core';
+import type { Instrument } from '@orphee/score-core';
 
 /**
  * The class that sets `--track` (and with it the `bg-track`/`text-track`

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { ScrollArea } from '@gpt/ui/scroll-area';
+import { ScrollArea } from '@orphee/ui/scroll-area';
 import type { Version } from '@/lib/ipc';
-import { dateLocale, formatRelative } from '@gpt/ui/lib/time';
+import { dateLocale, formatRelative } from '@orphee/ui/lib/time';
 
 /**
  * The active file's recent named versions, newest first.

@@ -42,8 +42,8 @@ export default defineConfig(() => ({
     },
     // Workspace packages publish their TypeScript sources under this
     // condition, the same one tsconfig.base.json resolves types through.
-    // Without it @gpt/ui resolves to a dist nothing in dev rebuilds.
-    conditions: ['@gpt/source', ...defaultClientConditions],
+    // Without it @orphee/ui resolves to a dist nothing in dev rebuilds.
+    conditions: ['@orphee/source', ...defaultClientConditions],
   },
   server: {
     port: 4220,

@@ -117,7 +117,7 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
   /**
    * Mints a claim the browser can hand to the companion, and answers nothing
    * else. Deliberately not the credential itself: this response is on its way
-   * into a `gitarpro://` URL, which LaunchServices routes to whichever
+   * into a `orphee://` URL, which LaunchServices routes to whichever
    * installed app registered the scheme and which a browser may or may not
    * write to history. What travels there buys one score, once, for five
    * minutes — see `claims.ts`.

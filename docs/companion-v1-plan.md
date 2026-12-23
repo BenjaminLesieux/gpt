@@ -13,11 +13,11 @@ Orphée pivots from a full Electron desktop app to a **resident companion app** 
 3. **Two-tier history** (IntelliJ local-history model):
    - Every Guitar Pro save of a tracked file → silent **auto-snapshot** (unnamed, auto-pruned).
    - Hotkey commit → **named version**. Only named versions form the official history and get pushed.
-4. **Real git, fully hidden.** One bare repo per tracked file under the app data dir. Named versions = commits on `main`; auto-snapshots = commits on `refs/snapshots` (pruning = dropping/rewriting that ref). Git only stores; all semantic diffing stays in `gpt-core`. User never sees git concepts.
-5. **Tauri v2** (not Electron). macOS first, Windows later. Rust side: libgit2 (`git2` crate), fs watching (`notify` crate), tray, global shortcut. UI stays React; `gpt-core` and `alphatab-react` are reused in the webview.
-6. **Keep the Nx workspace.** Keep `packages/gpt-core` and `packages/alphatab-react`. New app: `apps/companion`. Delete `apps/desktop`, `apps/desktop-e2e` and `apps/cli` once companion replaces them (M6) — the CLI's only unique feature is the `normalize-gp` git clean filter, which decision 4 and the constraints below forbid using anyway.
+4. **Real git, fully hidden.** One bare repo per tracked file under the app data dir. Named versions = commits on `main`; auto-snapshots = commits on `refs/snapshots` (pruning = dropping/rewriting that ref). Git only stores; all semantic diffing stays in `score-core`. User never sees git concepts.
+5. **Tauri v2** (not Electron). macOS first, Windows later. Rust side: libgit2 (`git2` crate), fs watching (`notify` crate), tray, global shortcut. UI stays React; `score-core` and `alphatab-react` are reused in the webview.
+6. **Keep the Nx workspace.** Keep `packages/score-core` and `packages/alphatab-react`. New app: `apps/companion`. Delete `apps/desktop`, `apps/desktop-e2e` and `apps/cli` once companion replaces them (M6) — the CLI's only unique feature is the `normalize-gp` git clean filter, which decision 4 and the constraints below forbid using anyway.
 7. **Optional git remote from v1.** Per-file (or global) remote URL + token/SSH auth. Push is async, background, best-effort (silent retry, discreet failure badge). **A local commit must never fail or block because of the network.**
-8. **No merge / no branches in v1.** gpt-core's merge code stays in the package (tested), zero UI on it. Extended window v1 scope: version timeline (+ access to auto-snapshots for recovery), visual diff between any two versions, restore a version (safety snapshot first), audio playback via alphaTab.
+8. **No merge / no branches in v1.** score-core's merge code stays in the package (tested), zero UI on it. Extended window v1 scope: version timeline (+ access to auto-snapshots for recovery), visual diff between any two versions, restore a version (safety snapshot first), audio playback via alphaTab.
 9. **Hosting platform: deferred, contract sealed.** Later platform = vanilla unmodified git server (Forgejo/Gitea) + separate Orphée web app with its own DB (accounts, share links, comments, parsed-score cache). Git = source of truth for scores/history; DB = social/meta only. **No custom sync protocol, ever.** v1 only needs to push to a standard git URL. *Half superseded:* the hub serves git itself rather than fronting Forgejo — see [ADR 0006](adr/0006-the-hub-serves-git-itself.md). The sealed part held: the companion still only pushes to a standard git URL, which is why the change cost it nothing.
 10. **Transition.** Current WIP is committed as-is on `feat/this-is-the-beginning` (archive). Pivot work happens on a fresh branch off it (or main after merge — owner's call).
 
@@ -27,15 +27,15 @@ Orphée pivots from a full Electron desktop app to a **resident companion app** 
 apps/companion/            # Tauri v2 app
   src-tauri/               # Rust: tray, global shortcut, windows, git2, notify watcher, IPC commands
   src/                     # React UI (panel + extended window)
-packages/gpt-core/         # unchanged — parse/serialize/diff/normalize .gp
+packages/score-core/         # unchanged — parse/serialize/diff/normalize .gp
 packages/alphatab-react/   # unchanged — score rendering
 ```
 
 - **App data** (`~/Library/Application Support/Orphée/`): `config.json` (tracked files: id, absolute path, remote URL, prefs) + `repos/<id>/` (bare git repos).
 - **Windows (Tauri):** panel = frameless, always-created-hidden webview toggled by hotkey/tray (show/hide, never recreate — must appear <100ms), hides on blur. Extended window = normal decorated window, lazily created.
-- **Commit pipeline (both tiers):** read `.gp` → normalize → write blob/tree/commit to the bare repo via git2. All of it in the Rust host: auto-snapshots fire from the watcher thread and must never depend on a live webview. Normalization is therefore a Rust port of `gpt-core/normalizeGp` (`src-tauri/src/normalize.rs`) — pure zip-container surgery, no score semantics. Git filters remain forbidden by design.
+- **Commit pipeline (both tiers):** read `.gp` → normalize → write blob/tree/commit to the bare repo via git2. All of it in the Rust host: auto-snapshots fire from the watcher thread and must never depend on a live webview. Normalization is therefore a Rust port of `score-core/normalizeGp` (`src-tauri/src/normalize.rs`) — pure zip-container surgery, no score semantics. Git filters remain forbidden by design.
 - **IPC surface (Rust commands, roughly):** `listTrackedFiles`, `trackFile(path)`, `untrackFile(id)`, `getActiveFile`, `commitNamed(id, message)`, `listVersions(id)`, `listSnapshots(id)`, `getVersionBlob(id, ref)`, `restoreVersion(id, ref)`, `setRemote(id, url, auth)`, `pushStatus(id)`. Watcher emits `file-saved` events to the webview.
-- **Diff view:** load two blobs → `gpt-core` parse + diff → render with `alphatab-react` + custom annotations (changed measures/tracks highlighted). This is the killer feature; budget polish time for it.
+- **Diff view:** load two blobs → `score-core` parse + diff → render with `alphatab-react` + custom annotations (changed measures/tracks highlighted). This is the killer feature; budget polish time for it.
 
 ## Milestones
 
@@ -49,7 +49,7 @@ packages/alphatab-react/   # unchanged — score rendering
 
 M3 added two commands the contract in M2 did not anticipate, both because the panel was otherwise a dead end: `pickAndTrackFile` (nothing could be tracked from the UI at all) and `setActiveFile` (the switcher needs a manual override — the host only moved the active file on save or commit). The picker runs host-side and holds the panel open while the modal has focus.
 
-**M4 — Extended window.** ✅ Timeline of named versions + snapshot recovery view; visual diff (gpt-core + alphatab-react); restore with pre-restore safety snapshot; audio playback of a version.
+**M4 — Extended window.** ✅ Timeline of named versions + snapshot recovery view; visual diff (score-core + alphatab-react); restore with pre-restore safety snapshot; audio playback of a version.
 
 M4 needed no new Rust: M2's `listVersions` / `listSnapshots` / `getVersionBlob` / `restoreVersion` covered it. Two things did change outside the UI. The webview CSP had to allow `blob:` scripts and workers — alphaTab renders through a worker and plays through an audio worklet. And bringing alphaTab into a Vite 8 (rolldown) app extended the existing `@coderline/alphatab-vite` patch: the bridge that re-wraps Vite plugins per environment also re-wraps rolldown's *builtin* plugins, whose bindings reject a `transform` whose options carry no `moduleType`.
 
@@ -57,7 +57,7 @@ M4 needed no new Rust: M2's `listVersions` / `listSnapshots` / `getVersionBlob` 
 
 M5 grew a half the plan did not scope: **pull**. Push alone is a backup, not version control — a version you can never get back is only insurance — so the milestone landed the round trip. Four things that follow are worth writing down.
 
-*Pull fast-forwards or stops.* Decision 8 puts merge out of v1, so a score changed in both places is reported and left alone: no button, and a tooltip saying how to resolve it by hand. `gpt-core`'s merge stays where it is. Storage enforces this a second time — `git::fast_forward_named` refuses to move `main` somewhere that drops versions, whatever the caller believed.
+*Pull fast-forwards or stops.* Decision 8 puts merge out of v1, so a score changed in both places is reported and left alone: no button, and a tooltip saying how to resolve it by hand. `score-core`'s merge stays where it is. Storage enforces this a second time — `git::fast_forward_named` refuses to move `main` somewhere that drops versions, whatever the caller believed.
 
 *Failures are two kinds, not one.* A refused push or a rejected token answers identically however long you wait, so the queue stops and raises the badge. Everything else backs off to a five-minute ceiling and never gives up. Treating them alike gets one of them wrong: retrying a refusal is pointless, and giving up on a closed laptop is worse.
 
@@ -69,7 +69,7 @@ Not done, and deliberately: **clone-to-track**, i.e. adding a score from a remot
 
 **M6 — Cleanup & ship.** ✅ Delete `apps/desktop`, `apps/desktop-e2e`, `apps/cli`; macOS bundle/signing via Tauri bundler; smoke-test the full loop (track → save → snapshot → hotkey commit → diff → restore → push).
 
-The three apps are gone, and the TypeScript `normalizeGp` with them — the CLI was its last consumer, so `apps/companion/src-tauri/src/normalize.rs` is the single implementation now. The `volatileElements` caveat resolved in favour of deleting: nothing called it, and the Rust port covers everything else and a little more. `normalize-gp.md` is retargeted and the clean-filter recipe is gone. `gpt-core` is down to one dependency; `effect` and `isomorphic-git` turned out to have been unreferenced for some time.
+The three apps are gone, and the TypeScript `normalizeGp` with them — the CLI was its last consumer, so `apps/companion/src-tauri/src/normalize.rs` is the single implementation now. The `volatileElements` caveat resolved in favour of deleting: nothing called it, and the Rust port covers everything else and a little more. `normalize-gp.md` is retargeted and the clean-filter recipe is gone. `score-core` is down to one dependency; `effect` and `isomorphic-git` turned out to have been unreferenced for some time.
 
 Three things the milestone found that it was not looking for.
 
@@ -85,16 +85,16 @@ Not done: notarization. The alpha is ad-hoc signed, so Gatekeeper rejects it and
 
 - After M1: **M2 (Rust core) ∥ M3 (panel UI)** — agree on the IPC contract first, M3 develops against mocked IPC.
 - After M2: **M4 ∥ M5** are independent.
-- M4's diff component can start even earlier as a pure-web spike (gpt-core + alphatab-react in a plain vite page) ∥ everything else.
+- M4's diff component can start even earlier as a pure-web spike (score-core + alphatab-react in a plain vite page) ∥ everything else.
 
 ## Constraints & pitfalls
 
-- **Normalization is app-level, always.** Never attempt git clean/smudge filters (prior project doctrine; also irrelevant with git2 but the rule stands: normalize before writing blobs so diffs stay stable). It lives in `normalize.rs`; everything that understands a *score* (parse/diff/merge) stays in `gpt-core`.
+- **Normalization is app-level, always.** Never attempt git clean/smudge filters (prior project doctrine; also irrelevant with git2 but the rule stands: normalize before writing blobs so diffs stay stable). It lives in `normalize.rs`; everything that understands a *score* (parse/diff/merge) stays in `score-core`.
 - `.gp` files are binary zips (~hundreds of KB); git won't delta them well — acceptable, don't optimize.
 - TS packages use `moduleResolution: bundler` (overriding the nodenext base) — no `.js` import extensions.
 - Prefer `pnpm nx ...` for all tasks; use the shadcn MCP for any new UI primitive (see CLAUDE.md).
 - Panel latency is the product. If hotkey→visible exceeds ~100ms, fix that before adding features.
-- Rust is new territory in this repo: keep the Rust layer thin (storage/watching/IPC only); all Guitar Pro domain logic stays in TypeScript (`gpt-core`).
+- Rust is new territory in this repo: keep the Rust layer thin (storage/watching/IPC only); all Guitar Pro domain logic stays in TypeScript (`score-core`).
 
 ## Explicitly out of scope (v1)
 

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import * as path from 'node:path';
 import { promisify } from 'node:util';
 import { exporter, importer, Settings } from '@coderline/alphatab';
-import type { Score } from '@gpt/gpt-core';
+import type { Score } from '@orphee/score-core';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -30,7 +30,7 @@ const FIXTURE = path.join(
   '..',
   '..',
   'packages',
-  'gpt-core',
+  'score-core',
   'src',
   '__fixtures__',
   'sample.gp',
@@ -192,8 +192,8 @@ async function boot(mergeWrites: boolean): Promise<FastifyInstance> {
 }
 
 beforeEach(async () => {
-  gitRoot = await mkdtemp(path.join(tmpdir(), 'gpt-land-'));
-  work = path.join(await mkdtemp(path.join(tmpdir(), 'gpt-work-')), 'clone');
+  gitRoot = await mkdtemp(path.join(tmpdir(), 'orphee-land-'));
+  work = path.join(await mkdtemp(path.join(tmpdir(), 'orphee-work-')), 'clone');
   sample = await readFile(FIXTURE);
 
   handle = openDatabase(':memory:');

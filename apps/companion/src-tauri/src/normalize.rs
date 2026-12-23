@@ -1,4 +1,4 @@
-//! Rust port of `normalizeGp` from `@gpt/gpt-core`, kept here so the commit
+//! Rust port of `normalizeGp` from `@orphee/score-core`, kept here so the commit
 //! pipeline never depends on a live webview.
 //!
 //! Guitar Pro stamps the save time into every zip header, so bytes change even
@@ -26,7 +26,7 @@ pub fn normalize_gp(bytes: &[u8]) -> Vec<u8> {
     match rebuild(bytes) {
         Ok(normalized) => normalized,
         Err(err) => {
-            eprintln!("[gitarpro] normalization skipped ({err}); storing raw bytes");
+            eprintln!("[orphee] normalization skipped ({err}); storing raw bytes");
             bytes.to_vec()
         }
     }
@@ -290,7 +290,7 @@ mod tests {
 
     fn fixture(name: &str) -> Vec<u8> {
         let path = format!(
-            "{}/../../../packages/gpt-core/src/__fixtures__/{name}",
+            "{}/../../../packages/score-core/src/__fixtures__/{name}",
             env!("CARGO_MANIFEST_DIR")
         );
         std::fs::read(&path).unwrap_or_else(|err| panic!("{path}: {err}"))
@@ -315,7 +315,7 @@ mod tests {
     #[ignore = "regenerates a checked-in fixture"]
     fn write_unsorted_fixture() {
         let dir = format!(
-            "{}/../../../packages/gpt-core/src/__fixtures__",
+            "{}/../../../packages/score-core/src/__fixtures__",
             env!("CARGO_MANIFEST_DIR")
         );
         let raw = unsorted_archive();
@@ -335,7 +335,7 @@ mod tests {
     }
 
     #[test]
-    fn the_gpt_core_fixture_round_trips() {
+    fn the_score_core_fixture_round_trips() {
         let sample = fixture("sample.gp");
 
         let normalized = normalize_gp(&sample);

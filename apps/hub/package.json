@@ -1,5 +1,5 @@
 {
-  "name": "@gpt/hub",
+  "name": "@orphee/hub",
   "version": "0.0.1",
   "private": true,
   "nx": {
@@ -113,15 +113,15 @@
           "build"
         ],
         "options": {
-          "buildTarget": "@gpt/hub:build",
+          "buildTarget": "@orphee/hub:build",
           "runBuildTargetDependencies": false
         },
         "configurations": {
           "development": {
-            "buildTarget": "@gpt/hub:build:development"
+            "buildTarget": "@orphee/hub:build:development"
           },
           "production": {
-            "buildTarget": "@gpt/hub:build:production"
+            "buildTarget": "@orphee/hub:build:production"
           }
         }
       },
@@ -129,7 +129,7 @@
         "continuous": true,
         "executor": "nx:run-commands",
         "options": {
-          "command": "nx run @gpt/hub:serve"
+          "command": "nx run @orphee/hub:serve"
         }
       },
       "docker:build": {
@@ -167,7 +167,7 @@
     "@fastify/cookie": "^11.1.2",
     "@fastify/rate-limit": "^11.2.0",
     "@fastify/static": "^10.1.3",
-    "@gpt/gpt-core": "workspace:^",
+    "@orphee/score-core": "workspace:^",
     "@node-rs/argon2": "^2.2.0",
     "better-sqlite3": "^13.0.3",
     "dotenv": "^17.4.2",

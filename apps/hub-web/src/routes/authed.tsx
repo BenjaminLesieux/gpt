@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Outlet, createRoute, redirect, useParams } from '@tanstack/react-router';
-import { TooltipProvider } from '@gpt/ui/tooltip';
+import { TooltipProvider } from '@orphee/ui/tooltip';
 import { Header } from '@/components/header';
 import type { Band } from '@/lib/api';
 import { pickBand, rememberBand } from '@/lib/current-band';

@@ -1,8 +1,8 @@
 import { useForm } from '@tanstack/react-form';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
-import { Field, FieldError, FieldLabel } from '@gpt/ui/field';
-import { Input } from '@gpt/ui/input';
+import { Button } from '@orphee/ui/button';
+import { Field, FieldError, FieldLabel } from '@orphee/ui/field';
+import { Input } from '@orphee/ui/input';
 import { HubError } from '@/lib/api';
 
 /**

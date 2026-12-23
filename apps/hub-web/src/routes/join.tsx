@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, createRoute } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
-import { Skeleton } from '@gpt/ui/skeleton';
+import { Button } from '@orphee/ui/button';
+import { Skeleton } from '@orphee/ui/skeleton';
 import { HubError } from '@/lib/api';
 import { accountQuery, inviteQuery, useAcceptInvite } from '@/lib/queries';
 import { AuthLayout } from './auth';

@@ -1,6 +1,6 @@
 import { Link, createRoute, redirect } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Logotype } from '@gpt/ui/score/logotype';
+import { Logotype } from '@orphee/ui/score/logotype';
 import { AuthForm } from '@/components/auth-form';
 import { connectSearch, type ConnectSearch } from '@/lib/clone-link';
 import { accountQuery, useLogin, useSignup } from '@/lib/queries';

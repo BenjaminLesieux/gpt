@@ -1,6 +1,6 @@
-# Gitarpro Design System
+# Orphée Design System
 
-**Gitarpro** ("gpt") is *git for musicians* — a version control system built specifically for Guitar Pro (`.gp`, `.gp5`, `.gpx`) files. It brings familiar git concepts (init, add, commit, diff, branch, merge) to tablature and sheet music, letting musicians version-control their compositions.
+**Orphée** ("orphee") is *git for musicians* — a version control system built specifically for Guitar Pro (`.gp`, `.gp5`, `.gpx`) files. It brings familiar git concepts (init, add, commit, diff, branch, merge) to tablature and sheet music, letting musicians version-control their compositions.
 
 ---
 
@@ -8,15 +8,15 @@
 
 | Product | Description | Path |
 |---|---|---|
-| **CLI** (`gpt`) | Terminal tool — `gpt init`, `gpt add`, `gpt commit`, `gpt diff`, `gpt log`, `gpt show`, `gpt status` | `gpt/apps/cli` |
-| **Desktop App** | Electron + React app — history browser, tab viewer, commit panel, diff view, merge conflict resolver | `gpt/apps/desktop` |
+| **CLI** (`orphee`) | Terminal tool — `orphee init`, `orphee add`, `orphee commit`, `orphee diff`, `orphee log`, `orphee show`, `orphee status` | `orphee/apps/cli` |
+| **Desktop App** | Electron + React app — history browser, tab viewer, commit panel, diff view, merge conflict resolver | `orphee/apps/desktop` |
 
 **Core packages:**
-- `@gpt/gpt-core` — types, diff algorithm, serializer (`gpt/packages/gpt-core`)
-- `@gpt/alphatab-react` — React wrapper for AlphaTab tablature rendering (`gpt/packages/alphatab-react`)
+- `@orphee/score-core` — types, diff algorithm, serializer (`orphee/packages/score-core`)
+- `@orphee/alphatab-react` — React wrapper for AlphaTab tablature rendering (`orphee/packages/alphatab-react`)
 
 **Sources provided:**
-- Codebase: `gpt/` (mounted via File System Access API — read-only)
+- Codebase: `orphee/` (mounted via File System Access API — read-only)
 
 ---
 
@@ -28,7 +28,7 @@
 
 **Casing:**
 - UI labels: Sentence case ("Commit message", "Stage file")
-- CLI commands: lowercase verbatim (`gpt commit -m "init"`)
+- CLI commands: lowercase verbatim (`orphee commit -m "init"`)
 - Branch/hash displays: monospace, full or short hash as appropriate
 - Filenames: literal (e.g. `song.gp`)
 
@@ -144,7 +144,7 @@ The codebase contains no icon font, no SVG icon library, and no custom icons —
 - `chevron-right`, `chevron-down` — tree expansion
 - `play`, `pause`, `square` — playback
 
-**Note:** No custom logo found in the codebase. A text-based logotype is used ("gpt" in Space Mono, monospace, with the accent color on the `t`).
+**Note:** No custom logo found in the codebase. A text-based logotype is used ("orphee" in Space Mono, monospace, with the accent color on the `t`).
 
 ---
 
@@ -167,7 +167,7 @@ The codebase contains no icon font, no SVG icon library, and no custom icons —
 | `preview/components-list.html` | Commit list rows with hash/message/timestamp |
 | `preview/components-status-panel.html` | Staged / unstaged / untracked panels |
 | `preview/components-diff-bars.html` | Per-bar diff visualization grid |
-| `preview/brand-logotype.html` | gpt wordmark — sizes and usage |
+| `preview/brand-logotype.html` | orphee wordmark — sizes and usage |
 | `ui_kits/desktop/index.html` | **Desktop app UI kit** — interactive prototype |
 | `ui_kits/desktop/Sidebar.jsx` | Sidebar, nav, branch selector component |
 | `ui_kits/desktop/Views.jsx` | History, Status, Diff, Merge, OpenRepo views |

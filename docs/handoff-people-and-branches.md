@@ -24,7 +24,7 @@ A band is more than one person and the hub cannot say so: a score has a single
 to make a person the unit of identity, then record who pushed what, then let a
 score have more than one line of work going at once, then let those lines come
 back together — using the note-level merge engine that already exists in
-`packages/gpt-core` and has never once been run in production.
+`packages/score-core` and has never once been run in production.
 
 ## What is already done
 
@@ -89,7 +89,7 @@ repositories, no mocked child processes).
 
 ### Milestone: People
 
-**[#10](https://github.com/BenjaminLesieux/gpt/issues/10) — `feat(hub): a score has members`**
+**[#10](https://github.com/BenjaminLesieux/orphee/issues/10) — `feat(hub): a score has members`**
 `score_members(id, score_id, account_id, role, created_at)` with
 `unique(score_id, account_id)`. Migration backfills an `owner` row for every
 existing score. Authorization moves from `scores.account_id = me` to a
@@ -101,7 +101,7 @@ every current score visible to its owner.
 *Risk:* the highest of the set. A missed call site is a score someone loses, or
 one they gain.
 
-**[#11](https://github.com/BenjaminLesieux/gpt/issues/11) — `feat(hub): invite someone to a score`**
+**[#11](https://github.com/BenjaminLesieux/orphee/issues/11) — `feat(hub): invite someone to a score`**
 `score_invites(id, score_id, code_hash, invited_by, created_at, expires_at,
 accepted_at)`. Build it as a deliberate sibling of `scores/claims.ts` — read
 that file first and mirror it. Hashed code, single-use enforced by the UPDATE's
@@ -111,13 +111,13 @@ minutes, of expiry.
 *Done when:* the race test from `claims.spec.ts` has a counterpart here — two
 concurrent accepts produce one membership and one refusal.
 
-**[#12](https://github.com/BenjaminLesieux/gpt/issues/12) — `feat(hub): a token belongs to a person`**
+**[#12](https://github.com/BenjaminLesieux/orphee/issues/12) — `feat(hub): a token belongs to a person`**
 `score_tokens.account_id`, set when a clone claim is redeemed by a member.
 Split the `git/routes.ts` comparison per ADR 0007.
 *Done when:* a member of score A, holding a valid token, is refused at the
 owner's sibling score B; and a shared score's member can push to it.
 
-**[#13](https://github.com/BenjaminLesieux/gpt/issues/13) — `feat(hub-web): who a score is shared with`**
+**[#13](https://github.com/BenjaminLesieux/orphee/issues/13) — `feat(hub-web): who a score is shared with`**
 The invite dialog (mint link, copy it — no email field), the accept screen, and
 the avatars showing people. Replace what `device-avatars.tsx` is *given*, not
 how it draws. Initials from the email local part split on `.`, `_`, `-`.
@@ -126,50 +126,50 @@ has never opened the app shows as invited rather than absent.
 
 ### Milestone: Attribution
 
-**[#14](https://github.com/BenjaminLesieux/gpt/issues/14) — `feat(hub): record who pushed what`**
+**[#14](https://github.com/BenjaminLesieux/orphee/issues/14) — `feat(hub): record who pushed what`**
 `score_pushes(id, score_id, token_id, ref, old_oid, new_oid, pushed_at)`.
 Written by the git route, not a `post-receive` hook — see the refusal in the
 design doc. Oids and not messages: `git log old..new` at read time beats a
 second copy of the history that can disagree with the first.
 
-**[#15](https://github.com/BenjaminLesieux/gpt/issues/15) — `feat(hub-web): a score's own page`**
+**[#15](https://github.com/BenjaminLesieux/orphee/issues/15) — `feat(hub-web): a score's own page`**
 **There is no score detail route today** — `apps/hub-web/src/routes/` is auth,
 authed, credentials, scores, and the list is the whole app. This is the surface
 everything after it hangs on. Activity lands here.
 
 ### Milestone: Branches
 
-**[#16](https://github.com/BenjaminLesieux/gpt/issues/16) — `feat(hub): list a score's branches`**
+**[#16](https://github.com/BenjaminLesieux/orphee/issues/16) — `feat(hub): list a score's branches`**
 `GET /scores/:id/branches` over `refs/heads/*` with tips, last pusher, and the
 derived track scope — `diffScores(base, tip)` projected per track. This is
-where the hub first takes the `@gpt/gpt-core` dependency; ADR 0008 covers what
+where the hub first takes the `@orphee/score-core` dependency; ADR 0008 covers what
 that costs and what must not come with it.
 *Done when:* a tip that will not parse degrades to "can't read this one", never
 a 500 and never a silently empty diff.
 
-**[#17](https://github.com/BenjaminLesieux/gpt/issues/17) — `feat(companion): work on a branch`**
+**[#17](https://github.com/BenjaminLesieux/orphee/issues/17) — `feat(companion): work on a branch`**
 The large one, and all Rust. A current branch per tracked file; `commit_named`,
 `fast_forward_named` and `read_score` parameterised on it; the push refspec
 following it; the panel gets a switcher. Name the three `main` constants once.
 *Done when:* the existing Rust suite passes with a branch other than `main` as
 the parameter.
 
-**[#18](https://github.com/BenjaminLesieux/gpt/issues/18) — `feat(hub-web): branches on the score page`**
+**[#18](https://github.com/BenjaminLesieux/orphee/issues/18) — `feat(hub-web): branches on the score page`**
 
 ### Milestone: Proposals
 
-**[#19](https://github.com/BenjaminLesieux/gpt/issues/19) — `feat(hub): merge a branch when it is clean`**
+**[#19](https://github.com/BenjaminLesieux/orphee/issues/19) — `feat(hub): merge a branch when it is clean`**
 `mergeScores` server-side, its first production use, behind the one deliberate
 "I'm done" act. **Dry run first** — compute, report, write nothing — checked
 against real files before it is allowed to commit. Write the result through the
 same `commit-tree` / `update-ref` path `writeFirstVersion` uses, with an
 expected old value so two accepts race into one merge and one refusal.
 
-**[#20](https://github.com/BenjaminLesieux/gpt/issues/20) — `feat(hub-web): a branch that needs a decision`**
+**[#20](https://github.com/BenjaminLesieux/orphee/issues/20) — `feat(hub-web): a branch that needs a decision`**
 Conflicts listed as *bar 19, Guitar 1* plus a button that opens the app. No
 notation in the browser.
 
-**[#21](https://github.com/BenjaminLesieux/gpt/issues/21) — `feat(companion): resolve a conflicting bar`**
+**[#21](https://github.com/BenjaminLesieux/orphee/issues/21) — `feat(companion): resolve a conflicting bar`**
 Where `TabDiff`, the score stage and playback already are.
 
 ---

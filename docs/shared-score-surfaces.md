@@ -13,10 +13,10 @@ an option; it does not survive as a second component.
 
 | Where | What |
 |---|---|
-| `@gpt/alphatab-react` | `AlphaTab.Stage`, `useSeek` — unstyled, no copy |
-| `@gpt/ui/score/player` | `ScorePlayer`, `TrackSelector` |
-| `@gpt/ui/score/history` | `HistoryList`, `HistorySkeleton`, `LoadMore`, `HistoryVersion`, `VersionScope`, `initials`, `shortId`, `scopeText` |
-| `@gpt/ui/lib/time` | every date and duration either app prints |
+| `@orphee/alphatab-react` | `AlphaTab.Stage`, `useSeek` — unstyled, no copy |
+| `@orphee/ui/score/player` | `ScorePlayer`, `TrackSelector` |
+| `@orphee/ui/score/history` | `HistoryList`, `HistorySkeleton`, `LoadMore`, `HistoryVersion`, `VersionScope`, `initials`, `shortId`, `scopeText` |
+| `@orphee/ui/lib/time` | every date and duration either app prints |
 
 `packages/ui/src/components/score/` holds the two component files, next to —
 not inside — `components/ui/`, which stays the shadcn CLI's. The package's
@@ -24,11 +24,11 @@ not inside — `components/ui/`, which stays the shadcn CLI's. The package's
 `@source '../components'`, so Tailwind sees the new classes in both apps with
 no change to either.
 
-`packages/ui/package.json` gains `@gpt/alphatab-react` and `lucide-react` is
+`packages/ui/package.json` gains `@orphee/alphatab-react` and `lucide-react` is
 already there. `packages/ui/README.md` changes its first paragraph to say the
 package holds product components too.
 
-## Unstyled: `@gpt/alphatab-react`
+## Unstyled: `@orphee/alphatab-react`
 
 **`AlphaTab.Stage`** replaces the `<div className="relative isolate …">`
 wrapper both players write by hand.
@@ -59,7 +59,7 @@ Shaped to drop straight onto a slider without knowing it is shadcn's.
 
 Both get specs in the package's own style (`should … when …`, alphaTab mocked).
 
-## Styled: `@gpt/ui/score/player`
+## Styled: `@orphee/ui/score/player`
 
 `ScorePlayer` is the companion's stage content, `PlaybackBar` and
 `TrackSelector`, on `AlphaTab.Stage` and `useSeek`, with the hub's skeleton as
@@ -83,7 +83,7 @@ Deleted: `hub-web/src/components/version-player.tsx`,
 `companion/src/extended/{PlaybackBar,TrackSelector}.tsx`. `ScoreStage` shrinks
 to the byte loading.
 
-## Time: `@gpt/ui/lib/time`
+## Time: `@orphee/ui/lib/time`
 
 | Today | Becomes |
 |---|---|
@@ -102,7 +102,7 @@ Everything takes a `Date`. The companion converts its unix seconds once, at the
 IPC boundary. `time.spec.ts` and the date cases of `history-format.spec.ts`
 move with it.
 
-## Styled: `@gpt/ui/score/history`
+## Styled: `@orphee/ui/score/history`
 
 `HistoryList` is the hub's, generalised on four axes.
 
@@ -173,20 +173,20 @@ because tests run in `en`.
 
 One commit and one issue each; each leaves both apps working.
 
-1. **[#25](https://github.com/BenjaminLesieux/gpt/issues/25) `feat(hub-web): speak french`** — the hub on i18next, `en.json` and
+1. **[#25](https://github.com/BenjaminLesieux/orphee/issues/25) `feat(hub-web): speak french`** — the hub on i18next, `en.json` and
    `fr.json`, dates following the language.
-2. **[#26](https://github.com/BenjaminLesieux/gpt/issues/26) `feat(alphatab-react): a stage that stays mounted`** — `AlphaTab.Stage`
+2. **[#26](https://github.com/BenjaminLesieux/orphee/issues/26) `feat(alphatab-react): a stage that stays mounted`** — `AlphaTab.Stage`
    and `useSeek`; both existing players move onto them with no visible change.
-3. **[#27](https://github.com/BenjaminLesieux/gpt/issues/27) `refactor(ui): one way to say when`** — `@gpt/ui/lib/time`; the
+3. **[#27](https://github.com/BenjaminLesieux/orphee/issues/27) `refactor(ui): one way to say when`** — `@orphee/ui/lib/time`; the
    companion's `lib/time.ts` and the hub's `relative-time.ts` go.
-4. **[#28](https://github.com/BenjaminLesieux/gpt/issues/28) `feat(hub-web): the whole player in the inspector`** —
-   `@gpt/ui/score/player`; the hub gains tracks, scrubbing, loop and speed.
-5. **[#29](https://github.com/BenjaminLesieux/gpt/issues/29) `feat(companion): the hub's history in the timeline`** —
-   `@gpt/ui/score/history`; the companion gains day and session grouping and
+4. **[#28](https://github.com/BenjaminLesieux/orphee/issues/28) `feat(hub-web): the whole player in the inspector`** —
+   `@orphee/ui/score/player`; the hub gains tracks, scrubbing, loop and speed.
+5. **[#29](https://github.com/BenjaminLesieux/orphee/issues/29) `feat(companion): the hub's history in the timeline`** —
+   `@orphee/ui/score/history`; the companion gains day and session grouping and
    the rail #17 will need.
 
 ## The gate
 
-`pnpm nx run-many -t typecheck test -p hub-web @gpt/companion @gpt/ui @gpt/alphatab-react`
-after every step. `@gpt/ui` has no test target today; step 3 adds a
+`pnpm nx run-many -t typecheck test -p hub-web @orphee/companion @orphee/ui @orphee/alphatab-react`
+after every step. `@orphee/ui` has no test target today; step 3 adds a
 `vite.config.mts` for it the way `packages/alphatab-react` has one.

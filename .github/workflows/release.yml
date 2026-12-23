@@ -53,7 +53,7 @@ jobs:
       # Not `docker:build`: that target is inferred by @nx/docker and shells
       # out to a plain single-platform `docker build`, which cannot emit the
       # multi-arch manifest this workflow exists to publish.
-      - run: pnpm nx run @gpt/hub:prune
+      - run: pnpm nx run @orphee/hub:prune
 
       # GitHub offers no arm64 runner on this plan, so the arm64 leg executes
       # through binfmt on amd64 hardware and needs the handlers registered.

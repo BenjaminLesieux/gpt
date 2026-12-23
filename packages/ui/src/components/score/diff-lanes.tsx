@@ -1,4 +1,4 @@
-import type { Instrument, LaneCell } from '@gpt/gpt-core';
+import type { Instrument, LaneCell } from '@orphee/score-core';
 import { cn } from '../../lib/utils';
 import { DIFF_SYMBOL, type DiffKind } from './diff-badge';
 import { trackClass } from './track';

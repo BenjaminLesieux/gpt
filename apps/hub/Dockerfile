@@ -1,4 +1,4 @@
-# Build with `pnpm nx run @gpt/hub:docker:build`, which runs `prune` first.
+# Build with `pnpm nx run @orphee/hub:docker:build`, which runs `prune` first.
 # The context is apps/hub and everything the image needs comes out of
 # apps/hub/dist — nothing here compiles TypeScript.
 #

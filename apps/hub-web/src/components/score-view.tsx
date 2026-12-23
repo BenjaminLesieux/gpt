@@ -2,14 +2,14 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import type { TFunction } from 'i18next';
 import { Trans, useTranslation } from 'react-i18next';
-import { Kbd } from '@gpt/ui/kbd';
-import { dateLocale, since } from '@gpt/ui/lib/time';
+import { Kbd } from '@orphee/ui/kbd';
+import { dateLocale, since } from '@orphee/ui/lib/time';
 import {
   HistoryList,
   HistorySkeleton,
   LoadMore,
   type HistoryLabels,
-} from '@gpt/ui/score/history';
+} from '@orphee/ui/score/history';
 import { Branches } from '@/components/branches';
 import { VersionInspector } from '@/components/version-inspector';
 import { HubError, type Branch, type Version } from '@/lib/api';

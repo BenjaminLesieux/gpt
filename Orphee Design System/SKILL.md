@@ -1,6 +1,6 @@
 ---
-name: gitarpro-design
-description: Use this skill to generate well-branded interfaces and assets for Gitarpro ("gpt" — git for musicians). Contains essential design guidelines, colors, type, fonts, assets, and UI kit components for the desktop Electron app and CLI.
+name: orphee-design
+description: Use this skill to generate well-branded interfaces and assets for Orphée ("orphee" — git for musicians). Contains essential design guidelines, colors, type, fonts, assets, and UI kit components for the desktop Electron app and CLI.
 user-invocable: true
 ---
 

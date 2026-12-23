@@ -3,11 +3,11 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, createRoute, notFound, redirect } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@gpt/ui/badge';
-import { Button } from '@gpt/ui/button';
-import { Empty, EmptyContent, EmptyDescription } from '@gpt/ui/empty';
-import { dateLocale } from '@gpt/ui/lib/time';
-import { Skeleton } from '@gpt/ui/skeleton';
+import { Badge } from '@orphee/ui/badge';
+import { Button } from '@orphee/ui/button';
+import { Empty, EmptyContent, EmptyDescription } from '@orphee/ui/empty';
+import { dateLocale } from '@orphee/ui/lib/time';
+import { Skeleton } from '@orphee/ui/skeleton';
 import {
   Table,
   TableBody,
@@ -16,7 +16,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@gpt/ui/table';
+} from '@orphee/ui/table';
 import { CloneScoreDialog } from '@/components/clone-score-dialog';
 import { CompanionDevices } from '@/components/companion-devices';
 import { DeviceAvatars } from '@/components/device-avatars';

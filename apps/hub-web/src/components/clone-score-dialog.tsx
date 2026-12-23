@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@gpt/ui/button';
+import { Button } from '@orphee/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -9,7 +9,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@gpt/ui/dialog';
+} from '@orphee/ui/dialog';
 import { HubError, type Score } from '@/lib/api';
 import { cloneLink, DOWNLOAD_URL, openCloneLink } from '@/lib/clone-link';
 
@@ -27,7 +27,7 @@ interface CloneScoreDialogProps {
 }
 
 /**
- * Clone is a dialog and not a bare link because a `gitarpro://` link with no
+ * Clone is a dialog and not a bare link because a `orphee://` link with no
  * app behind it fails silently in every browser — there is no event to catch
  * and nothing on screen would change. So the scheme is fired *under* a dialog
  * that stays up, and the two ways out sit beneath it: get the app, or fall

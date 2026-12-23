@@ -1,6 +1,6 @@
 import { exporter } from '@coderline/alphatab';
-import { applyMerge, mergeScores } from '@gpt/gpt-core';
-import type { MergeResult } from '@gpt/gpt-core';
+import { applyMerge, mergeScores } from '@orphee/score-core';
+import type { MergeResult } from '@orphee/score-core';
 import { and, eq } from 'drizzle-orm';
 import type { HubDatabase } from '../db/client';
 import { branchLandings } from '../db/schema';

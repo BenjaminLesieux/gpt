@@ -17,7 +17,7 @@ references**:
 <Voice id="0"> <Beats>0 1 2 1 3 0 3 4</Beats>
 ```
 
-Measured on `packages/gpt-core/src/__fixtures__/sample.gp`: 99 distinct `<Beat>`
+Measured on `packages/score-core/src/__fixtures__/sample.gp`: 99 distinct `<Beat>`
 objects carrying 907 references — a 9.16× reuse factor — and 17 distinct voice
 contents shared across 79 voices. Beat `1` appears twice inside voice `0` alone.
 

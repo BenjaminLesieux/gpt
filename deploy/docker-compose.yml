@@ -5,11 +5,11 @@
 # network and is unreachable from outside it, which is what lets it speak
 # plain http without the token travelling in the clear.
 
-name: gitarpro-hub
+name: orphee-hub
 
 services:
   hub:
-    image: ${HUB_IMAGE:-ghcr.io/benjaminlesieux/gpt/hub}:${HUB_VERSION:-latest}
+    image: ${HUB_IMAGE:-ghcr.io/benjaminlesieux/orphee/hub}:${HUB_VERSION:-latest}
     restart: unless-stopped
     environment:
       NODE_ENV: production

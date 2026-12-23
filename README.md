@@ -18,11 +18,11 @@ as tablature next to the version it came from.
 | Project                                            | What it is                                              |
 | -------------------------------------------------- | ------------------------------------------------------- |
 | [`apps/companion`](apps/companion)                   | The app. Tauri v2 — Rust host, React webview.           |
-| [`packages/gpt-core`](packages/gpt-core)             | The diff and merge engine. Knows what a score is.       |
+| [`packages/score-core`](packages/score-core)             | The diff and merge engine. Knows what a score is.       |
 | [`packages/alphatab-react`](packages/alphatab-react) | React bindings for AlphaTab — rendering and playback.   |
 
 The split that matters: everything that understands *music* is TypeScript in
-`gpt-core`. The Rust host stores bytes, watches files and talks to remotes, and
+`score-core`. The Rust host stores bytes, watches files and talks to remotes, and
 knows nothing about a note.
 
 ## Getting it running
@@ -31,16 +31,16 @@ Needs [pnpm](https://pnpm.io) and a [Rust toolchain](https://rustup.rs).
 
 ```bash
 pnpm install
-pnpm nx dev @gpt/companion
+pnpm nx dev @orphee/companion
 ```
 
-Then `pnpm nx bundle @gpt/companion` for a `.app` and `.dmg`. See the
+Then `pnpm nx bundle @orphee/companion` for a `.app` and `.dmg`. See the
 [companion README](apps/companion/README.md) for signing, and what an ad-hoc
 build means for Gatekeeper and the Accessibility permission.
 
 ```bash
 pnpm nx run-many -t test        # vitest, everywhere
-pnpm nx cargo-test @gpt/companion
+pnpm nx cargo-test @orphee/companion
 pnpm lint
 ```
 

@@ -62,7 +62,7 @@ fn show_in_dock(app: &AppHandle, visible: bool) {
     };
 
     if let Err(err) = app.set_activation_policy(policy) {
-        eprintln!("[gitarpro] could not change the activation policy: {err}");
+        eprintln!("[orphee] could not change the activation policy: {err}");
     }
 }
 

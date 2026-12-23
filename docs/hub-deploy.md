@@ -24,7 +24,7 @@ git itself, out of a directory.
 ## Install
 
 ```bash
-cp -r deploy /srv/gitarpro-hub && cd /srv/gitarpro-hub
+cp -r deploy /srv/orphee-hub && cd /srv/orphee-hub
 cp .env.example .env
 ```
 
@@ -89,7 +89,7 @@ before you invite four people at once.
 ## Upgrading
 
 ```bash
-cd /srv/gitarpro-hub
+cd /srv/orphee-hub
 # Edit HUB_VERSION in .env to the new release, then:
 docker compose pull hub && docker compose up -d hub
 ```
@@ -120,14 +120,14 @@ failing never loses a version.
 ```bash
 docker compose stop hub
 docker run --rm \
-  -v gitarpro-hub_hub-data:/data:ro \
+  -v orphee-hub_hub-data:/data:ro \
   -v "$PWD/backups:/backup" \
   docker.io/alpine tar czf "/backup/hub-$(date +%F).tar.gz" -C /data .
 docker compose start hub
 ```
 
 Then copy that tarball somewhere that is not this machine. The volume name is
-`<compose project>_hub-data`, and the project is named `gitarpro-hub` in the
+`<compose project>_hub-data`, and the project is named `orphee-hub` in the
 compose file, which is why it does not change if you rename the directory.
 
 ## Restoring
@@ -137,7 +137,7 @@ Onto an empty volume, with the hub stopped:
 ```bash
 docker compose stop hub
 docker run --rm \
-  -v gitarpro-hub_hub-data:/data \
+  -v orphee-hub_hub-data:/data \
   -v "$PWD/backups:/backup:ro" \
   docker.io/alpine sh -c 'rm -rf /data/* && tar xzf /backup/hub-YYYY-MM-DD.tar.gz -C /data'
 docker compose start hub
@@ -156,7 +156,7 @@ again on the next attempt.
 ## Where the image comes from
 
 Pushing a `hub-v1.2.3` tag builds and publishes
-`ghcr.io/benjaminlesieux/gpt/hub` for `linux/amd64` and `linux/arm64`, tagged
+`ghcr.io/benjaminlesieux/orphee/hub` for `linux/amd64` and `linux/arm64`, tagged
 `1.2.3`, `1.2`, `1` and `latest`. The git tag carries the `hub-v` prefix
 because the companion app ships out of the same repository and will want its
 own version sequence; the image tag does not.

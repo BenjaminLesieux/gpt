@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { diffScores, type ScoreDiff } from '@gpt/gpt-core';
+import { diffScores, type ScoreDiff } from '@orphee/score-core';
 import { getVersionBlob } from '@/lib/ipc';
 import { parseScore } from '@/lib/score';
 

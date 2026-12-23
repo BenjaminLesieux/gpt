@@ -5,9 +5,9 @@ things: a history of versions, and one version rendered and playable. Each app
 built its own. They now share one set of components, split the way the repo
 already splits Base UI from shadcn:
 
-- **`@gpt/alphatab-react` gains the unstyled behaviour** — what a player has to
+- **`@orphee/alphatab-react` gains the unstyled behaviour** — what a player has to
   get right regardless of how it looks.
-- **`@gpt/ui` gains the styled components** built on it, and the history,
+- **`@orphee/ui` gains the styled components** built on it, and the history,
   from the same shadcn primitives everything else uses.
 
 Where the two copies disagreed, **the more complete one won and the other was
@@ -32,8 +32,8 @@ on more recently was better and the other did not know.
 
 ## Why this split
 
-**`@gpt/alphatab-react` stays publishable.** Its `AGENTS.md` promises a
-GPT-agnostic wrapper, so it cannot hold shadcn or our copy. What it can hold is
+**`@orphee/alphatab-react` stays publishable.** Its `AGENTS.md` promises a
+Orphée-agnostic wrapper, so it cannot hold shadcn or our copy. What it can hold is
 behaviour with no opinion about appearance — and the two traps above are
 exactly that. A score frame that keeps the viewport mounted, isolates the
 cursor and puts loading and error content *over* it turns two comments into an
@@ -41,11 +41,11 @@ API nobody can get wrong. Scrubbing — the thumb following the pointer rather
 than the player while dragging — is the other piece of behaviour living inside
 a styled component today.
 
-**`@gpt/ui` already styles headless primitives.** Every component in it is
+**`@orphee/ui` already styles headless primitives.** Every component in it is
 shadcn over Base UI. A score player over alphaTab's unstyled parts is the same
 relationship one level up. The package gains a dependency on
-`@gpt/alphatab-react`, but it has no barrel: only a file that imports
-`@gpt/ui/score/player` pays for alphaTab.
+`@orphee/alphatab-react`, but it has no barrel: only a file that imports
+`@orphee/ui/score/player` pays for alphaTab.
 
 **Copy comes in as props**, the way shadcn components take `children`. The
 player has seven labels, all short. So the shared components do not need i18n
@@ -85,14 +85,14 @@ no author to show, and it never has scope — the hub derives that on push.
   credential.
 - **Sharing whole screens.** The panel, sync bar, remote and restore dialogs are
   the companion's; sign-in, invites and the credentials handoff are the hub's.
-- **The diff view in the hub.** `DiffStage` needs `gpt-core` parsing in the
+- **The diff view in the hub.** `DiffStage` needs `score-core` parsing in the
   browser, which ADR 0008 kept out of `hub-web`.
 - **A shared data layer.** One hook over IPC-or-HTTP is an interface with two
   implementations that share nothing but the name.
 
 ## What it costs
 
-- **`@gpt/ui` stops being primitives only.** Its README changes to say so: it
+- **`@orphee/ui` stops being primitives only.** Its README changes to say so: it
   holds shadcn primitives and the product components both apps render.
 - **A shared change is checked twice.** A player tweak lands in a 520px
   inspector and a full-width stage. The history is laid out with container
