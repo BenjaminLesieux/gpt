@@ -112,7 +112,6 @@ describe('canCombine', () => {
   });
 
   it.each<[string, (score: Score) => void]>([
-    ['an added track', (score) => score.addTrack(parse().tracks[1])],
     ['a removed track', (score) => void score.tracks.pop()],
     ['a moved track', (score) => void score.tracks.reverse()],
     ['removed bars', (score) => void score.masterBars.pop()],
@@ -123,7 +122,37 @@ describe('canCombine', () => {
     expect(canCombine(parse(), parse(), edited)).toBe(false);
   });
 
-  it('refuses a change on a second stave', () => {
+  describe('with a track added', () => {
+    const named = (name: string, at?: number) => {
+      const score = parse();
+      const track = parse().tracks[1];
+      track.name = name;
+      score.tracks.splice(at ?? score.tracks.length, 0, track);
+      return score;
+    };
+
+    it('refuses it on the branch and accepts it on the song', () => {
+      expect(canCombine(parse(), parse(), named('Keys'))).toBe(false);
+      expect(canCombine(parse(), named('Keys'), parse())).toBe(true);
+    });
+
+    it('refuses it on the song anywhere but last', () => {
+      const last = parse().tracks.at(-1)?.name ?? '';
+      expect(canCombine(parse(), named('Keys', 1), parse())).toBe(false);
+      expect(canCombine(parse(), named(last, parse().tracks.length - 1), parse())).toBe(false);
+    });
+
+    it('refuses it when the branch added bars, which it would not get', () => {
+      const shorter = (score: Score) => {
+        score.masterBars.pop();
+        return score;
+      };
+      expect(canCombine(shorter(parse()), shorter(named('Keys')), parse())).toBe(false);
+      expect(canCombine(shorter(parse()), shorter(parse()), parse())).toBe(true);
+    });
+  });
+
+  it('refuses a second stave changed on the branch, not on the song', () => {
     const twoStaves = () => {
       const score = parse();
       score.tracks[0].addStaff(parse().tracks[0].staves[0]);
@@ -134,6 +163,7 @@ describe('canCombine', () => {
 
     expect(canCombine(twoStaves(), twoStaves(), twoStaves())).toBe(true);
     expect(canCombine(twoStaves(), twoStaves(), edited)).toBe(false);
+    expect(canCombine(twoStaves(), edited, twoStaves())).toBe(true);
   });
 });
 

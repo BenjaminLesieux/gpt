@@ -50,18 +50,49 @@ export function undecided(decisions: Decision[], choices: Choices): Decision[] {
 }
 
 /**
- * Whether combining these would lose music without anybody being asked.
+ * Whether `applyMerge` can write `theirs` into `ours` without losing music that
+ * nobody is asked about. Not symmetric: what only `ours` holds is already in
+ * the score being written into, so it may have tracks and lower staves of its
+ * own.
  *
  * ponytail: refuses what a positional merge gets wrong; the aligned merge in
  * docs/measure-level-merge.md handles these instead.
  */
 export function canCombine(base: Score, ours: Score, theirs: Score): boolean {
-  return [ours, theirs].every(
-    (side) =>
-      side.masterBars.length >= base.masterBars.length &&
-      side.tracks.length === base.tracks.length &&
-      !reordered(base.tracks, side.tracks),
-  ) && lowerStaves(ours) === lowerStaves(theirs);
+  const added = ours.tracks.length > base.tracks.length;
+  const lower = lowerStaves(ours);
+
+  if (
+    [ours, theirs].some((side) => side.masterBars.length < base.masterBars.length) ||
+    theirs.tracks.length !== base.tracks.length ||
+    ours.tracks.length < base.tracks.length ||
+    reordered(base.tracks, theirs.tracks) ||
+    (added ? !addedLast(base.tracks, ours.tracks) : reordered(base.tracks, ours.tracks))
+  ) {
+    return false;
+  }
+
+  if (lower === lowerStaves(theirs)) {
+    // An added track gets none of the bars theirs adds.
+    return !added || theirs.masterBars.length <= ours.masterBars.length;
+  }
+  return (
+    lowerStaves(theirs) === lowerStaves(base) &&
+    theirs.masterBars.length <= ours.masterBars.length
+  );
+}
+
+/**
+ * Whether every track of `base` kept its place and the new ones follow. Told by
+ * name, so a rename alongside an addition is refused, and so is a new track
+ * named like the last one, which could be either of the two.
+ */
+function addedLast(base: Track[], side: Track[]): boolean {
+  const last = base.at(-1)?.name;
+  return (
+    base.every((track, index) => track.name === side[index].name) &&
+    side.slice(base.length).every((track) => track.name !== last)
+  );
 }
 
 /** A rename leaves the other names where they were; a move does not. */

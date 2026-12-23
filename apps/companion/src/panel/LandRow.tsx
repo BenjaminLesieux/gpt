@@ -6,7 +6,7 @@ import { Button } from '@orphee/ui/button';
 import { Spinner } from '@orphee/ui/spinner';
 import { Toggle } from '@orphee/ui/toggle';
 import { cn } from '@orphee/ui/lib/utils';
-import { askFirst, landBranch, setAskFirst, showConflicts, type LandOutcome, type TrackedFile } from '@/lib/ipc';
+import { askFirst, landBranch, setAskFirst, showConflicts, type Conflict, type LandOutcome, type TrackedFile } from '@/lib/ipc';
 
 const MAIN = 'main';
 
@@ -84,7 +84,7 @@ export function LandRow({ file, onError }: { file: TrackedFile; onError(message:
           className="float-right mt-0.5 px-0"
           onClick={() => void showConflicts(file.id).catch((cause) => onError(String(cause)))}
         >
-          {t('panel.land.decide')}
+          {t(conflictBars(outcome.conflicts) > 0 ? 'panel.land.decide' : 'panel.land.why')}
         </Button>
       )}
       {outcome && (
@@ -104,6 +104,11 @@ export function LandRow({ file, onError }: { file: TrackedFile; onError(message:
   );
 }
 
+/** Zero when what stands in the way is not a bar: the tempo, or an added track. */
+function conflictBars(conflicts: Conflict[]): number {
+  return new Set(conflicts.flatMap(({ bar }) => (bar === null ? [] : [bar]))).size;
+}
+
 function describe(outcome: LandOutcome, t: TFunction): string {
   switch (outcome.status) {
     case 'landed':
@@ -113,9 +118,7 @@ function describe(outcome: LandOutcome, t: TFunction): string {
     case 'waiting':
       return t('panel.land.waiting');
     case 'conflicts':
-      return t('panel.land.conflicts', {
-        count: new Set(outcome.conflicts.map((conflict) => conflict.bar)).size,
-      });
+      return t('panel.land.conflicts', { count: conflictBars(outcome.conflicts) });
     case 'unreadable':
       return t('panel.land.unreadable');
     case 'up_to_date':

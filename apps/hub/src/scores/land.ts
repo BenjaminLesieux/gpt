@@ -1,5 +1,5 @@
 import { exporter } from '@coderline/alphatab';
-import { applyMerge, mergeScores } from '@orphee/score-core';
+import { applyMerge, canCombine, mergeScores } from '@orphee/score-core';
 import type { MergeResult } from '@orphee/score-core';
 import { and, eq } from 'drizzle-orm';
 import type { HubDatabase } from '../db/client';
@@ -152,6 +152,22 @@ async function merge(
   const ours = await load(point.main);
   const theirs = await load(point.tip);
   if (!base || !ours || !theirs) return { status: 'unreadable' };
+
+  // Before the merge, which would report none of this as a conflict.
+  if (!canCombine(base, ours, theirs)) {
+    return {
+      status: 'conflicts',
+      cleanBars: 0,
+      conflicts: [
+        {
+          bar: null,
+          track: null,
+          description:
+            'This branch and main cannot be combined without losing music: the branch added a track or changed a second staff, or tracks or bars were moved or removed.',
+        },
+      ],
+    };
+  }
 
   const result = mergeScores(base, ours, theirs);
   const conflicts = conflictsOf(result);
