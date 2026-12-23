@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeftRight, ChevronDown, CloudDownload, FilePlus2, RotateCcw, X } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, CloudDownload, FilePlus2, GitMerge, RotateCcw, X } from 'lucide-react';
+import { undecided } from '@gpt/gpt-core';
 import { Button } from '@gpt/ui/button';
 import { Logotype } from '@gpt/ui/score/logotype';
 import {
@@ -30,11 +31,13 @@ import { AdoptDialog } from './AdoptDialog';
 import { ClaimDialog } from './ClaimDialog';
 import { DiffStage } from './DiffStage';
 import { RemoteDialog } from './RemoteDialog';
+import { ResolveStage } from './ResolveStage';
 import { RestoreDialog } from './RestoreDialog';
 import { ScoreStage, StageMessage, StageSpinner } from './ScoreStage';
 import { SyncBar } from './SyncBar';
 import { Timeline } from './Timeline';
 import { UpdateButton } from './UpdateButton';
+import { useConflicts } from './useConflicts';
 import { useHistory } from './useHistory';
 import { useLibrary } from './useLibrary';
 import { useSync } from './useSync';
@@ -65,12 +68,15 @@ export function ExtendedApp() {
   const [failure, setFailure] = useState<string | null>(null);
 
   const fileId = library.selected?.id ?? null;
+  const { conflicts, choose } = useConflicts(fileId, history.versions, sync.state, setFailure);
+  const [resolving, setResolving] = useState(false);
 
   // A different file has a different history: nothing about the old selection
   // survives the switch.
   useEffect(() => {
     setHeadId(null);
     setBaseId(null);
+    setResolving(false);
   }, [fileId]);
 
   /**
@@ -259,41 +265,70 @@ export function ExtendedApp() {
         <Strip tone="notice" message={notice.message} onDismiss={() => setNotice(null)} />
       )}
 
-      <div className="flex min-h-0 flex-1">
-        <aside className="flex w-76 shrink-0 flex-col border-r border-border">
-          <Timeline
-            history={history}
-            headId={head?.id ?? null}
-            baseId={base?.id ?? null}
-            onSelect={select}
-            onCompare={compare}
-          />
-        </aside>
+      {conflicts && library.selected && !(resolving && conflicts.decisions) && (
+        <ConflictBar
+          decisions={conflicts.decisions && undecided(conflicts.decisions, conflicts.choices).length}
+          branch={library.selected.branch}
+          onOpen={() => setResolving(true)}
+        />
+      )}
 
-        <main className="flex min-w-0 flex-1 flex-col">
-          {head && library.selected ? (
-            <>
-              <StageHeader
-                head={head}
-                base={base}
-                canCompare={previous !== null}
-                onCompareWithPrevious={() => previous && setBaseId(previous.id)}
-                onClearCompare={() => setBaseId(null)}
-                onRestore={() => setRestoring(head)}
-              />
-              {base ? (
-                <DiffStage fileId={library.selected.id} base={base} head={head} />
-              ) : (
-                <ScoreStage fileId={library.selected.id} version={head} />
-              )}
-            </>
-          ) : history.loading ? (
-            <StageSpinner label={t('extended.stage.loadingScore')} />
-          ) : (
-            <StageMessage message={t('extended.stage.noVersions')} />
-          )}
-        </main>
-      </div>
+      {conflicts?.decisions && library.selected && resolving ? (
+        <ResolveStage
+          key={`${conflicts.sides.song.id}\n${conflicts.sides.branch.id}`}
+          conflicts={{ ...conflicts, decisions: conflicts.decisions }}
+          branch={library.selected.branch}
+          onChoose={choose}
+          onClose={() => setResolving(false)}
+          onDone={(safety) => {
+            setResolving(false);
+            announce(
+              t(safety ? 'extended.resolve.doneWithSafety' : 'extended.resolve.done', {
+                branch: library.selected?.branch,
+              }),
+            );
+            history.reload();
+            sync.reload();
+          }}
+          onError={setFailure}
+        />
+      ) : (
+        <div className="flex min-h-0 flex-1">
+          <aside className="flex w-76 shrink-0 flex-col border-r border-border">
+            <Timeline
+              history={history}
+              headId={head?.id ?? null}
+              baseId={base?.id ?? null}
+              onSelect={select}
+              onCompare={compare}
+            />
+          </aside>
+
+          <main className="flex min-w-0 flex-1 flex-col">
+            {head && library.selected ? (
+              <>
+                <StageHeader
+                  head={head}
+                  base={base}
+                  canCompare={previous !== null}
+                  onCompareWithPrevious={() => previous && setBaseId(previous.id)}
+                  onClearCompare={() => setBaseId(null)}
+                  onRestore={() => setRestoring(head)}
+                />
+                {base ? (
+                  <DiffStage fileId={library.selected.id} base={base} head={head} />
+                ) : (
+                  <ScoreStage fileId={library.selected.id} version={head} />
+                )}
+              </>
+            ) : history.loading ? (
+              <StageSpinner label={t('extended.stage.loadingScore')} />
+            ) : (
+              <StageMessage message={t('extended.stage.noVersions')} />
+            )}
+          </main>
+        </div>
+      )}
 
       {adoptDialog}
       {claimDialog}
@@ -530,6 +565,38 @@ function NoTrackedFiles({ onAddFile, onAdopt }: { onAddFile(): void; onAdopt(): 
           </Button>
         </div>
       </Empty>
+    </div>
+  );
+}
+
+/** `decisions` is `null` when the two versions cannot be combined here. */
+function ConflictBar({
+  decisions,
+  branch,
+  onOpen,
+}: {
+  decisions: number | null;
+  branch: string;
+  onOpen(): void;
+}) {
+  const { t } = useTranslation();
+
+  return (
+    <div
+      role="status"
+      className="flex shrink-0 items-center gap-3 border-b border-border bg-card py-1.5 pr-2 pl-4"
+    >
+      <GitMerge aria-hidden className="size-3.5 shrink-0 text-warning" />
+      <span className="min-w-0 flex-1 text-xs">
+        {decisions === null
+          ? t('extended.resolve.cannot', { branch })
+          : t('extended.resolve.waiting', { count: decisions, branch })}
+      </span>
+      {decisions !== null && (
+        <Button size="xs" onClick={onOpen}>
+          {t('extended.resolve.open')}
+        </Button>
+      )}
     </div>
   );
 }

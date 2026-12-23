@@ -60,11 +60,12 @@
       "landed": "Intégrée dans main",
       "clean": "S’intégrerait sans conflit — ce hub est en essai à blanc",
       "waiting": "En attente — le groupe est consulté d'abord",
-      "conflicts_one": "{{count}} mesure demande une décision — voir le hub",
-      "conflicts_other": "{{count}} mesures demandent une décision — voir le hub",
+      "conflicts_one": "{{count}} mesure demande une décision",
+      "conflicts_other": "{{count}} mesures demandent une décision",
       "unreadable": "Le hub n'a pas pu lire cette branche — rien n'a été intégré",
       "upToDate": "Rien à intégrer — main l'a déjà",
-      "mainMoved": "Quelqu'un a intégré en même temps — réessaie"
+      "mainMoved": "Quelqu'un a intégré en même temps — réessaie",
+      "decide": "Choisir…"
     }
   },
   "extended": {
@@ -216,6 +217,38 @@
       "system": "Comme le système",
       "dark": "Scène sombre",
       "light": "Plein jour"
+    },
+    "resolve": {
+      "waiting_one": "{{count}} choix à faire avant que « {{branch}} » rejoigne le morceau.",
+      "waiting_other": "{{count}} choix à faire avant que « {{branch}} » rejoigne le morceau.",
+      "cannot": "Le morceau et « {{branch}} » ont changé tous les deux, et Gitarpro ne peut pas les combiner : des pistes ont été ajoutées, supprimées ou déplacées, des mesures supprimées, ou une deuxième portée modifiée.",
+      "open": "Choisir…",
+      "close": "Retour aux versions",
+      "list": "Choix à faire",
+      "decided": "{{done}} sur {{total}} décidés",
+      "next": "Suivant",
+      "finish": "Combiner",
+      "bar": "Mesure {{bar}}",
+      "allTracks": "Toutes les pistes : chiffrage, reprises ou feeling",
+      "song": "Dans le morceau",
+      "branch": "Dans cette branche",
+      "keepSong": "Garder le morceau",
+      "takeBranch": "Prendre la branche",
+      "chosenSong": "Morceau",
+      "chosenBranch": "Branche",
+      "undecided": "À décider",
+      "hearBoth": "Écouter les deux",
+      "stop": "Arrêter",
+      "play": "Lire {{side}}",
+      "field": {
+        "title": "Titre",
+        "artist": "Artiste",
+        "album": "Album",
+        "tempo": "Tempo"
+      },
+      "message": "Combiner « {{branch}} » avec le morceau",
+      "done": "« {{branch}} » contient maintenant le morceau. Intègre-la depuis le panneau.",
+      "doneWithSafety": "« {{branch}} » contient maintenant le morceau. Ce qui était sur le disque a été sauvegardé. Intègre-la depuis le panneau."
     }
   }
 }
