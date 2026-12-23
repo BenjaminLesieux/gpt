@@ -22,7 +22,7 @@ const FIELD = '\u0000';
  */
 export async function readHeads(repository: string): Promise<Map<string, string>> {
   // Empty output, not a failure, for a repository with no branches yet: the
-  // ordinary state between `POST /scores` and the first push.
+  // ordinary state between `POST /songs/:id/score` and the first push.
   const { stdout } = await run('git', [
     '--git-dir',
     repository,

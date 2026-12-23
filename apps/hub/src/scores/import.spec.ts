@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import Fastify from 'fastify';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createSongWithScore } from '../__fixtures__/create-score';
 import { app } from '../app/app';
 import { SESSION_COOKIE } from '../auth/cookie';
 import { migrateToLatest, openDatabase } from '../db/client';
@@ -38,12 +39,7 @@ let session: string;
 let sample: Buffer;
 
 async function createScore(name = 'Bridge rewrite'): Promise<LightMyRequestResponse> {
-  return server.inject({
-    method: 'POST',
-    url: '/scores',
-    payload: { name },
-    cookies: { [SESSION_COOKIE]: session },
-  });
+  return createSongWithScore(server, session, name);
 }
 
 function importScore(

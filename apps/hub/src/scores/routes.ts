@@ -1,25 +1,19 @@
-import { rm } from 'node:fs/promises';
 import rateLimit from '@fastify/rate-limit';
-import { eq } from 'drizzle-orm';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { errorBody } from '../app/errors';
 import { requireAccount } from '../auth/session-guard';
 import type { HubDatabase } from '../db/client';
-import { scores } from '../db/schema';
 import { PAGE, readBranchPoints, readHistory, readVersionScore } from '../git/history';
 import { lastPushByRef } from '../git/pushes';
-import { listBandMembers, listMemberBands, readMemberBand, serializeMembers } from '../bands/bands';
-import { createRepository } from '../git/repositories';
+import { listBandMembers, readMemberBand, serializeMembers } from '../bands/bands';
 import { basicAuthPassword } from '../git/routes';
-import { newId } from '../ids';
 import { createCloneClaim } from './claims';
 import { cloneUrl } from './clone-url';
 import { land, landingsFor, setAskFirst } from './land';
 import { listMemberScores, readMemberScore } from './members';
 import { branchScopes, scopesFor } from './scope';
 import {
-  DEFAULT_TOKEN_NAME,
   deviceName,
   listScoreTokens,
   mintScoreToken,
@@ -37,18 +31,13 @@ export interface ScoreRoutesOptions {
 }
 
 /**
- * Creating a score makes a directory. The caller already has an account and
- * signup is throttled, so this is a backstop against a loop rather than
- * against a stranger — a real answer is a quota, which v1 does not have.
- */
-const CREATE_LIMIT = { max: 30, timeWindow: '1 hour' };
-
-/**
- * Looser than creating a score: a claim makes one row and no
- * directory, and pressing the button twice because the first link went
- * nowhere is the expected behaviour rather than abuse.
+ * Taking a score somewhere makes one row and no directory, and pressing the
+ * button twice because the first link went nowhere is the expected behaviour
+ * rather than abuse.
  */
 const CLAIM_LIMIT = { max: 60, timeWindow: '1 hour' };
+
+const TOKEN_LIMIT = { max: 30, timeWindow: '1 hour' };
 
 /**
  * Paging the history. `skip` rather than a cursor: the list is ordered
@@ -60,15 +49,6 @@ const CLAIM_LIMIT = { max: 60, timeWindow: '1 hour' };
 const historyPage = z.object({
   limit: z.coerce.number().int().min(1).max(200).optional().default(PAGE),
   skip: z.coerce.number().int().min(0).optional().default(0),
-});
-
-const newScore = z.object({
-  name: z
-    .string()
-    .transform((value) => value.trim())
-    .pipe(z.string().min(1).max(200)),
-  /** The caller's first band when left out. The web always says which. */
-  bandId: z.string().optional(),
 });
 
 const landRequest = z.object({ override: z.boolean().optional().default(false) });
@@ -86,59 +66,6 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
       }),
   });
 
-  fastify.post('/', { config: { rateLimit: CREATE_LIMIT } }, async (request, reply) => {
-    const account = requireAccount(db, request, reply, cookieSecure);
-    if (!account) return reply;
-
-    const parsed = newScore.safeParse(request.body);
-    if (!parsed.success) {
-      const issue = parsed.error.issues[0];
-      return reply
-        .code(400)
-        .send(errorBody('invalid_request', `${issue.path.join('.')}: ${issue.message}`));
-    }
-
-    const { bandId } = parsed.data;
-    const band = bandId
-      ? readMemberBand(db, bandId, account.id)
-      : (listMemberBands(db, account.id)[0] ?? null);
-    // Same answer for "no such band" and "not yours", as with scores.
-    if (!band) {
-      return reply.code(404).send(errorBody('no_such_band', 'No band with that id.'));
-    }
-
-    const id = newId();
-    const repository = await createRepository(gitRoot, band.id, id);
-
-    try {
-      const createdAt = new Date();
-
-      db.insert(scores)
-        .values({ id, bandId: band.id, name: parsed.data.name, createdAt })
-        .run();
-
-      const token = mintScoreToken(db, id, account.id, DEFAULT_TOKEN_NAME);
-
-      return reply.code(201).send({
-        id,
-        name: parsed.data.name,
-        url: cloneUrl(publicUrl, band.id, id),
-        username: band.id,
-        // The only time this value exists outside companion's keychain.
-        token: token.token,
-        tokenName: token.name,
-      });
-    } catch (error) {
-      // Every write here is local and can only collide on an id, so this is
-      // very nearly unreachable — but a directory with no row is unreferenced
-      // forever, and a score with no token is the half-provisioned state the
-      // whole design is meant not to have.
-      db.delete(scores).where(eq(scores.id, id)).run();
-      await rm(repository, { recursive: true, force: true });
-      throw error;
-    }
-  });
-
   /**
    * Mints a token for a score. Two callers, one shape:
    *
@@ -153,7 +80,7 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
    * tokens or it means copying a secret between keychains by hand. Two also
    * makes the studio machine revocable on its own, which one never was.
    */
-  fastify.post('/:id/token', { config: { rateLimit: CREATE_LIMIT } }, async (request, reply) => {
+  fastify.post('/:id/token', { config: { rateLimit: TOKEN_LIMIT } }, async (request, reply) => {
     const account = requireAccount(db, request, reply, cookieSecure);
     if (!account) return reply;
 
@@ -247,6 +174,7 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
 
     return reply.send({
       id: score.id,
+      songId: score.songId,
       name: score.name,
       url: cloneUrl(publicUrl, score.bandId, score.id),
       createdAt: score.createdAt.toISOString(),
@@ -483,7 +411,7 @@ export async function scoreRoutes(fastify: FastifyInstance, opts: ScoreRoutesOpt
         // row that implied otherwise would be a lie the user acts on.
         //
         // The two activity stamps are what let the caller tell a credential
-        // apart from a computer. `POST /scores` mints a token inline with the
+        // apart from a computer. `POST /songs/:id/score` mints a token inline with the
         // score, so `tokens` alone has never been able to answer "where is
         // this score?" — it answers "what has been issued", which is a
         // different question and was being displayed as if it were the first.

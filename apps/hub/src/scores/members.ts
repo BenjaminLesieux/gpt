@@ -13,13 +13,15 @@
 import { and, desc, eq } from 'drizzle-orm';
 import type { BandRole } from '../bands/bands';
 import type { HubDatabase } from '../db/client';
-import { bandMembers, scores } from '../db/schema';
+import { bandMembers, scores, songs } from '../db/schema';
 
 export type ScoreRole = BandRole;
 
 /** A score as one of its members sees it. */
 export interface MemberScore {
   id: string;
+  songId: string;
+  /** The song's name. A score has none of its own, so renaming the song renames it. */
   name: string;
   createdAt: Date;
   /** The band that owns it. Everything that builds a path or a clone URL wants this. */
@@ -30,7 +32,8 @@ export interface MemberScore {
 
 const columns = {
   id: scores.id,
-  name: scores.name,
+  songId: scores.songId,
+  name: songs.name,
   createdAt: scores.createdAt,
   bandId: scores.bandId,
   role: bandMembers.role,
@@ -49,6 +52,7 @@ export function readMemberScore(
   const row = db
     .select(columns)
     .from(scores)
+    .innerJoin(songs, eq(scores.songId, songs.id))
     .innerJoin(
       bandMembers,
       and(eq(bandMembers.bandId, scores.bandId), eq(bandMembers.accountId, accountId))
@@ -64,6 +68,7 @@ export function listMemberScores(db: HubDatabase, accountId: string): MemberScor
   return db
     .select(columns)
     .from(scores)
+    .innerJoin(songs, eq(scores.songId, songs.id))
     .innerJoin(bandMembers, eq(bandMembers.bandId, scores.bandId))
     .where(eq(bandMembers.accountId, accountId))
     .orderBy(desc(scores.createdAt))

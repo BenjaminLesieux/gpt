@@ -9,7 +9,7 @@ import type { ScoreToken } from '@/lib/api';
  * The machines a score is actually on, as one square each.
  *
  * The distinction this component exists to hold: a `ScoreToken` is a
- * credential that was *issued*, and `POST /scores` issues one inline with the
+ * credential that was *issued*, and `POST /songs/:id/score` issues one inline with the
  * score row. Rendering the token list straight out therefore claimed every
  * score was on a computer from the moment it was named. Only `lastUsedAt`
  * says a machine ever answered, so only that is drawn.
