@@ -31,9 +31,12 @@ its own remote is still reported and not resolved.
 ## What it refuses
 
 `mergeScores` still pairs tracks and bars by position, and `applyMerge` copies
-the first stave only. Where that would lose music — a track added, removed or
-moved, bars removed, a change on a second stave — the companion says it cannot
-combine the two and writes nothing. The rewrite in
+the first stave only. Where that would lose music, the companion says it cannot
+combine the two and writes nothing, and the hub refuses the landing with the
+same check (`canCombine`): a track added or a second stave changed on the
+branch, and tracks removed or moved or bars removed on either side. The merge is
+written into the song, so a track the song added last, or a second stave only
+the song changed, is kept and not refused. The rewrite in
 `docs/measure-level-merge.md` is what removes these refusals.
 
 A bar inserted on one side is not refused, but every later bar the other side
