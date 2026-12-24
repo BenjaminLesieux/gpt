@@ -185,6 +185,22 @@ describe('the git endpoint', () => {
     expect(stdout).toContain('refs/heads/main');
   });
 
+  it('should still push and pull the score of a shelved song', async () => {
+    // Given
+    handle.db.update(songs).set({ shelvedAt: new Date() }).where(eq(songs.id, 'song-a')).run();
+    const { token } = mintScoreToken(handle.db, SCORE_A, ACCOUNT, 'companion');
+    await git(workspace, 'clone', '--quiet', cloneUrl(token), 'score');
+    const sha = await commit(path.join(workspace, 'score'), 'after shelving');
+
+    // When
+    await git(path.join(workspace, 'score'), 'push', '--quiet', 'origin', 'HEAD:refs/heads/main');
+    await git(workspace, 'clone', '--quiet', cloneUrl(token), 'again');
+
+    // Then
+    const { stdout } = await git(path.join(workspace, 'again'), 'rev-parse', 'HEAD');
+    expect(stdout.trim()).toBe(sha);
+  });
+
   it('should accept the snapshots ref as well as main', async () => {
     // Given — companion keeps silent snapshots on their own ref namespace
     const { token } = mintScoreToken(handle.db, SCORE_A, ACCOUNT, 'companion');
