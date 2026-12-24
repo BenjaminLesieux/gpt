@@ -9,6 +9,8 @@ const song: Song = {
   id: 'so1',
   bandId: 'band1',
   name: 'Bridge rewrite',
+  stage: 'idea',
+  shelvedAt: null,
   createdAt: '2026-12-23T10:00:00.000Z',
   hasScore: false,
   scoreId: null,

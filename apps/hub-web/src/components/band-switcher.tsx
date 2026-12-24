@@ -60,13 +60,18 @@ export function BandSwitcher({ bands, current }: { bands: Band[]; current: Band 
               ))}
             </DropdownMenuRadioGroup>
           </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            onClick={() =>
+              void navigate({ to: '/b/$bandId/activity', params: { bandId: current.id } })
+            }
+          >
+            {t('events.title')}
+          </DropdownMenuItem>
           {current.role === 'owner' && (
-            <>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setRenaming(true)}>
-                <span className="truncate">{t('band.rename.open', { name: current.name })}</span>
-              </DropdownMenuItem>
-            </>
+            <DropdownMenuItem onClick={() => setRenaming(true)}>
+              <span className="truncate">{t('band.rename.open', { name: current.name })}</span>
+            </DropdownMenuItem>
           )}
         </DropdownMenuContent>
       </DropdownMenu>

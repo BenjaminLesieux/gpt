@@ -24,7 +24,16 @@ function score(id: string, name: string, bandId: string) {
 }
 
 function song(id: string, name: string, bandId: string, scoreId: string) {
-  return { id, bandId, name, createdAt: new Date().toISOString(), hasScore: true, scoreId };
+  return {
+    id,
+    bandId,
+    name,
+    stage: 'idea',
+    shelvedAt: null,
+    createdAt: new Date().toISOString(),
+    hasScore: true,
+    scoreId,
+  };
 }
 
 function stubHub() {
@@ -43,9 +52,9 @@ function stubHub() {
           score('s1', 'Bedroom riff', SOLO.id),
           ...(bands.length > 1 ? [score('s2', 'Blackbird', NIGHT.id)] : []),
         ]);
-      case 'GET /bands/solo/songs':
+      case 'GET /bands/solo/songs?shelved=1':
         return reply(200, [song('so1', 'Bedroom riff', SOLO.id, 's1')]);
-      case 'GET /bands/night/songs':
+      case 'GET /bands/night/songs?shelved=1':
         return reply(200, [song('so2', 'Blackbird', NIGHT.id, 's2')]);
       case 'GET /bands/solo/members':
         return reply(200, { ...bands[0], members: [] });

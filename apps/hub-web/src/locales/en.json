@@ -79,7 +79,7 @@
     "loading": "Loading your songs.",
     "loadFailed": "Could not load your songs.",
     "empty": "A song is anything the band is working on, tabbed or not. Add one, then give it a score when there is something to write down.",
-    "caption": "A square is a computer the song's score has reached. Token values are never shown again after a score is created — each machine gets its own.",
+    "caption": "Under Synced on, a square is a computer the song's score has reached. Token values are never shown again after a score is created — each machine gets its own.",
     "columns": {
       "name": "Song",
       "score": "Score",
@@ -89,7 +89,12 @@
     },
     "createdToday": "Today, {{time}}",
     "hasScore": "Yes",
-    "noScore": "Not yet"
+    "noScore": "Not yet",
+    "filter": "Filter by stage",
+    "allStages": "All stages",
+    "showShelved": "Show shelved",
+    "noneAtStage": "No songs at this stage.",
+    "allShelved": "Every song is shelved."
   },
   "song": {
     "new": {
@@ -123,7 +128,42 @@
     "noScore": {
       "title": "No score yet.",
       "body": "Add one to keep every version of it here and share it with the band."
+    },
+    "stage": "Stage",
+    "shelved": "Shelved",
+    "shelve": "Shelve",
+    "unshelve": "Unshelve",
+    "delete": {
+      "open": "Delete…",
+      "title": "Delete “{{name}}”?",
+      "withScore": "Its score and every version of it go too, for the whole band. This can’t be undone.",
+      "withoutScore": "It goes for the whole band. This can’t be undone.",
+      "shelveInstead": "Shelving hides it from the list and keeps everything.",
+      "submit": "Delete song"
     }
+  },
+  "stages": {
+    "idea": "Idea",
+    "writing": "Writing",
+    "arranging": "Arranging",
+    "rehearsing": "Rehearsing",
+    "finished": "Finished"
+  },
+  "events": {
+    "title": "Activity",
+    "all": "All activity",
+    "ofSong": "What happened to “{{name}}”, newest first.",
+    "loading": "Loading the activity.",
+    "loadFailed": "Could not load the activity.",
+    "empty": "Nothing has happened yet.",
+    "showing": "Showing the {{loaded}} most recent of {{total}}.",
+    "someone": "Someone",
+    "song_created": "<who/> added <song/>",
+    "song_renamed": "<who/> renamed <old/> to <song/>",
+    "stage_changed": "<who/> moved <song/> from {{from}} to {{to}}",
+    "song_shelved": "<who/> shelved <song/>",
+    "song_unshelved": "<who/> unshelved <song/>",
+    "song_deleted": "<who/> deleted <song/>"
   },
   "scores": {
     "upstreamDown": "Can't reach the sync server right now. Your scores and everything you've saved are safe — you just can't add a new score until it's back.",

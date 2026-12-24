@@ -116,11 +116,43 @@ export function songQuery(id: string) {
   });
 }
 
-export function useRenameSong() {
+/** Under `songs`, so whatever changes a song refreshes what happened to it. */
+export function eventsQuery(bandId: string, songId?: string) {
+  return infiniteQueryOptions({
+    queryKey: ['songs', 'events', bandId, songId ?? null],
+    queryFn: ({ pageParam }) => api.listEvents(bandId, { songId, skip: pageParam }),
+    initialPageParam: 0,
+    getNextPageParam: (last, pages) => {
+      const loaded = pages.reduce((sum, page) => sum + page.events.length, 0);
+      return loaded < last.total ? loaded : undefined;
+    },
+    retry: (attempt, error) => !(error instanceof HubError && error.isSignedOut) && attempt < 2,
+  });
+}
+
+export function useUpdateSong(id: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, name }: { id: string; name: string }) => api.renameSong(id, name),
+    // One at a time, so two quick presses land in the order they were made.
+    scope: { id: `song:${id}` },
+    mutationFn: (changes: Parameters<typeof api.updateSong>[1]) => api.updateSong(id, changes),
     onSuccess: () => refreshSongs(queryClient),
+  });
+}
+
+/** `leave` runs before the song is forgotten: its page would ask for it again. */
+export function useDeleteSong(song: Song, leave: () => Promise<void>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.deleteSong(song.id),
+    onSuccess: async () => {
+      queryClient.setQueryData(bandSongsQuery(song.bandId).queryKey, (songs) =>
+        songs?.filter(({ id }) => id !== song.id)
+      );
+      await leave();
+      queryClient.removeQueries({ queryKey: songQuery(song.id).queryKey });
+      await refreshSongs(queryClient);
+    },
   });
 }
 

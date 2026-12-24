@@ -17,11 +17,13 @@ import {
   TableHeader,
   TableRow,
 } from '@orphee/ui/table';
+import { Toggle } from '@orphee/ui/toggle';
+import { ToggleGroup, ToggleGroupItem } from '@orphee/ui/toggle-group';
 import { CloneScoreDialog } from '@/components/clone-score-dialog';
 import { CompanionDevices } from '@/components/companion-devices';
 import { DeviceAvatars } from '@/components/device-avatars';
 import { SongDialog } from '@/components/song-dialog';
-import { HubError, type Score, type Song } from '@/lib/api';
+import { HubError, SONG_STAGES, type Score, type Song, type SongStage } from '@/lib/api';
 import { handOff } from '@/lib/credentials-handoff';
 import { pickBand } from '@/lib/current-band';
 import { bandSongsQuery, bandsQuery, scoresQuery, useCloneClaim, useMintToken } from '@/lib/queries';
@@ -38,6 +40,25 @@ function formatCreated(iso: string, locale: string, t: TFunction): string {
         time: created.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
       })
     : created.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/** The squares are the order at a glance; the word is what says it. */
+function Stage({ stage }: { stage: SongStage }) {
+  const { t } = useTranslation();
+  const reached = SONG_STAGES.indexOf(stage);
+  return (
+    <span className="flex items-center gap-2.5">
+      <span aria-hidden className="flex gap-0.5">
+        {SONG_STAGES.map((value, index) => (
+          <span
+            key={value}
+            className={`size-1.5 ${index <= reached ? 'bg-brand-2' : 'bg-border-strong'}`}
+          />
+        ))}
+      </span>
+      {t(`stages.${stage}`)}
+    </span>
+  );
 }
 
 function SongRow({
@@ -80,6 +101,11 @@ function SongRow({
             >
               {song.name}
             </Link>
+            {song.shelvedAt && (
+              <Badge variant="outline" className="shrink-0">
+                {t('song.shelved')}
+              </Badge>
+            )}
             {unfinished && (
               <Badge
                 variant="outline"
@@ -89,6 +115,9 @@ function SongRow({
               </Badge>
             )}
           </div>
+        </TableCell>
+        <TableCell className={`${CELL_META} h-13 py-0`}>
+          <Stage stage={song.stage} />
         </TableCell>
         <TableCell className={`${CELL_META} h-13 py-0`}>
           {song.hasScore ? t('songs.hasScore') : t('songs.noScore')}
@@ -136,7 +165,7 @@ function SongRow({
         <TableRow className="border-border-subtle hover:bg-transparent">
           <TableCell
             id={explanationId}
-            colSpan={5}
+            colSpan={6}
             className="bg-card py-3 text-sm leading-normal text-muted-foreground"
           >
             {t('scores.unfinishedExplanation')}
@@ -153,6 +182,8 @@ function SongsPage() {
   const songs = useQuery(bandSongsQuery(bandId));
   const scores = useQuery(scoresQuery);
   const [adding, setAdding] = useState(false);
+  const [stage, setStage] = useState<SongStage | 'all'>('all');
+  const [showShelved, setShowShelved] = useState(false);
   // The score being cloned, not a boolean: the dialog names it, and the claim
   // it mints is for that one score.
   const [cloning, setCloning] = useState<Score | null>(null);
@@ -174,7 +205,11 @@ function SongsPage() {
   // than failing.
   const upstreamDown = finish.error instanceof HubError && finish.error.isUpstreamDown;
 
-  const rows = songs.data ?? [];
+  const all = songs.data ?? [];
+  const current = all.filter((song) => !song.shelvedAt);
+  const shelved = all.length - current.length;
+  const listed = showShelved ? all : current;
+  const rows = stage === 'all' ? listed : listed.filter((song) => song.stage === stage);
   const scoreOf = new Map(scores.data?.map((score) => [score.id, score]));
   const failed = songs.error ?? scores.error;
 
@@ -205,8 +240,8 @@ function SongsPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div className="flex items-baseline gap-3">
             <h1 className="text-xl font-medium tracking-tight">{t('songs.title')}</h1>
-            {rows.length > 0 && (
-              <span className="font-mono text-sm text-muted-foreground">{rows.length}</span>
+            {current.length > 0 && (
+              <span className="font-mono text-sm text-muted-foreground">{current.length}</span>
             )}
           </div>
           <Button onClick={() => setAdding(true)}>{t('songs.new')}</Button>
@@ -240,7 +275,7 @@ function SongsPage() {
           </p>
         )}
 
-        {songs.isSuccess && rows.length === 0 && (
+        {songs.isSuccess && all.length === 0 && (
           <Empty className="flex-1 border border-border-subtle">
             <EmptyContent className="max-w-[420px] gap-5">
               <EmptyDescription className="text-base leading-normal text-muted-foreground">
@@ -253,9 +288,49 @@ function SongsPage() {
           </Empty>
         )}
 
+        {all.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <ToggleGroup
+              aria-label={t('songs.filter')}
+              size="sm"
+              spacing={1}
+              className="flex-wrap"
+              value={[stage]}
+              onValueChange={([next]) => setStage((next as SongStage | undefined) ?? 'all')}
+            >
+              <ToggleGroupItem value="all">{t('songs.allStages')}</ToggleGroupItem>
+              {SONG_STAGES.map((value) => (
+                <ToggleGroupItem key={value} value={value}>
+                  {t(`stages.${value}`)}
+                  <span className="font-mono text-xs font-normal">
+                    {listed.filter((song) => song.stage === value).length}
+                  </span>
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+            {shelved > 0 && (
+              <Toggle
+                variant="outline"
+                size="sm"
+                pressed={showShelved}
+                onPressedChange={setShowShelved}
+              >
+                {t('songs.showShelved')}
+                <span className="font-mono text-xs font-normal">{shelved}</span>
+              </Toggle>
+            )}
+          </div>
+        )}
+
+        {all.length > 0 && rows.length === 0 && (
+          <p className="border border-border-subtle px-4 py-6 text-base text-muted-foreground">
+            {listed.length === 0 ? t('songs.allShelved') : t('songs.noneAtStage')}
+          </p>
+        )}
+
         {rows.length > 0 && (
           <div className="border border-border-subtle">
-            <Table className="min-w-[760px] table-fixed">
+            <Table className="min-w-[900px] table-fixed">
               <TableCaption className="mt-0 border-t border-border-subtle px-4 py-3 text-left">
                 {t('songs.caption')}
               </TableCaption>
@@ -264,7 +339,10 @@ function SongsPage() {
                   <TableHead className="h-8 bg-card text-xs font-medium uppercase tracking-wide">
                     {t('songs.columns.name')}
                   </TableHead>
-                  <TableHead className="h-8 w-[150px] bg-card text-xs font-medium uppercase tracking-wide">
+                  <TableHead className="h-8 w-[160px] bg-card text-xs font-medium uppercase tracking-wide">
+                    {t('song.stage')}
+                  </TableHead>
+                  <TableHead className="h-8 w-[110px] bg-card text-xs font-medium uppercase tracking-wide">
                     {t('songs.columns.score')}
                   </TableHead>
                   <TableHead className="h-8 w-[150px] bg-card text-xs font-medium uppercase tracking-wide">

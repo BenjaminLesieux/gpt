@@ -79,7 +79,7 @@
     "loading": "Chargement de tes morceaux.",
     "loadFailed": "Impossible de charger tes morceaux.",
     "empty": "Un morceau, c'est tout ce sur quoi le groupe travaille, avec ou sans partition. Ajoutes-en un, puis donne-lui une partition quand il y a quelque chose à écrire.",
-    "caption": "Un carré, c'est un ordinateur que la partition du morceau a atteint. Les jetons ne sont plus jamais affichés après la création d'une partition — chaque machine a le sien.",
+    "caption": "Sous Synchronisé sur, un carré est un ordinateur que la partition du morceau a atteint. Les jetons ne sont plus jamais affichés après la création d'une partition — chaque machine a le sien.",
     "columns": {
       "name": "Morceau",
       "score": "Partition",
@@ -89,7 +89,12 @@
     },
     "createdToday": "Aujourd'hui, {{time}}",
     "hasScore": "Oui",
-    "noScore": "Pas encore"
+    "noScore": "Pas encore",
+    "filter": "Filtrer par étape",
+    "allStages": "Toutes les étapes",
+    "showShelved": "Afficher les mis de côté",
+    "noneAtStage": "Aucun morceau à cette étape.",
+    "allShelved": "Tous les morceaux sont mis de côté."
   },
   "song": {
     "new": {
@@ -123,7 +128,42 @@
     "noScore": {
       "title": "Pas encore de partition.",
       "body": "Ajoutes-en une pour garder toutes ses versions ici et la partager avec le groupe."
+    },
+    "stage": "Étape",
+    "shelved": "Mis de côté",
+    "shelve": "Mettre de côté",
+    "unshelve": "Reprendre",
+    "delete": {
+      "open": "Supprimer…",
+      "title": "Supprimer « {{name}} » ?",
+      "withScore": "Sa partition et toutes ses versions disparaissent aussi, pour tout le groupe. C’est irréversible.",
+      "withoutScore": "Il disparaît pour tout le groupe. C’est irréversible.",
+      "shelveInstead": "Le mettre de côté le retire de la liste et garde tout.",
+      "submit": "Supprimer le morceau"
     }
+  },
+  "stages": {
+    "idea": "Idée",
+    "writing": "Écriture",
+    "arranging": "Arrangement",
+    "rehearsing": "Répétition",
+    "finished": "Terminé"
+  },
+  "events": {
+    "title": "Activité",
+    "all": "Toute l’activité",
+    "ofSong": "Ce qui est arrivé à « {{name}} », du plus récent au plus ancien.",
+    "loading": "Chargement de l’activité.",
+    "loadFailed": "Impossible de charger l’activité.",
+    "empty": "Il ne s’est encore rien passé.",
+    "showing": "Affichage des {{loaded}} événements les plus récents sur {{total}}.",
+    "someone": "Quelqu’un",
+    "song_created": "<who/> a ajouté <song/>",
+    "song_renamed": "<who/> a renommé <old/> en <song/>",
+    "stage_changed": "<who/> a fait passer <song/> de « {{from}} » à « {{to}} »",
+    "song_shelved": "<who/> a mis <song/> de côté",
+    "song_unshelved": "<who/> a repris <song/>",
+    "song_deleted": "<who/> a supprimé <song/>"
   },
   "scores": {
     "upstreamDown": "Le serveur de synchro est injoignable pour le moment. Tes partitions et tout ce que tu as enregistré sont en sécurité — tu ne peux simplement pas en ajouter de nouvelle avant son retour.",
