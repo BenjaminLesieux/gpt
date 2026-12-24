@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, createRoute, redirect } from '@tanstack/react-router';
 import { PencilIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Badge } from '@orphee/ui/badge';
 import { Button } from '@orphee/ui/button';
 import {
   Empty,
@@ -15,12 +16,13 @@ import {
 import { Field, FieldError } from '@orphee/ui/field';
 import { Input } from '@orphee/ui/input';
 import { ScoreView } from '@/components/score-view';
+import { SongActions, SongStageBar } from '@/components/song-controls';
 import { SongDialog } from '@/components/song-dialog';
 import { HubError, MAX_SONG_NAME, type Song } from '@/lib/api';
-import { scoreQuery, songQuery, useRenameSong } from '@/lib/queries';
+import { scoreQuery, songQuery, useUpdateSong } from '@/lib/queries';
 import { authedRoute } from './authed';
 
-/** One song: its name, and its score or the way to give it one. */
+/** One song: its name, its stage, and its score or the way to give it one. */
 function SongPage() {
   const { t } = useTranslation();
   const { songId } = songRoute.useParams();
@@ -31,20 +33,24 @@ function SongPage() {
 
   const heading = (
     <>
-      <nav className="flex h-10 flex-none items-center gap-3 px-4 text-sm wide:px-6">
-        <Link
-          to="/b/$bandId"
-          params={{ bandId: song.bandId }}
-          className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          {t('songs.title')}
-        </Link>
-        <span aria-hidden className="text-muted-foreground">
-          /
-        </span>
-        <span className="truncate text-foreground">{song.name}</span>
-      </nav>
+      <div className="flex h-10 flex-none items-center justify-between gap-3 px-4 text-sm wide:px-6">
+        <nav className="flex min-w-0 items-center gap-3">
+          <Link
+            to="/b/$bandId"
+            params={{ bandId: song.bandId }}
+            className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            {t('songs.title')}
+          </Link>
+          <span aria-hidden className="text-muted-foreground">
+            /
+          </span>
+          <span className="truncate text-foreground">{song.name}</span>
+        </nav>
+        <SongActions song={song} owner={song.band.role === 'owner'} />
+      </div>
       <SongName song={song} />
+      <SongStageBar song={song} />
     </>
   );
 
@@ -97,6 +103,11 @@ function SongName({ song }: { song: Song }) {
           >
             <PencilIcon />
           </Button>
+          {song.shelvedAt && (
+            <Badge variant="outline" className="mt-1">
+              {t('song.shelved')}
+            </Badge>
+          )}
         </>
       )}
     </div>
@@ -105,13 +116,13 @@ function SongName({ song }: { song: Song }) {
 
 function RenameForm({ song, onDone }: { song: Song; onDone: () => void }) {
   const { t } = useTranslation();
-  const rename = useRenameSong();
+  const rename = useUpdateSong(song.id);
   const form = useForm({
     defaultValues: { name: song.name },
     onSubmit: ({ value }) => {
       const name = value.name.trim();
       if (name === song.name) return onDone();
-      rename.mutate({ id: song.id, name }, { onSuccess: onDone });
+      rename.mutate({ name }, { onSuccess: onDone });
     },
   });
 

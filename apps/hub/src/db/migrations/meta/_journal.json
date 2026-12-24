@@ -99,6 +99,13 @@
       "when": 1798041274167,
       "tag": "0013_songs",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798044711964,
+      "tag": "0014_band_events",
+      "breakpoints": true
     }
   ]
 }

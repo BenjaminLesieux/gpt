@@ -22,15 +22,38 @@ export interface Band {
 /** The hub's own cap. */
 export const MAX_SONG_NAME = 200;
 
+export const SONG_STAGES = ['idea', 'writing', 'arranging', 'rehearsing', 'finished'] as const;
+export type SongStage = (typeof SONG_STAGES)[number];
+
 /** What a band works on. `scoreId` is null until somebody tabs it. */
 export interface Song {
   id: string;
   bandId: string;
   name: string;
+  stage: SongStage;
+  /** ISO, or null while the song is on the list. */
+  shelvedAt: string | null;
   createdAt: string;
   hasScore: boolean;
   scoreId: string | null;
 }
+
+/** One thing somebody did to a song. The names are the ones it had then. */
+export type BandEvent = {
+  id: string;
+  /** Null once the song is deleted. */
+  songId: string | null;
+  /** Email of whoever did it; null once that account is gone. */
+  by: string | null;
+  at: string;
+} & (
+  | {
+      kind: 'song_created' | 'song_shelved' | 'song_unshelved' | 'song_deleted';
+      data: { name: string };
+    }
+  | { kind: 'song_renamed'; data: { name: string; from: string } }
+  | { kind: 'stage_changed'; data: { name: string; from: SongStage; to: SongStage } }
+);
 
 /** The one response that ever carries a token value. */
 export interface CreatedScore {
@@ -307,9 +330,16 @@ export const api = {
 
   listScores: () => request<Score[]>('/scores'),
 
-  /** Newest first, with a score or without. */
+  /** Newest first, with a score or without, shelved ones included. */
   listSongs: (bandId: string) =>
-    request<Song[]>(`/bands/${encodeURIComponent(bandId)}/songs`),
+    request<Song[]>(`/bands/${encodeURIComponent(bandId)}/songs?shelved=1`),
+
+  listEvents: (bandId: string, { songId, skip = 0 }: { songId?: string; skip?: number }) =>
+    request<{ total: number; events: BandEvent[] }>(
+      `/bands/${encodeURIComponent(bandId)}/events?skip=${skip}${
+        songId ? `&song=${encodeURIComponent(songId)}` : ''
+      }`
+    ),
 
   /** Not `GET /songs/:id`, for the reason `readScore` gives. */
   readSong: (id: string) =>
@@ -321,11 +351,15 @@ export const api = {
       body: JSON.stringify({ name }),
     }),
 
-  renameSong: (id: string, name: string) =>
+  updateSong: (id: string, changes: { name?: string; stage?: SongStage; shelved?: boolean }) =>
     request<Song>(`/songs/${encodeURIComponent(id)}`, {
       method: 'PATCH',
-      body: JSON.stringify({ name }),
+      body: JSON.stringify(changes),
     }),
+
+  /** Refused for anyone but the band's owner. Takes the score with it. */
+  deleteSong: (id: string) =>
+    request<void>(`/songs/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
   /** Refused for a song that already has one. */
   addScore: (songId: string) =>

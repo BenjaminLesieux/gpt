@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, rm } from 'node:fs/promises';
 import * as path from 'node:path';
 import { promisify } from 'node:util';
 
@@ -48,4 +48,13 @@ export async function createRepository(
   await run('git', ['--git-dir', repository, 'config', 'http.receivepack', 'true']);
 
   return repository;
+}
+
+export async function removeRepository(
+  root: string,
+  bandId: string,
+  scoreId: string
+): Promise<void> {
+  const repository = repositoryPath(root, bandId, scoreId);
+  if (repository) await rm(repository, { recursive: true, force: true });
 }

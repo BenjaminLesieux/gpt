@@ -12,8 +12,17 @@ const BAND = { id: 'solo', name: 'ben', role: 'owner' };
 const createdAt = new Date().toISOString();
 
 /** A hub that remembers, so what the page shows is what it was told. */
-function stubHub() {
-  const songs: { id: string; name: string; scoreId: string | null }[] = [];
+function stubHub(role = 'owner') {
+  const band = { ...BAND, role };
+  interface StubSong {
+    id: string;
+    name: string;
+    scoreId: string | null;
+    stage: string;
+    shelvedAt: string | null;
+  }
+  const songs: StubSong[] = [];
+  const events: Record<string, unknown>[] = [];
   let importFails = false;
   const calls: string[] = [];
   const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
@@ -34,9 +43,15 @@ function stubHub() {
       case 'GET /auth/:id':
         return reply(200, { id: 'a', email: 'ben@example.com' });
       case 'GET /bands':
-        return reply(200, [BAND]);
+        return reply(200, [band]);
       case 'GET /bands/:id/members':
         return reply(200, { ...BAND, members: [] });
+      case 'GET /bands/:id/events': {
+        const query = new URLSearchParams(path.split('?')[1]);
+        const wanted = events.filter((e) => !query.has('song') || e.songId === query.get('song'));
+        const skip = Number(query.get('skip'));
+        return reply(200, { total: wanted.length, events: wanted.slice(skip, skip + 40) });
+      }
       case 'GET /companion/:id':
         return reply(200, []);
       case 'GET /bands/:id/songs':
@@ -49,7 +64,7 @@ function stubHub() {
             .map((s) => ({ id: s.scoreId, name: s.name, bandId: BAND.id, url: '', createdAt, tokens: [{ id: 't', name: 'c', createdAt, lastUsedAt: null, lastPushedAt: null }] }))
         );
       case 'POST /bands/:id/songs': {
-        const added = { id: `song${songs.length + 1}`, name: JSON.parse(String(init?.body)).name, scoreId: null };
+        const added = { id: `song${songs.length + 1}`, name: JSON.parse(String(init?.body)).name, scoreId: null, stage: 'idea', shelvedAt: null };
         songs.unshift(added);
         return reply(201, read(added));
       }
@@ -58,10 +73,16 @@ function stubHub() {
     if (!song) return reply(404, { error: { code: 'not_found', message: path } });
     switch (`${method} /${root}${leaf ? `/:id/${leaf}` : '/:id'}`) {
       case 'GET /songs/:id/band':
-        return reply(200, { ...read(song), band: BAND });
-      case 'PATCH /songs/:id':
-        song.name = JSON.parse(String(init?.body)).name;
+        return reply(200, { ...read(song), band });
+      case 'PATCH /songs/:id': {
+        const { shelved, ...changes } = JSON.parse(String(init?.body));
+        Object.assign(song, changes);
+        if (shelved !== undefined) song.shelvedAt = shelved ? createdAt : null;
         return reply(200, read(song));
+      }
+      case 'DELETE /songs/:id':
+        songs.splice(songs.indexOf(song), 1);
+        return new Response(null, { status: 204 });
       case 'POST /songs/:id/score':
         song.scoreId = `score-of-${song.id}`;
         return reply(201, { id: song.scoreId, name: song.name, url: 'http://hub/x.git', username: 'solo', token: 'gp_tok', tokenName: 'companion' });
@@ -83,8 +104,10 @@ function stubHub() {
 
   return {
     calls,
-    add: (name: string, scoreId: string | null = null) =>
-      songs.unshift({ id: `song${songs.length + 1}`, name, scoreId }),
+    add: (name: string, scoreId: string | null = null, stage = 'idea') =>
+      songs.unshift({ id: `song${songs.length + 1}`, name, scoreId, stage, shelvedAt: null }),
+    happened: (event: Record<string, unknown>) =>
+      events.unshift({ id: `e${events.length}`, songId: 'song1', by: 'ben@example.com', at: createdAt, ...event }),
     failImports: (fails: boolean) => (importFails = fails),
   };
 }
@@ -214,5 +237,120 @@ describe('a song page', () => {
     expect(await screen.findByRole('heading', { name: 'Night bus' })).toBeTruthy();
     expect(await screen.findByText('No versions yet.')).toBeTruthy();
     expect(router.state.location.pathname).toBe('/songs/song1');
+  });
+});
+
+describe('a song’s stage', () => {
+  it('should move from its page, and filter the list', async () => {
+    // Given
+    const hub = stubHub('member');
+    hub.add('Night bus');
+    hub.add('Blackbird', null, 'finished');
+    const user = userEvent.setup();
+    const router = mount('/songs/song1');
+
+    // When
+    await user.click(await screen.findByRole('button', { name: 'Writing' }));
+    await waitFor(() => expect(hub.calls).toEqual(['PATCH /songs/song1']));
+    // The one it is at cannot be taken away.
+    await user.click(screen.getByRole('button', { name: 'Writing' }));
+
+    // Then
+    expect(screen.getByRole('button', { name: 'Writing', pressed: true })).toBeTruthy();
+    expect(hub.calls).toHaveLength(1);
+
+    // When
+    await router.navigate({ to: '/b/$bandId', params: { bandId: 'solo' } });
+    await user.click(await screen.findByRole('button', { name: /^Writing/ }));
+
+    // Then
+    expect(screen.getByRole('link', { name: 'Night bus' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Blackbird' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: /^Rehearsing/ }));
+    expect(screen.getByText('No songs at this stage.')).toBeTruthy();
+  });
+});
+
+describe('shelving a song', () => {
+  it('should take it off the list until shelved songs are shown', async () => {
+    // Given
+    const hub = stubHub('member');
+    hub.add('Night bus');
+    const user = userEvent.setup();
+    const router = mount('/songs/song1');
+
+    // When
+    await user.click(await screen.findByRole('button', { name: 'Shelve' }));
+
+    // Then
+    expect(await screen.findByRole('button', { name: 'Unshelve' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Delete…' })).toBeNull();
+    await router.navigate({ to: '/b/$bandId', params: { bandId: 'solo' } });
+    expect(await screen.findByText('Every song is shelved.')).toBeTruthy();
+
+    // When
+    await user.click(screen.getByRole('button', { name: /^Show shelved/ }));
+
+    // Then
+    expect(screen.getByRole('link', { name: 'Night bus' })).toBeTruthy();
+  });
+});
+
+describe('deleting a song', () => {
+  it('should ask first, then go back to a list without it', async () => {
+    // Given
+    const hub = stubHub();
+    hub.add('Night bus', 's1');
+    const user = userEvent.setup();
+    const router = mount('/b/solo');
+    await user.click(await screen.findByRole('link', { name: 'Night bus' }));
+
+    // When
+    await user.click(await screen.findByRole('button', { name: 'Delete…' }));
+    expect(hub.calls).toEqual([]);
+    await user.click(await screen.findByRole('button', { name: 'Delete song' }));
+
+    // Then
+    await waitFor(() => expect(router.state.location.pathname).toBe('/b/solo'));
+    expect(screen.queryByRole('link', { name: 'Night bus' })).toBeNull();
+    expect(hub.calls).toEqual(['DELETE /songs/song1']);
+  });
+});
+
+describe('the activity', () => {
+  it('should say who did what, to the band and to one song', async () => {
+    // Given
+    const hub = stubHub();
+    hub.add('<b>Night</b> bus');
+    hub.happened({ kind: 'song_created', data: { name: 'Old one' }, songId: null, by: null });
+    hub.happened({ kind: 'song_renamed', data: { name: '<b>Night</b> bus', from: 'Riff' } });
+    hub.happened({ kind: 'stage_changed', data: { name: '<b>Night</b> bus', from: 'idea', to: 'writing' } });
+    const user = userEvent.setup();
+    const router = mount('/b/solo');
+
+    // When
+    await user.click(await screen.findByRole('button', { name: 'Band: ben' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Activity' }));
+
+    // Then
+    const said = async () =>
+      (await screen.findAllByRole('listitem'))
+        .map((row) => row.querySelector('p')?.textContent)
+        .filter(Boolean);
+    await waitFor(async () =>
+      expect(await said()).toEqual([
+        'ben@example.com moved <b>Night</b> bus from Idea to Writing',
+        'ben@example.com renamed Riff to <b>Night</b> bus',
+        'Someone added Old one',
+      ])
+    );
+    expect(screen.queryByRole('link', { name: 'Old one' })).toBeNull();
+
+    // When
+    await router.navigate({ to: '/songs/$songId', params: { songId: 'song1' } });
+    await user.click(await screen.findByRole('button', { name: 'All activity' }));
+
+    // Then
+    await waitFor(async () => expect(await said()).toHaveLength(2));
   });
 });

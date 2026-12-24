@@ -72,6 +72,10 @@ export const bandMembers = sqliteTable(
   ]
 );
 
+/** How far along a song is, in order. */
+export const SONG_STAGES = ['idea', 'writing', 'arranging', 'rehearsing', 'finished'] as const;
+export type SongStage = (typeof SONG_STAGES)[number];
+
 /**
  * A piece of music the band is working on, whether or not anyone has tabbed
  * it: a phone recording from rehearsal is already a song (ADR 0012). It never
@@ -88,14 +92,45 @@ export const songs = sqliteTable(
      * reaches a URL or a path. */
     name: text('name').notNull(),
     /** How far along it is. Set by the band, never inferred. */
-    stage: text('stage', { enum: ['idea', 'writing', 'arranging', 'rehearsing', 'finished'] })
-      .notNull()
-      .default('idea'),
+    stage: text('stage', { enum: SONG_STAGES }).notNull().default('idea'),
     /** Null unless the band has given up on it altogether. */
     shelvedAt: integer('shelved_at', { mode: 'timestamp_ms' }),
     createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
   },
   (table) => [index('songs_band_id_idx').on(table.bandId)]
+);
+
+/** What an event says besides who and when. `name` is the song's at the time. */
+export type BandEventDetail =
+  | { kind: 'song_created' | 'song_shelved' | 'song_unshelved' | 'song_deleted'; data: { name: string } }
+  | { kind: 'song_renamed'; data: { name: string; from: string } }
+  | { kind: 'stage_changed'; data: { name: string; from: SongStage; to: SongStage } };
+
+/**
+ * Who decided what, append-only, written in the transaction that makes the
+ * change. Nothing reads current state from it: the other rows are the truth.
+ */
+export const bandEvents = sqliteTable(
+  'band_events',
+  {
+    id: text('id').primaryKey(),
+    bandId: text('band_id')
+      .notNull()
+      .references(() => bands.id, { onDelete: 'cascade' }),
+    /** Null once the song is deleted. What happened to it still happened. */
+    songId: text('song_id').references(() => songs.id, { onDelete: 'set null' }),
+    /** Nothing writes it until there are projects. */
+    projectId: text('project_id'),
+    accountId: text('account_id').references(() => accounts.id, { onDelete: 'set null' }),
+    kind: text('kind').$type<BandEventDetail['kind']>().notNull(),
+    data: text('data', { mode: 'json' }).$type<BandEventDetail['data']>().notNull(),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+  },
+  (table) => [
+    index('band_events_band_id_created_at_idx').on(table.bandId, table.createdAt),
+    index('band_events_song_id_created_at_idx').on(table.songId, table.createdAt),
+    index('band_events_account_id_idx').on(table.accountId),
+  ]
 );
 
 export const scores = sqliteTable(
